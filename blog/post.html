@@ -136,12 +136,17 @@
             : '';
 
           var alternates = Array.isArray(post.alternates) ? post.alternates : (post.alternateSlug ? [{ lang: post.alternateLang, slug: post.alternateSlug }] : []);
+          function altUrl(alt) {
+            var altPost = posts.filter(function (item) { return item.slug === alt.slug; })[0];
+            if (altPost && altPost.static) return encodeURIComponent(alt.slug) + '.html';
+            return 'post.html?slug=' + encodeURIComponent(alt.slug);
+          }
           var altLink = alternates.map(function (alt) {
             var label = alt.lang === 'fr' ? tr('readInFrench') : (alt.lang === 'ar' ? tr('readInArabic') : tr('readInEnglish'));
-            return '<a class="lang-alt" href="' + encodeURIComponent(alt.slug) + '.html">' + label + ' →</a>';
+            return '<a class="lang-alt" href="' + altUrl(alt) + '">' + label + ' +</a>';
           }).join(' ');
           var altMap = {};
-          alternates.forEach(function (alt) { altMap[alt.lang] = encodeURIComponent(alt.slug) + '.html'; });
+          alternates.forEach(function (alt) { altMap[alt.lang] = altUrl(alt); });
           document.querySelectorAll('.lang-btn').forEach(function (btn) {
             var href = altMap[btn.dataset.lang];
             if (!href) return;

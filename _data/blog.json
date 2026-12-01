@@ -12,7 +12,16 @@
       "date": "2026-11-24",
       "lang": "ar",
       "updated": "2026-11-24",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "jensen-huang-nvidia-rise-return"
+        },
+        {
+          "lang": "fr",
+          "slug": "jensen-huang-retour-nvidia-histoire"
+        }
+      ],
       "id": "1795562376718",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -29,7 +38,16 @@
       "date": "2026-11-24",
       "lang": "en",
       "updated": "2026-11-24",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "fr",
+          "slug": "jensen-huang-retour-nvidia-histoire"
+        },
+        {
+          "lang": "ar",
+          "slug": "jensen-huang-nvidia-ar"
+        }
+      ],
       "id": "1795562298219",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -46,7 +64,16 @@
       "date": "2026-11-24",
       "lang": "fr",
       "updated": "2026-11-24",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "jensen-huang-nvidia-rise-return"
+        },
+        {
+          "lang": "ar",
+          "slug": "jensen-huang-nvidia-ar"
+        }
+      ],
       "id": "1795562181490",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -63,7 +90,16 @@
       "date": "2026-11-19",
       "lang": "ar",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "trump-visits-china-2026-xi-jinping-putin-apec-summit-en"
+        },
+        {
+          "lang": "fr",
+          "slug": "trump-visite-chine-2026-xi-jinping-poutine-sommet-apec-fr"
+        }
+      ],
       "id": "1795041480892",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -80,7 +116,16 @@
       "date": "2026-11-19",
       "lang": "fr",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "trump-visits-china-2026-xi-jinping-putin-apec-summit-en"
+        },
+        {
+          "lang": "ar",
+          "slug": "trump-visits-china-2026-xi-jinping-putin-apec-summit-ar"
+        }
+      ],
       "id": "1795041324112",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -97,7 +142,16 @@
       "date": "2026-11-19",
       "lang": "en",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "fr",
+          "slug": "trump-visite-chine-2026-xi-jinping-poutine-sommet-apec-fr"
+        },
+        {
+          "lang": "ar",
+          "slug": "trump-visits-china-2026-xi-jinping-putin-apec-summit-ar"
+        }
+      ],
       "id": "1795041184297",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -114,7 +168,16 @@
       "date": "2026-11-17",
       "lang": "en",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "fr",
+          "slug": "us-nationwide-flight-ground-stop-november-2026-fr"
+        },
+        {
+          "lang": "ar",
+          "slug": "us-nationwide-flight-ground-stop-november-2026-ar"
+        }
+      ],
       "id": "1795020756296",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -131,7 +194,16 @@
       "date": "2026-11-17",
       "lang": "fr",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "us-nationwide-flight-ground-stop-november-2026-en"
+        },
+        {
+          "lang": "ar",
+          "slug": "us-nationwide-flight-ground-stop-november-2026-ar"
+        }
+      ],
       "id": "1795020611155",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -148,7 +220,16 @@
       "date": "2026-11-17",
       "lang": "ar",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "us-nationwide-flight-ground-stop-november-2026-en"
+        },
+        {
+          "lang": "fr",
+          "slug": "us-nationwide-flight-ground-stop-november-2026-fr"
+        }
+      ],
       "id": "1795020288753",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -165,7 +246,16 @@
       "date": "2026-11-18",
       "lang": "en",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "fr",
+          "slug": "33-countries-emergency-preparedness-fr"
+        },
+        {
+          "lang": "ar",
+          "slug": "33-countries-emergency-preparedness-ar"
+        }
+      ],
       "id": "1795008278709",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -182,7 +272,16 @@
       "date": "2026-11-18",
       "lang": "fr",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "33-countries-emergency-preparedness-en"
+        },
+        {
+          "lang": "ar",
+          "slug": "33-countries-emergency-preparedness-ar"
+        }
+      ],
       "id": "1795008156862",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
@@ -199,7 +298,16 @@
       "date": "2026-11-18",
       "lang": "ar",
       "updated": "2026-11-18",
-      "alternates": [],
+      "alternates": [
+        {
+          "lang": "en",
+          "slug": "33-countries-emergency-preparedness-en"
+        },
+        {
+          "lang": "fr",
+          "slug": "33-countries-emergency-preparedness-fr"
+        }
+      ],
       "id": "1795007744701",
       "author": "Vantelyo",
       "publisher": "Vantelyo"
