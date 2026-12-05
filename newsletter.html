@@ -79,7 +79,7 @@
         <p id="newsletterStatus" class="newsletter-status" role="status" aria-live="polite"></p>
         <p class="newsletter-alt">
           Prefer a reader? Subscribe to the <a href="feed.xml">RSS feed</a>.
-          Questions? Write to <a href="mailto:heroalfa36@gmail.com">heroalfa36@gmail.com</a>.
+          Questions? Use the <a href="contact.html">contact page</a>.
         </p>
       </div>
     </div>
@@ -103,10 +103,7 @@
         var endpoint = form.getAttribute('data-endpoint') || '';
         if (!endpoint) {
           event.preventDefault();
-          window.location.href = 'mailto:heroalfa36@gmail.com?subject=' +
-            encodeURIComponent('Newsletter subscription') + '&body=' +
-            encodeURIComponent('Please subscribe this email to the Vantelyo newsletter: ' + email);
-          status.textContent = 'Opening your email app… You can also write to heroalfa36@gmail.com.';
+          status.textContent = 'The subscription service is not configured yet. You can follow the RSS feed or reach us through the contact page.';
           return;
         }
         event.preventDefault();
@@ -119,7 +116,7 @@
           status.textContent = 'Subscribed. Thank you!';
           form.reset();
         }).catch(function () {
-          status.textContent = 'Subscription failed. Please write to heroalfa36@gmail.com.';
+          status.textContent = 'Subscription failed. Please try again later or use the contact page.';
         });
       });
     })();
