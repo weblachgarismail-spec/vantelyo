@@ -6,7 +6,14 @@
       "at": "2026-12-05",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.therobotreport.com/how-to-choose-the-right-perception-for-mobile-robots/",
+      "title": "How to choose the right perception for mobile robots",
+      "at": "2026-12-05",
+      "status": "failed",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-05T19:22:43.393Z"
+  "lastRun": "2026-12-05T22:20:13.797Z"
 }
