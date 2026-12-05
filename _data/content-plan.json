@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "note": "Evergreen topics to write before generic news. The agent boosts feed items that match these topics; reviewed manually.",
+  "topics": [
+    {
+      "id": "fridge-storage-chart",
+      "title": "How Long Can You Store Each Food in the Fridge? A Complete Chart",
+      "category": "smart-kitchen",
+      "intent": "informational",
+      "priority": 1,
+      "keywords": ["fridge", "storage", "how long", "food", "expiration"],
+      "status": "todo"
+    },
+    {
+      "id": "freezing-guide",
+      "title": "Can You Freeze Eggs, Rice or Avocados? A Complete Freezing Guide",
+      "category": "smart-kitchen",
+      "intent": "informational",
+      "priority": 2,
+      "keywords": ["freeze", "freezing", "leftovers", "food waste"],
+      "status": "todo"
+    },
+    {
+      "id": "never-fridge-foods",
+      "title": "15 Foods You Should Never Store in the Fridge",
+      "category": "smart-kitchen",
+      "intent": "informational",
+      "priority": 3,
+      "keywords": ["fridge", "storage", "food", "waste"],
+      "status": "todo"
+    },
+    {
+      "id": "expiry-dates-explained",
+      "title": "Expiry Dates Explained: Use By, Best Before and Lot Numbers",
+      "category": "smart-kitchen",
+      "intent": "informational",
+      "priority": 4,
+      "keywords": ["expiry", "use by", "best before", "dates"],
+      "status": "todo"
+    },
+    {
+      "id": "remove-preinstalled-apps",
+      "title": "How to Remove Preinstalled Apps from Your Android Phone (No Root)",
+      "category": "digital-life",
+      "intent": "informational",
+      "priority": 5,
+      "keywords": ["android", "bloatware", "apps", "remove"],
+      "status": "todo"
+    },
+    {
+      "id": "battery-settings",
+      "title": "10 Phone Battery Settings That Actually Extend Its Life",
+      "category": "digital-life",
+      "intent": "informational",
+      "priority": 6,
+      "keywords": ["battery", "phone", "settings", "android", "iphone"],
+      "status": "todo"
+    },
+    {
+      "id": "gdpr-beginners",
+      "title": "GDPR for Beginners: What Rights Do You Actually Have?",
+      "category": "privacy-security",
+      "intent": "informational",
+      "priority": 7,
+      "keywords": ["gdpr", "privacy", "rights", "data"],
+      "status": "todo"
+    },
+    {
+      "id": "app-spying-signs",
+      "title": "How to Tell If an App Is Spying on You: Concrete Signs",
+      "category": "privacy-security",
+      "intent": "informational",
+      "priority": 8,
+      "keywords": ["app", "spyware", "permissions", "privacy", "phone"],
+      "status": "todo"
+    },
+    {
+      "id": "ad-cookies-off",
+      "title": "How to Turn Off Advertising Cookies on Android and iPhone (2026)",
+      "category": "privacy-security",
+      "intent": "informational",
+      "priority": 9,
+      "keywords": ["cookies", "ads", "android", "iphone", "tracking"],
+      "status": "todo"
+    },
+    {
+      "id": "offline-ai-apps",
+      "title": "Offline AI on Your Phone: Apps That Work Without Internet",
+      "category": "news",
+      "intent": "informational",
+      "priority": 10,
+      "keywords": ["ai", "offline", "apps", "phone", "privacy"],
+      "status": "todo"
+    }
+  ]
+}

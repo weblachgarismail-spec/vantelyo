@@ -1,29 +1,36 @@
 {
-  "version": 1,
+  "version": 2,
   "llm": {
     "provider": "groq",
     "baseUrl": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.35,
-    "maxTokens": 6000,
+    "maxTokens": 7000,
     "timeoutMs": 120000
   },
   "selection": {
     "maxPerRun": 1,
     "maxAgeDays": 7,
     "minScore": 12,
-    "maxSeenEntries": 1000
+    "maxSeenEntries": 1000,
+    "evergreenBonus": 10,
+    "newsPenalty": 8,
+    "planMatchBonus": 15,
+    "evergreenKeywords": ["how", "guide", "best", "vs", "what", "why", "explained", "tips", "checklist", "complete", "fix", "stop", "remove", "turn off", "settings"],
+    "preferCategories": ["smart-kitchen", "privacy-security", "digital-life"]
   },
   "article": {
-    "minWords": 900,
-    "maxWords": 1800,
-    "minH2": 3,
-    "maxH2": 7,
+    "minWords": 1200,
+    "maxWords": 2200,
+    "minH2": 4,
+    "maxH2": 8,
+    "minH3": 2,
+    "requireTakeawayList": true,
     "minTitleChars": 30,
     "maxTitleChars": 70,
     "minExcerptChars": 90,
     "maxExcerptChars": 170,
-    "minReadTimeMinutes": 5,
+    "minReadTimeMinutes": 6,
     "requireSourceLink": true,
     "maxCopiedNgrams": 3,
     "copiedNgramSize": 8,
@@ -47,7 +54,14 @@
     ],
     "allowedTags": ["h2", "h3", "p", "ul", "ol", "li", "strong", "em", "a", "blockquote"],
     "forbiddenTags": ["h1", "img", "script", "style", "iframe", "form", "input", "video", "audio", "svg"],
-    "requiredSectionsHint": "Intro paragraph, 3 to 6 H2 sections, at least one practical takeaway list, closing paragraph with a source link"
+    "requiredSectionsHint": "Intro paragraph, 4 to 8 H2 sections, at least one H3 subsection, one practical takeaway list, one FAQ-style section, closing paragraph with the source link"
+  },
+  "social": {
+    "enabled": true,
+    "maxXChars": 280,
+    "maxLinkedinChars": 700,
+    "maxRedditTitleChars": 300,
+    "maxRedditBodyChars": 1500
   },
   "image": {
     "provider": "wikimedia",

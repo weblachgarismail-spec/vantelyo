@@ -99,6 +99,9 @@ function patch(file, post) {
 
   // --- canonical ---
   html = rep(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${fileUrl(post.slug)}">`, 'canonical');
+  if (!html.includes('application/rss+xml')) {
+    html = html.replace('</head>', '  <link rel="alternate" type="application/rss+xml" title="Vantelyo RSS" href="../feed.xml">\n</head>');
+  }
 
   // --- hreflang group (from <link rel="alternate" ... up to og:site_name) ---
   const altStartRaw = html.indexOf('<link rel="alternate" hreflang=');

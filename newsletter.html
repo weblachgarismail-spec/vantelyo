@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFHT47EQT4"></script>
+  <script>
+    // Consent Mode v2 - default must come before any other Google tag command
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-LFHT47EQT4');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsletter — Vantelyo</title>
+  <meta name="description" content="Get the best Vantelyo guides on smart kitchens, digital life and privacy in your inbox. No spam, unsubscribe anytime.">
+  <link rel="canonical" href="https://vantelyo.online/newsletter.html">
+  <link rel="alternate" type="application/rss+xml" title="Vantelyo RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <style>
+    .newsletter-wrap { max-width: 640px; margin: 3rem auto 4rem; padding: 0 1.5rem; }
+    .newsletter-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+    .newsletter-card h1 { color: var(--dark-green); margin-top: 0; }
+    .newsletter-card p { color: var(--text-muted); }
+    .newsletter-form { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1.25rem 0 0.5rem; }
+    .newsletter-form input { flex: 1 1 260px; padding: 0.8rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 1rem; }
+    .newsletter-form button { padding: 0.8rem 1.4rem; border: none; border-radius: 6px; background: var(--dark-green); color: var(--white); font-weight: 600; cursor: pointer; }
+    .newsletter-form button:hover { background: var(--sage-dark); }
+    .newsletter-status { min-height: 1.4em; font-size: 0.9rem; color: var(--dark-green); }
+    .newsletter-alt { margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
+    .newsletter-alt a { color: var(--dark-green); }
+  </style>
+  <script src="assets/js/i18n.js?v=11" defer></script>
+  <script src="assets/js/main.js?v=13" defer></script>
+  <script src="assets/js/consent.js?v=11" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+        <div class="nav-brand"><a href="index.html">Vantelyo</a></div>
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <ul class="nav-links">
+          <li><a href="apps/index.html" data-i18n="navApps">Apps</a></li>
+          <li><a href="blog/index.html" data-i18n="navBlog">Blog</a></li>
+          <li><a href="about.html" data-i18n="navAbout">About</a></li>
+          <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+          <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
+          <li><a href="publisher.html" data-i18n="navPublisher">Publisher</a></li>
+          <li><a href="support.html" data-i18n="navSupport">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="newsletter-wrap">
+      <div class="newsletter-card">
+        <h1>Vantelyo Newsletter</h1>
+        <p>Practical guides on smart kitchens, digital life and privacy, sent when there is something genuinely useful to share. No spam, no daily blasts, unsubscribe anytime.</p>
+        <form id="newsletterForm" class="newsletter-form" data-endpoint="">
+          <label for="newsletterEmail" style="position:absolute;left:-9999px;">Email address</label>
+          <input type="email" id="newsletterEmail" name="email" required placeholder="you@example.com" autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <p id="newsletterStatus" class="newsletter-status" role="status" aria-live="polite"></p>
+        <p class="newsletter-alt">
+          Prefer a reader? Subscribe to the <a href="feed.xml">RSS feed</a>.
+          Questions? Write to <a href="mailto:heroalfa36@gmail.com">heroalfa36@gmail.com</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span data-i18n="footerRights">© 2026 Vantelyo. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('newsletterForm');
+      var status = document.getElementById('newsletterStatus');
+      form.addEventListener('submit', function (event) {
+        var email = document.getElementById('newsletterEmail').value.trim();
+        var endpoint = form.getAttribute('data-endpoint') || '';
+        if (!endpoint) {
+          event.preventDefault();
+          window.location.href = 'mailto:heroalfa36@gmail.com?subject=' +
+            encodeURIComponent('Newsletter subscription') + '&body=' +
+            encodeURIComponent('Please subscribe this email to the Vantelyo newsletter: ' + email);
+          status.textContent = 'Opening your email app… You can also write to heroalfa36@gmail.com.';
+          return;
+        }
+        event.preventDefault();
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          status.textContent = 'Subscribed. Thank you!';
+          form.reset();
+        }).catch(function () {
+          status.textContent = 'Subscription failed. Please write to heroalfa36@gmail.com.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

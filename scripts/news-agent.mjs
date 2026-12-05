@@ -23,6 +23,8 @@ const BLOG_PATH = path.join(ROOT, '_data', 'blog.json');
 const STATE_PATH = path.join(ROOT, '_data', 'agent-state.json');
 const SOURCES_PATH = path.join(ROOT, '_data', 'sources.json');
 const RULES_PATH = path.join(ROOT, '_data', 'editorial-rules.json');
+const CONTENT_PLAN_PATH = path.join(ROOT, '_data', 'content-plan.json');
+const SOCIAL_QUEUE_PATH = path.join(ROOT, '_data', 'social-queue.json');
 
 const USER_AGENT = 'Mozilla/5.0 (compatible; VantelyoBot/1.0; +https://vantelyo.online)';
 const args = process.argv.slice(2);
@@ -207,8 +209,18 @@ function keywordScore(item) {
   return Math.min(hits * 2, 12);
 }
 
-function scoreItem(item) {
-  return item.weight * 4 + freshnessScore(item.date) + keywordScore(item);
+function scoreItem(item, rules, planTopics) {
+  const sel = rules.selection;
+  let score = item.weight * 4 + freshnessScore(item.date) + keywordScore(item);
+  const title = item.title.toLowerCase();
+  if ((sel.evergreenKeywords || []).some((k) => title.includes(k))) score += sel.evergreenBonus || 0;
+  if (item.category === 'news') score -= sel.newsPenalty || 0;
+  if ((sel.preferCategories || []).includes(item.category)) score += 2;
+  if (planTopics && planTopics.length) {
+    const tokens = tokenSet(item.title + ' ' + item.description);
+    if (planTopics.some((topic) => jaccard(tokens, topic) > 0.25)) score += sel.planMatchBonus || 0;
+  }
+  return score;
 }
 
 function isTooOld(item, maxAgeDays) {
@@ -278,7 +290,7 @@ function buildMessages(item, rules, previousErrors) {
     '- Length: ' + a.minWords + ' to ' + a.maxWords + ' words of visible text.',
     '- Title: ' + a.minTitleChars + ' to ' + a.maxTitleChars + ' characters, informative, sentence case, no clickbait, no exclamation mark, do not reuse the source title.',
     '- Excerpt: ' + a.minExcerptChars + ' to ' + a.maxExcerptChars + ' characters.',
-    '- Structure: one intro paragraph, ' + a.minH2 + ' to ' + a.maxH2 + ' H2 sections, at least one practical takeaway list (ul or ol), one closing paragraph.',
+    '- Structure: one intro paragraph, ' + a.minH2 + ' to ' + a.maxH2 + ' H2 sections, at least ' + a.minH3 + ' H3 subsection(s), at least one practical takeaway list (ul or ol), one FAQ section with two questions, one closing paragraph.',
     '- Allowed HTML tags only: ' + a.allowedTags.join(', ') + '.',
     '- Never use: ' + a.forbiddenTags.join(', ') + '.',
     '- Cite the source at least once with: <a href="' + item.link + '">source name</a>.',
@@ -286,9 +298,10 @@ function buildMessages(item, rules, previousErrors) {
     '- Add real value: explain context, give concrete steps, compare options when relevant.',
     '- No fabricated quotes. ' + (e.noMedicalAdvice ? 'No medical advice. ' : '') + (e.noPoliticalOpinion ? 'No political opinion. ' : ''),
     '- imageQuery: 2 to 5 English words describing a relevant photo for Wikimedia Commons.',
+    '- social: four ready-to-post texts (x, linkedin, redditTitle, redditBody). Do not include URLs, the article link is added separately. No hashtags in redditTitle.',
     '',
     'Return strict JSON with exactly these keys:',
-    '{ "title": "...", "excerpt": "...", "content": "<p>...</p>", "imageQuery": "..." }',
+    '{ "title": "...", "excerpt": "...", "content": "<p>...</p>", "imageQuery": "...", "social": { "x": "...", "linkedin": "...", "redditTitle": "...", "redditBody": "..." } }',
     previousErrors && previousErrors.length
       ? '\nYour previous attempt was rejected for these reasons:\n- ' + previousErrors.join('\n- ') + '\nFix every issue.'
       : ''
@@ -345,6 +358,24 @@ function validateArticle(candidate, item, rules) {
   if (h2 < a.minH2) errors.push('article has ' + h2 + ' H2 sections, minimum is ' + a.minH2);
   if (h2 > a.maxH2) errors.push('article has ' + h2 + ' H2 sections, maximum is ' + a.maxH2);
 
+  const h3 = (content.match(/<h3\b/gi) || []).length;
+  if (a.minH3 && h3 < a.minH3) errors.push('article has ' + h3 + ' H3 subsections, minimum is ' + a.minH3);
+
+  if (a.requireTakeawayList && !/<(ul|ol)\b/i.test(content)) {
+    errors.push('article must include a practical takeaway list (ul or ol)');
+  }
+
+  if (rules.social && rules.social.enabled) {
+    const s = candidate.social || {};
+    for (const key of ['x', 'linkedin', 'redditTitle', 'redditBody']) {
+      if (!String(s[key] || '').trim()) errors.push('missing social.' + key);
+    }
+    if (String(s.x || '').length > rules.social.maxXChars) errors.push('social.x is too long (max ' + rules.social.maxXChars + ')');
+    if (String(s.linkedin || '').length > rules.social.maxLinkedinChars) errors.push('social.linkedin is too long (max ' + rules.social.maxLinkedinChars + ')');
+    if (String(s.redditTitle || '').length > rules.social.maxRedditTitleChars) errors.push('social.redditTitle is too long');
+    if (String(s.redditBody || '').length > rules.social.maxRedditBodyChars) errors.push('social.redditBody is too long');
+  }
+
   const tagMatches = [...content.matchAll(/<\/?([a-z0-9]+)\b/gi)].map((m) => m[1].toLowerCase());
   for (const t of tagMatches) {
     if (!a.allowedTags.includes(t)) errors.push('disallowed tag: ' + t);
@@ -364,7 +395,7 @@ function validateArticle(candidate, item, rules) {
     try { if (new RegExp(p, 'i').test(lower)) errors.push('content matches forbidden pattern: ' + p); } catch (e) { /* ignore */ }
   }
 
-  return { errors, words, h2 };
+  return { errors, words, h2, h3 };
 }
 
 // ---------------------------------------------------------------- Wikimedia image
@@ -425,7 +456,7 @@ async function findWikimediaImage(query, rules) {
 }
 
 // ---------------------------------------------------------------- main
-async function collectCandidates(sources, blog, state, rules) {
+async function collectCandidates(sources, blog, state, rules, planTopics) {
   const all = [];
   for (const feed of sources.feeds.filter((f) => f.enabled !== false)) {
     try {
@@ -451,7 +482,7 @@ async function collectCandidates(sources, blog, state, rules) {
     if (blogSlugs.has(slugify(item.title))) continue;
     const t = tokenSet(item.title);
     if (blogTitles.some((bt) => jaccard(t, bt) > 0.6)) continue;
-    candidates.push(Object.assign({}, item, { score: scoreItem(item) }));
+    candidates.push(Object.assign({}, item, { score: scoreItem(item, rules, planTopics) }));
   }
 
   candidates.sort((x, y) => y.score - x.score);
@@ -480,12 +511,17 @@ async function main() {
   const sources = readJson(SOURCES_PATH);
   const rules = readJson(RULES_PATH);
   const blog = readJson(BLOG_PATH);
+  const contentPlan = fs.existsSync(CONTENT_PLAN_PATH) ? readJson(CONTENT_PLAN_PATH) : { topics: [] };
+  const planTopics = (contentPlan.topics || [])
+    .filter((t) => t.status !== 'done')
+    .map((t) => tokenSet(t.title + ' ' + (t.keywords || []).join(' ')));
+  const socialQueue = fs.existsSync(SOCIAL_QUEUE_PATH) ? readJson(SOCIAL_QUEUE_PATH) : { items: [] };
   const state = fs.existsSync(STATE_PATH)
     ? readJson(STATE_PATH)
     : { seen: [], lastRun: null };
 
   const maxPerRun = MAX_OVERRIDE || rules.selection.maxPerRun;
-  const candidates = await collectCandidates(sources, blog, state, rules);
+  const candidates = await collectCandidates(sources, blog, state, rules, planTopics);
 
   log(candidates.length, 'candidate(s) after dedupe');
   for (const c of candidates.slice(0, 10)) {
@@ -565,6 +601,19 @@ async function main() {
 
       blog.posts.unshift(post);
       created += 1;
+      if (article.social && rules.social && rules.social.enabled) {
+        socialQueue.items.unshift({
+          slug,
+          title: post.title,
+          url: 'https://vantelyo.online/blog/post.html?slug=' + encodeURIComponent(slug),
+          at: todayISO(),
+          x: article.social.x,
+          linkedin: article.social.linkedin,
+          redditTitle: article.social.redditTitle,
+          redditBody: article.social.redditBody
+        });
+        socialQueue.items = socialQueue.items.slice(0, 200);
+      }
       state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'draft', attempts: 1 });
       log('draft created:', slug);
     } catch (e) {
@@ -580,6 +629,11 @@ async function main() {
   if (created > 0) {
     writeJson(BLOG_PATH, blog);
     log(created, 'draft(s) added to blog.json');
+    if (rules.social && rules.social.enabled) {
+      socialQueue.updatedAt = new Date().toISOString();
+      writeJson(SOCIAL_QUEUE_PATH, socialQueue);
+      log('social queue updated');
+    }
   } else {
     log('no draft created this run');
   }

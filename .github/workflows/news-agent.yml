@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "vantelyo-agent"
           git config user.email "agent@vantelyo.online"
-          git add _data/blog.json _data/agent-state.json
+          git add _data/blog.json _data/agent-state.json _data/social-queue.json
           if git diff --cached --quiet; then
             echo "No draft changes this run"
           else

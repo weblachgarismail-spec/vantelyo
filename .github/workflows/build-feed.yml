@@ -1,0 +1,43 @@
+name: build-feed
+
+on:
+  push:
+    paths:
+      - '_data/blog.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Build RSS feed
+        run: node scripts/build-feed.mjs
+
+      - name: Commit feed
+        run: |
+          git config user.name "vantelyo-agent"
+          git config user.email "agent@vantelyo.online"
+          git add feed.xml
+          if git diff --cached --quiet; then
+            echo "Feed unchanged"
+          else
+            git commit -m "chore: rebuild RSS feed"
+            git pull --rebase origin main
+            git push
+          fi
