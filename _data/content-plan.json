@@ -1,34 +1,59 @@
 {
-  "version": 1,
-  "note": "Evergreen topics to write before generic news. The agent boosts feed items that match these topics; reviewed manually.",
+  "version": 2,
+  "note": "Evergreen topics to write before generic news. AI and robotics are the priority themes. The agent boosts feed items that match these topics; reviewed manually.",
   "topics": [
     {
-      "id": "fridge-storage-chart",
-      "title": "How Long Can You Store Each Food in the Fridge? A Complete Chart",
-      "category": "smart-kitchen",
+      "id": "ai-agents-guide",
+      "title": "What Are AI Agents? A Practical Guide with Real Examples",
+      "category": "ai",
       "intent": "informational",
       "priority": 1,
-      "keywords": [
-        "fridge",
-        "storage",
-        "how long",
-        "food",
-        "expiration"
-      ],
-      "status": "merged"
+      "keywords": ["ai agent", "agents", "agentic", "tool use", "automation"],
+      "status": "todo"
+    },
+    {
+      "id": "humanoid-robots-2026",
+      "title": "Humanoid Robots in 2026: What Is Real and What Is Hype",
+      "category": "robotics",
+      "intent": "informational",
+      "priority": 2,
+      "keywords": ["humanoid", "robot", "robotics", "automation"],
+      "status": "todo"
+    },
+    {
+      "id": "ai-chat-privacy",
+      "title": "Using AI Chatbots Without Giving Away Your Data",
+      "category": "ai",
+      "intent": "informational",
+      "priority": 3,
+      "keywords": ["chatgpt", "claude", "gemini", "privacy", "data"],
+      "status": "todo"
+    },
+    {
+      "id": "robot-vacuum-guide",
+      "title": "Robot Vacuum Buying Guide: What Actually Matters",
+      "category": "robotics",
+      "intent": "commercial",
+      "priority": 4,
+      "keywords": ["robot vacuum", "robotics", "smart home"],
+      "status": "todo"
+    },
+    {
+      "id": "offline-ai-apps",
+      "title": "Offline AI on Your Phone: Apps That Work Without Internet",
+      "category": "ai",
+      "intent": "informational",
+      "priority": 5,
+      "keywords": ["ai", "offline", "apps", "phone", "privacy"],
+      "status": "todo"
     },
     {
       "id": "freezing-guide",
       "title": "Can You Freeze Eggs, Rice or Avocados? A Complete Freezing Guide",
       "category": "smart-kitchen",
       "intent": "informational",
-      "priority": 2,
-      "keywords": [
-        "freeze",
-        "freezing",
-        "leftovers",
-        "food waste"
-      ],
+      "priority": 6,
+      "keywords": ["freeze", "freezing", "leftovers", "food waste"],
       "status": "todo"
     },
     {
@@ -36,41 +61,17 @@
       "title": "15 Foods You Should Never Store in the Fridge",
       "category": "smart-kitchen",
       "intent": "informational",
-      "priority": 3,
-      "keywords": [
-        "fridge",
-        "storage",
-        "food",
-        "waste"
-      ],
+      "priority": 7,
+      "keywords": ["fridge", "storage", "food", "waste"],
       "status": "todo"
-    },
-    {
-      "id": "expiry-dates-explained",
-      "title": "Expiry Dates Explained: Use By, Best Before and Lot Numbers",
-      "category": "smart-kitchen",
-      "intent": "informational",
-      "priority": 4,
-      "keywords": [
-        "expiry",
-        "use by",
-        "best before",
-        "dates"
-      ],
-      "status": "merged"
     },
     {
       "id": "remove-preinstalled-apps",
       "title": "How to Remove Preinstalled Apps from Your Android Phone (No Root)",
       "category": "digital-life",
       "intent": "informational",
-      "priority": 5,
-      "keywords": [
-        "android",
-        "bloatware",
-        "apps",
-        "remove"
-      ],
+      "priority": 8,
+      "keywords": ["android", "bloatware", "apps", "remove"],
       "status": "todo"
     },
     {
@@ -78,14 +79,8 @@
       "title": "10 Phone Battery Settings That Actually Extend Its Life",
       "category": "digital-life",
       "intent": "informational",
-      "priority": 6,
-      "keywords": [
-        "battery",
-        "phone",
-        "settings",
-        "android",
-        "iphone"
-      ],
+      "priority": 9,
+      "keywords": ["battery", "phone", "settings", "android", "iphone"],
       "status": "todo"
     },
     {
@@ -93,28 +88,35 @@
       "title": "GDPR for Beginners: What Rights Do You Actually Have?",
       "category": "privacy-security",
       "intent": "informational",
-      "priority": 7,
-      "keywords": [
-        "gdpr",
-        "privacy",
-        "rights",
-        "data"
-      ],
+      "priority": 10,
+      "keywords": ["gdpr", "privacy", "rights", "data"],
       "status": "todo"
+    },
+    {
+      "id": "fridge-storage-chart",
+      "title": "How Long Can You Store Each Food in the Fridge? A Complete Chart",
+      "category": "smart-kitchen",
+      "intent": "informational",
+      "priority": 11,
+      "keywords": ["fridge", "storage", "how long", "food", "expiration"],
+      "status": "merged"
+    },
+    {
+      "id": "expiry-dates-explained",
+      "title": "Expiry Dates Explained: Use By, Best Before and Lot Numbers",
+      "category": "smart-kitchen",
+      "intent": "informational",
+      "priority": 12,
+      "keywords": ["expiry", "use by", "best before", "dates"],
+      "status": "merged"
     },
     {
       "id": "app-spying-signs",
       "title": "How to Tell If an App Is Spying on You: Concrete Signs",
       "category": "privacy-security",
       "intent": "informational",
-      "priority": 8,
-      "keywords": [
-        "app",
-        "spyware",
-        "permissions",
-        "privacy",
-        "phone"
-      ],
+      "priority": 13,
+      "keywords": ["app", "spyware", "permissions", "privacy", "phone"],
       "status": "merged"
     },
     {
@@ -122,30 +124,9 @@
       "title": "How to Turn Off Advertising Cookies on Android and iPhone (2026)",
       "category": "privacy-security",
       "intent": "informational",
-      "priority": 9,
-      "keywords": [
-        "cookies",
-        "ads",
-        "android",
-        "iphone",
-        "tracking"
-      ],
+      "priority": 14,
+      "keywords": ["cookies", "ads", "android", "iphone", "tracking"],
       "status": "merged"
-    },
-    {
-      "id": "offline-ai-apps",
-      "title": "Offline AI on Your Phone: Apps That Work Without Internet",
-      "category": "news",
-      "intent": "informational",
-      "priority": 10,
-      "keywords": [
-        "ai",
-        "offline",
-        "apps",
-        "phone",
-        "privacy"
-      ],
-      "status": "todo"
     }
   ]
 }

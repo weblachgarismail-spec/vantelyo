@@ -1,5 +1,16 @@
 {
   "feeds": [
+    { "name": "TechCrunch AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "category": "ai", "weight": 4, "enabled": true },
+    { "name": "MIT News AI", "url": "https://news.mit.edu/rss/topic/artificial-intelligence2", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "Google Research Blog", "url": "https://research.google/blog/rss/", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "OpenAI Blog", "url": "https://openai.com/blog/rss.xml", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "Google DeepMind Blog", "url": "https://deepmind.google/blog/rss.xml", "category": "ai", "weight": 3, "enabled": true },
+    { "name": "NVIDIA Blog", "url": "https://blogs.nvidia.com/feed/", "category": "ai", "weight": 2, "enabled": true },
+    { "name": "The Robot Report", "url": "https://www.therobotreport.com/feed/", "category": "robotics", "weight": 4, "enabled": true },
+    { "name": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss", "category": "robotics", "weight": 3, "enabled": true },
     { "name": "Zero Waste Europe", "url": "https://zerowasteeurope.eu/feed/", "category": "smart-kitchen", "weight": 3, "enabled": true },
     { "name": "FoodPrint", "url": "https://foodprint.org/feed/", "category": "smart-kitchen", "weight": 2, "enabled": true },
     { "name": "Zero Waste Chef", "url": "https://zerowastechef.com/feed/", "category": "smart-kitchen", "weight": 2, "enabled": true },
@@ -15,10 +26,12 @@
     { "name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "category": "news", "weight": 3, "enabled": true },
     { "name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "category": "news", "weight": 3, "enabled": true },
     { "name": "Hacker News", "url": "https://hnrss.org/frontpage", "category": "news", "weight": 1, "enabled": true },
-    { "name": "OpenAI Blog", "url": "https://openai.com/blog/rss.xml", "category": "news", "weight": 2, "enabled": true },
-    { "name": "Google DeepMind Blog", "url": "https://deepmind.google/blog/rss.xml", "category": "news", "weight": 2, "enabled": true },
     { "name": "USDA News", "url": "https://www.usda.gov/rss/home.xml", "category": "smart-kitchen", "weight": 3, "enabled": false, "note": "HTTP 403 for bots" },
     { "name": "Love Food Hate Waste", "url": "https://www.lovefoodhatewaste.com/rss.xml", "category": "smart-kitchen", "weight": 2, "enabled": false, "note": "HTTP 403 for bots" },
-    { "name": "Anthropic News", "url": "https://www.anthropic.com/news.rss", "category": "news", "weight": 2, "enabled": false, "note": "HTTP 404" }
+    { "name": "Anthropic News", "url": "https://www.anthropic.com/news.rss", "category": "ai", "weight": 2, "enabled": false, "note": "HTTP 404" },
+    { "name": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/", "category": "ai", "weight": 2, "enabled": false, "note": "HTTP 429 rate limited" },
+    { "name": "Microsoft AI Blog", "url": "https://blogs.microsoft.com/ai/feed/", "category": "ai", "weight": 2, "enabled": false, "note": "HTTP 410 gone" },
+    { "name": "Meta AI Blog", "url": "https://ai.meta.com/blog/rss/", "category": "ai", "weight": 2, "enabled": false, "note": "empty feed" },
+    { "name": "arXiv cs.AI", "url": "https://export.arxiv.org/rss/cs.AI", "category": "ai", "weight": 1, "enabled": false, "note": "empty feed" }
   ]
 }

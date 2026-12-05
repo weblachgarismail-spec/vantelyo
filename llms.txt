@@ -1,0 +1,23 @@
+# Vantelyo
+
+> Vantelyo is an independent editorial platform about technology, apps and smarter living. It publishes practical guides on AI, robotics, smart kitchens (food waste, storage, meal planning), digital life and privacy/security, in English, French and Arabic.
+
+## Key pages
+- [Blog](https://vantelyo.online/blog/): all articles, filtered by language and category
+- [Apps](https://vantelyo.online/apps/): the Vantelyo applications, including FreshGuard, a food-expiry tracker
+- [About](https://vantelyo.online/about.html): who publishes the site
+- [Contact](https://vantelyo.online/contact.html): how to reach the publisher
+- [RSS feed](https://vantelyo.online/feed.xml): newest published articles
+- [Privacy policy](https://vantelyo.online/privacy.html)
+
+## Topics covered
+- AI and LLMs: models, agents, tools, benchmarks and practical use
+- Robotics: robots, drones, autonomous systems and agents
+- Smart kitchen: food storage, expiry dates, reducing food waste
+- Digital life: productivity, phone organization and apps
+- Privacy and security: permissions, cookies, local storage and mobile privacy
+
+## Notes
+- Articles are published in English, French and Arabic; each article links its translations via hreflang.
+- Content is written and reviewed by the Vantelyo editorial team; drafts are never public.
+- We cite the original sources in each article.

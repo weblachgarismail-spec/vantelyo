@@ -185,10 +185,12 @@ function parseFeed(xml, feed) {
 
 // ---------------------------------------------------------------- scoring
 const KEYWORDS = {
+  ai: ['ai', 'model', 'llm', 'agent', 'chatgpt', 'claude', 'gemini', 'openai', 'anthropic', 'machine learning', 'neural', 'prompt', 'inference', 'training', 'benchmark', 'hugging face', 'deepmind'],
+  robotics: ['robot', 'robotics', 'drone', 'humanoid', 'autonomous', 'sensor', 'lidar', 'actuator', 'manipulation', 'warehouse', 'self-driving'],
   'smart-kitchen': ['food', 'waste', 'kitchen', 'cook', 'recipe', 'storage', 'fridge', 'freeze', 'compost', 'expiry', 'leftover'],
   'privacy-security': ['privacy', 'security', 'password', 'breach', 'malware', 'phishing', 'encryption', 'data', 'hack', 'scam', 'vulnerability'],
-  'digital-life': ['app', 'productivity', 'phone', 'android', 'ios', 'software', 'digital', 'workflow', 'tool', 'ai', 'automation'],
-  news: ['ai', 'model', 'research', 'chip', 'startup', 'launch', 'update', 'technology', 'science']
+  'digital-life': ['app', 'productivity', 'phone', 'android', 'ios', 'software', 'digital', 'workflow', 'tool', 'automation'],
+  news: ['launch', 'update', 'technology', 'science', 'company', 'announcement']
 };
 
 function freshnessScore(date) {
@@ -577,7 +579,7 @@ async function main() {
         slug,
         lang: 'en',
         category: item.category,
-        categoryLabel: ({ 'smart-kitchen': 'Smart Kitchen', 'privacy-security': 'Privacy & Security', 'digital-life': 'Digital Life', news: 'News' })[item.category] || item.category,
+        categoryLabel: ({ ai: 'AI', robotics: 'Robotics', 'smart-kitchen': 'Smart Kitchen', 'privacy-security': 'Privacy & Security', 'digital-life': 'Digital Life', news: 'News' })[item.category] || item.category,
         excerpt: article.excerpt.trim(),
         content: article.content,
         image: image ? image.url : '',

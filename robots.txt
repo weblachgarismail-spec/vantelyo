@@ -1,6 +1,48 @@
+# Vantelyo robots.txt
+# We welcome AI assistants and search crawlers: being cited in AI answers
+# is part of how readers find the blog.
+
+# Standard crawlers (search engines, RSS readers)
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /blog/post.html
+
+# AI assistants and AI search (explicit allow)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /admin.html
 
 Sitemap: https://vantelyo.online/sitemap.xml

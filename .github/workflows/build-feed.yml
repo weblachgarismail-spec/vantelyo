@@ -26,18 +26,20 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Build RSS feed
-        run: node scripts/build-feed.mjs
+      - name: Build RSS feed and listing JSON-LD
+        run: |
+          node scripts/build-feed.mjs
+          node scripts/build-listing-jsonld.mjs
 
-      - name: Commit feed
+      - name: Commit generated files
         run: |
           git config user.name "vantelyo-agent"
           git config user.email "agent@vantelyo.online"
-          git add feed.xml
+          git add feed.xml blog/index.html
           if git diff --cached --quiet; then
-            echo "Feed unchanged"
+            echo "Nothing changed"
           else
-            git commit -m "chore: rebuild RSS feed"
+            git commit -m "chore: rebuild RSS feed and listing JSON-LD"
             git pull --rebase origin main
             git push
           fi
