@@ -1,4 +1,12 @@
 {
-  "seen": [],
-  "lastRun": null
+  "seen": [
+    {
+      "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote",
+      "title": "Congress Could Put Encrypted Messaging at Risk in Next Week’s Defense Vote",
+      "at": "2026-12-05",
+      "status": "draft",
+      "attempts": 1
+    }
+  ],
+  "lastRun": "2026-12-05T19:22:43.393Z"
 }
