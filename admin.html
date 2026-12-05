@@ -59,6 +59,9 @@
     .alert-info { background: #eef4fb; color: #1d5a8a; border: 1px solid #bcd4ea; }
     .readonly-chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--cream); border: 1px solid var(--border); padding: 0.1rem 0.45rem; border-radius: 4px; font-size: 0.75rem; color: var(--text-muted); }
     .featured-badge { display: inline-block; background: var(--accent); color: var(--white); border-radius: 10px; padding: 1px 8px; font-size: 0.7rem; font-weight: 700; vertical-align: middle; }
+    .draft-badge { display: inline-block; background: #f0ad4e; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 0.7rem; font-weight: 700; vertical-align: middle; }
+    .btn-publish { background: transparent; border: 1px solid var(--dark-green); color: var(--dark-green); padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .btn-publish:hover { background: var(--dark-green); color: var(--white); }
     .lang-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
     .lang-grid .form-group { margin-bottom: 0; }
     .checkbox-row { display: flex; align-items: center; gap: 0.5rem; }
@@ -178,6 +181,17 @@
               <label for="blogDate">Date (YYYY-MM-DD) *</label>
               <input type="date" id="blogDate" required>
             </div>
+            <div class="form-group">
+              <label for="blogStatus">Status</label>
+              <select id="blogStatus">
+                <option value="published">Published (visible on the blog)</option>
+                <option value="draft">Draft (hidden from the blog until published)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="blogSources">Sources (one URL per line)</label>
+              <textarea id="blogSources" placeholder="https://source-1.example.com/article&#10;https://source-2.example.com/article"></textarea>
+            </div>
             <div class="form-actions">
               <button type="submit" class="btn-save" id="blogSubmitBtn">Save Post</button>
               <button type="button" class="btn-cancel-edit" id="blogCancelBtn" hidden>Cancel</button>
@@ -187,7 +201,14 @@
         </div>
 
         <div class="item-list">
-          <h3>Existing Posts (<span id="blogCount">0</span>)</h3>
+          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <h3 style="margin:0;">Existing Posts (<span id="blogCount">0</span>)</h3>
+            <select id="blogFilter" style="margin-left:auto; padding:0.4rem 0.6rem; border:1px solid var(--border); border-radius:6px;">
+              <option value="all">All posts</option>
+              <option value="draft">Drafts only</option>
+              <option value="published">Published only</option>
+            </select>
+          </div>
           <div id="blogList"></div>
         </div>
       </div>
@@ -559,24 +580,32 @@
 
     function renderBlogList() {
       blogListEl.innerHTML = '';
-      const items = state.blog.posts;
+      const filterEl = document.getElementById('blogFilter');
+      const filter = filterEl ? filterEl.value : 'all';
+      const items = state.blog.posts.filter(p => {
+        if (filter === 'draft') return p.status === 'draft';
+        if (filter === 'published') return p.status !== 'draft';
+        return true;
+      });
       document.getElementById('blogCount').textContent = items.length;
 
       if (items.length === 0) {
-        blogListEl.innerHTML = '<div class="empty-state">No posts yet. Add your first one above.</div>';
+        blogListEl.innerHTML = '<div class="empty-state">No posts match this filter.</div>';
         return;
       }
 
       for (const post of items) {
         const key = keyOfPost(post);
+        const isDraft = post.status === 'draft';
         const el = document.createElement('div');
         el.className = 'item-card';
         el.innerHTML =
           '<div>' +
-            '<h4>' + escapeHtml(post.title) + ' <span class="readonly-chip">' + escapeHtml(post.lang) + '</span></h4>' +
-            '<p>' + escapeHtml(post.slug) + ' · ' + escapeHtml(post.date) + '</p>' +
+            '<h4>' + escapeHtml(post.title) + ' <span class="readonly-chip">' + escapeHtml(post.lang) + '</span>' + (isDraft ? ' <span class="draft-badge">DRAFT</span>' : '') + '</h4>' +
+            '<p>' + escapeHtml(post.slug) + ' · ' + escapeHtml(post.date) + (Array.isArray(post.sources) && post.sources.length ? ' · ' + post.sources.length + ' source(s)' : '') + '</p>' +
           '</div>' +
           '<div class="item-actions">' +
+            (isDraft ? '<button type="button" class="btn-publish" data-action="publish" data-key="' + escapeHtml(key) + '">Publish</button>' : '') +
             '<button type="button" class="btn-edit" data-action="edit" data-key="' + escapeHtml(key) + '">Edit</button>' +
             '<button type="button" class="btn-delete" data-action="delete" data-key="' + escapeHtml(key) + '">Delete</button>' +
           '</div>';
@@ -596,6 +625,8 @@
       blogForm.reset();
       document.getElementById('blogKey').value = '';
       document.getElementById('blogDate').value = todayISO();
+      document.getElementById('blogStatus').value = 'published';
+      document.getElementById('blogSources').value = '';
       setBlogEditMode(false);
     }
 
@@ -611,6 +642,8 @@
       document.getElementById('blogImage').value = post.image || '';
       document.getElementById('blogReadTime').value = post.readTime || '';
       document.getElementById('blogDate').value = post.date || todayISO();
+      document.getElementById('blogStatus').value = post.status === 'draft' ? 'draft' : 'published';
+      document.getElementById('blogSources').value = joinLines(post.sources);
       setBlogEditMode(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -634,6 +667,8 @@
       const image = document.getElementById('blogImage').value.trim();
       const readTime = document.getElementById('blogReadTime').value.trim();
       const date = document.getElementById('blogDate').value;
+      const status = document.getElementById('blogStatus').value;
+      const sources = splitLines(document.getElementById('blogSources').value);
       const editing = state.editingBlog;
 
       if (!title || !slug || !excerpt || !content.trim() || !date) {
@@ -666,6 +701,8 @@
           readTime,
           date,
           lang,
+          status,
+          sources,
           updated: todayISO(),
           alternates: Array.isArray(editing && editing.alternates) ? editing.alternates : []
         }
@@ -692,6 +729,7 @@
     });
 
     document.getElementById('blogCancelBtn').addEventListener('click', resetBlogForm);
+    document.getElementById('blogFilter').addEventListener('change', renderBlogList);
 
     blogListEl.addEventListener('click', async (e) => {
       const btn = e.target.closest('button[data-action]');
@@ -702,6 +740,21 @@
 
       if (btn.getAttribute('data-action') === 'edit') {
         loadPostIntoForm(post);
+        return;
+      }
+
+      if (btn.getAttribute('data-action') === 'publish') {
+        if (!window.confirm('Publish "' + (post.title || post.slug) + '"?\n\nIt will become visible on the blog.')) return;
+        const updated = Object.assign({}, post, { status: 'published', publishedAt: todayISO() });
+        const posts = state.blog.posts.map(p => (p === post ? updated : p));
+        const newData = Object.assign({}, state.blog, { posts });
+        const result = await saveFile(BLOG_PATH, newData, state.blogSha);
+        if (!result.ok) return;
+        state.blog = newData;
+        state.blogSha = result.sha;
+        if (state.editingBlog === post) resetBlogForm();
+        renderBlogList();
+        showAlert('Post published.', 'success');
         return;
       }
 

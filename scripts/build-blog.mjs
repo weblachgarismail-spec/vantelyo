@@ -207,7 +207,7 @@ function patch(file, post) {
 function main() {
   const blog = JSON.parse(read(path.join(ROOT, '_data', 'blog.json')));
   const posts = Array.isArray(blog.posts) ? blog.posts : [];
-  const staticPosts = posts.filter((p) => p && p.static === true);
+  const staticPosts = posts.filter((p) => p && p.static === true && p.status !== 'draft');
 
   const results = [];
   for (const post of staticPosts) {

@@ -119,7 +119,7 @@
           var posts = Array.isArray(data.posts) ? data.posts : [];
           var post = posts.filter(function (item) { return item.slug === slug; })[0];
 
-          if (!post) {
+          if (!post || post.status === 'draft') {
             showMessage(tr('articleNotFound'));
             return;
           }

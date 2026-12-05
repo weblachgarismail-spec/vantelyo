@@ -237,7 +237,7 @@
         activeFilter = filter || 'all';
         var lang = currentLang();
         var pool = posts.filter(function (post) {
-          return (post.lang || 'en') === lang;
+          return (post.lang || 'en') === lang && post.status !== 'draft';
         });
         var visible = activeFilter === 'all'
           ? pool
