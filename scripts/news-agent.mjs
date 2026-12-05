@@ -1,0 +1,586 @@
+#!/usr/bin/env node
+/**
+ * Vantelyo news agent
+ * -------------------
+ * Collects items from reliable feeds, scores them, generates ONE original
+ * English article per run with Groq, validates it against strict editorial
+ * rules, optionally attaches a licensed Wikimedia Commons image, and appends
+ * it to _data/blog.json as a DRAFT (never published automatically).
+ *
+ * Usage:
+ *   node scripts/news-agent.mjs               # full run (needs GROQ_API_KEY)
+ *   node scripts/news-agent.mjs --dry-run     # collect + score only, no LLM, no writes
+ *   node scripts/news-agent.mjs --max=2       # override selection.maxPerRun
+ *   node scripts/news-agent.mjs --no-image    # skip the Wikimedia lookup
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BLOG_PATH = path.join(ROOT, '_data', 'blog.json');
+const STATE_PATH = path.join(ROOT, '_data', 'agent-state.json');
+const SOURCES_PATH = path.join(ROOT, '_data', 'sources.json');
+const RULES_PATH = path.join(ROOT, '_data', 'editorial-rules.json');
+
+const USER_AGENT = 'Mozilla/5.0 (compatible; VantelyoBot/1.0; +https://vantelyo.online)';
+const args = process.argv.slice(2);
+const DRY_RUN = args.includes('--dry-run');
+const NO_IMAGE = args.includes('--no-image');
+const MAX_OVERRIDE = (() => {
+  const a = args.find((x) => x.startsWith('--max='));
+  return a ? Number(a.split('=')[1]) : null;
+})();
+
+// ---------------------------------------------------------------- utilities
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function writeJson(file, data) {
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+function log(...parts) {
+  console.log('[agent]', ...parts);
+}
+
+function warn(...parts) {
+  console.warn('[agent]', ...parts);
+}
+
+function todayISO() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function decodeXmlEntities(value) {
+  return String(value || '')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+}
+
+function stripHtml(value) {
+  return decodeXmlEntities(
+    String(value || '')
+      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+      .replace(/<[^>]+>/g, ' ')
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function matchTag(block, tag) {
+  const m = block.match(new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)<\\/' + tag + '>', 'i'));
+  return m ? decodeXmlEntities(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')) : '';
+}
+
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-')
+    .slice(0, 80)
+    .replace(/-+$/g, '');
+}
+
+function visibleText(html) {
+  return stripHtml(String(html || '').replace(/<br\s*\/?>/gi, ' '));
+}
+
+function wordCount(html) {
+  const text = visibleText(html);
+  return text ? text.split(/\s+/).filter(Boolean).length : 0;
+}
+
+function tokenSet(value) {
+  return new Set(
+    String(value || '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 2)
+  );
+}
+
+function jaccard(a, b) {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const w of a) if (b.has(w)) inter += 1;
+  return inter / (a.size + b.size - inter);
+}
+
+function ngramSet(text, n) {
+  const words = String(text || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+  const set = new Set();
+  for (let i = 0; i + n <= words.length; i += 1) set.add(words.slice(i, i + n).join(' '));
+  return set;
+}
+
+function countCopiedNgrams(articleText, sourceText, n) {
+  const article = ngramSet(articleText, n);
+  const source = ngramSet(sourceText, n);
+  let count = 0;
+  for (const g of article) if (source.has(g)) count += 1;
+  return count;
+}
+
+async function fetchText(url, timeoutMs = 20000) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, */*' },
+    signal: AbortSignal.timeout(timeoutMs),
+    redirect: 'follow'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+  return res.text();
+}
+
+// ---------------------------------------------------------------- feed parsing
+function parseFeed(xml, feed) {
+  const blocks = [
+    ...[...xml.matchAll(/<item\b[\s\S]*?<\/item>/gi)].map((m) => m[0]),
+    ...[...xml.matchAll(/<entry\b[\s\S]*?<\/entry>/gi)].map((m) => m[0])
+  ];
+  const items = [];
+  for (const block of blocks) {
+    const title = stripHtml(matchTag(block, 'title'));
+    let link = stripHtml(matchTag(block, 'link'));
+    if (!link) {
+      const href = block.match(/<link[^>]*href="([^"]+)"/i);
+      if (href) link = decodeXmlEntities(href[1]);
+    }
+    const rawDate = matchTag(block, 'pubDate') || matchTag(block, 'published') || matchTag(block, 'updated') || matchTag(block, 'dc:date');
+    const date = rawDate ? new Date(rawDate) : null;
+    const description = stripHtml(
+      matchTag(block, 'description') || matchTag(block, 'summary') || matchTag(block, 'content:encoded') || matchTag(block, 'content')
+    ).slice(0, 1600);
+    if (!title || !link) continue;
+    items.push({
+      title,
+      link,
+      description,
+      date: date && !Number.isNaN(date.getTime()) ? date : null,
+      feedName: feed.name,
+      category: feed.category,
+      weight: feed.weight || 1
+    });
+  }
+  return items;
+}
+
+// ---------------------------------------------------------------- scoring
+const KEYWORDS = {
+  'smart-kitchen': ['food', 'waste', 'kitchen', 'cook', 'recipe', 'storage', 'fridge', 'freeze', 'compost', 'expiry', 'leftover'],
+  'privacy-security': ['privacy', 'security', 'password', 'breach', 'malware', 'phishing', 'encryption', 'data', 'hack', 'scam', 'vulnerability'],
+  'digital-life': ['app', 'productivity', 'phone', 'android', 'ios', 'software', 'digital', 'workflow', 'tool', 'ai', 'automation'],
+  news: ['ai', 'model', 'research', 'chip', 'startup', 'launch', 'update', 'technology', 'science']
+};
+
+function freshnessScore(date) {
+  if (!date) return 0;
+  const days = (Date.now() - date.getTime()) / 86400000;
+  if (days < 1) return 30;
+  if (days < 2) return 24;
+  if (days < 4) return 16;
+  if (days < 7) return 8;
+  return 0;
+}
+
+function keywordScore(item) {
+  const words = tokenSet(item.title + ' ' + item.description);
+  const keys = KEYWORDS[item.category] || [];
+  let hits = 0;
+  for (const k of keys) if (words.has(k)) hits += 1;
+  return Math.min(hits * 2, 12);
+}
+
+function scoreItem(item) {
+  return item.weight * 4 + freshnessScore(item.date) + keywordScore(item);
+}
+
+function isTooOld(item, maxAgeDays) {
+  if (!item.date) return false;
+  return (Date.now() - item.date.getTime()) / 86400000 > maxAgeDays;
+}
+
+// ---------------------------------------------------------------- LLM
+async function callGroq(messages, rules) {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) throw new Error('GROQ_API_KEY is not set');
+  const llm = rules.llm;
+  const res = await fetch(llm.baseUrl.replace(/\/$/, '') + '/chat/completions', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + apiKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      model: process.env.GROQ_MODEL || llm.model,
+      messages,
+      temperature: llm.temperature,
+      max_tokens: llm.maxTokens
+    }),
+    signal: AbortSignal.timeout(llm.timeoutMs || 120000)
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error('Groq HTTP ' + res.status + ': ' + text.slice(0, 400));
+  const data = JSON.parse(text);
+  const content = data?.choices?.[0]?.message?.content;
+  if (!content) throw new Error('Groq returned no content');
+  return content;
+}
+
+function extractJson(text) {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) throw new Error('Model output contains no JSON object');
+  return JSON.parse(text.slice(start, end + 1));
+}
+
+function buildMessages(item, rules, previousErrors) {
+  const a = rules.article;
+  const e = rules.editorial;
+  const system = [
+    'You are a senior editor at Vantelyo, a practical technology and smart-living blog.',
+    'You write original, accurate, useful articles in English.',
+    'You never copy sentences from the source material.',
+    'You never invent quotes, numbers, people or events that are not supported by the provided source material.',
+    'You output only valid JSON.'
+  ].join(' ');
+  const user = [
+    'SOURCE MATERIAL',
+    'Title: ' + item.title,
+    'URL: ' + item.link,
+    'Feed: ' + item.feedName,
+    'Category: ' + item.category,
+    'Excerpt: ' + (item.description || '(no excerpt provided)'),
+    '',
+    'TASK',
+    'Write one original article for Vantelyo inspired by this source.',
+    '',
+    'STRICT RULES',
+    '- Audience: ' + e.audience,
+    '- Tone: ' + e.tone,
+    '- Category: ' + item.category,
+    '- Length: ' + a.minWords + ' to ' + a.maxWords + ' words of visible text.',
+    '- Title: ' + a.minTitleChars + ' to ' + a.maxTitleChars + ' characters, informative, sentence case, no clickbait, no exclamation mark, do not reuse the source title.',
+    '- Excerpt: ' + a.minExcerptChars + ' to ' + a.maxExcerptChars + ' characters.',
+    '- Structure: one intro paragraph, ' + a.minH2 + ' to ' + a.maxH2 + ' H2 sections, at least one practical takeaway list (ul or ol), one closing paragraph.',
+    '- Allowed HTML tags only: ' + a.allowedTags.join(', ') + '.',
+    '- Never use: ' + a.forbiddenTags.join(', ') + '.',
+    '- Cite the source at least once with: <a href="' + item.link + '">source name</a>.',
+    '- Do not copy more than ' + a.copiedNgramSize + ' consecutive words from the source excerpt.',
+    '- Add real value: explain context, give concrete steps, compare options when relevant.',
+    '- No fabricated quotes. ' + (e.noMedicalAdvice ? 'No medical advice. ' : '') + (e.noPoliticalOpinion ? 'No political opinion. ' : ''),
+    '- imageQuery: 2 to 5 English words describing a relevant photo for Wikimedia Commons.',
+    '',
+    'Return strict JSON with exactly these keys:',
+    '{ "title": "...", "excerpt": "...", "content": "<p>...</p>", "imageQuery": "..." }',
+    previousErrors && previousErrors.length
+      ? '\nYour previous attempt was rejected for these reasons:\n- ' + previousErrors.join('\n- ') + '\nFix every issue.'
+      : ''
+  ].join('\n');
+  return [
+    { role: 'system', content: system },
+    { role: 'user', content: user }
+  ];
+}
+
+// ---------------------------------------------------------------- sanitize + validation
+function sanitizeHtml(html, rules) {
+  let out = String(html || '');
+  const forbidden = rules.article.forbiddenTags.join('|');
+  out = out.replace(new RegExp('<(?:' + forbidden + ')\\b[^>]*>[\\s\\S]*?<\\/(?:' + forbidden + ')>', 'gi'), '');
+  out = out.replace(new RegExp('<(?:' + forbidden + ')\\b[^>]*\\/?>', 'gi'), '');
+  out = out.replace(/<\/?h1\b[^>]*>/gi, '');
+  out = out.replace(/<([a-z0-9]+)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi, (m, tag, attrs) => {
+    const t = tag.toLowerCase();
+    if (t === 'a') {
+      const href = (attrs.match(/href\s*=\s*"([^"]+)"/i) || attrs.match(/href\s*=\s*'([^']+)'/i) || [])[1];
+      return href ? '<a href="' + href + '" rel="noopener">' : '';
+    }
+    return '<' + t + '>';
+  });
+  out = out.replace(/<\/?a\b[^>]*>/gi, (m) => (m.startsWith('</') ? '</a>' : (m.includes('href=') ? m : '')));
+  return out.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function validateArticle(candidate, item, rules) {
+  const errors = [];
+  const a = rules.article;
+  const title = String(candidate.title || '').trim();
+  const excerpt = String(candidate.excerpt || '').trim();
+  const content = String(candidate.content || '').trim();
+
+  if (title.length < a.minTitleChars || title.length > a.maxTitleChars) {
+    errors.push('title length ' + title.length + ' outside ' + a.minTitleChars + '-' + a.maxTitleChars);
+  }
+  for (const p of a.forbiddenTitlePatterns) {
+    try { if (new RegExp(p, 'i').test(title)) errors.push('title matches forbidden pattern: ' + p); } catch (e) { /* ignore bad pattern */ }
+  }
+  if (title.endsWith('!')) errors.push('title must not end with an exclamation mark');
+
+  if (excerpt.length < a.minExcerptChars || excerpt.length > a.maxExcerptChars) {
+    errors.push('excerpt length ' + excerpt.length + ' outside ' + a.minExcerptChars + '-' + a.maxExcerptChars);
+  }
+
+  const words = wordCount(content);
+  if (words < a.minWords) errors.push('article has ' + words + ' words, minimum is ' + a.minWords);
+  if (words > a.maxWords) errors.push('article has ' + words + ' words, maximum is ' + a.maxWords);
+
+  const h2 = (content.match(/<h2\b/gi) || []).length;
+  if (h2 < a.minH2) errors.push('article has ' + h2 + ' H2 sections, minimum is ' + a.minH2);
+  if (h2 > a.maxH2) errors.push('article has ' + h2 + ' H2 sections, maximum is ' + a.maxH2);
+
+  const tagMatches = [...content.matchAll(/<\/?([a-z0-9]+)\b/gi)].map((m) => m[1].toLowerCase());
+  for (const t of tagMatches) {
+    if (!a.allowedTags.includes(t)) errors.push('disallowed tag: ' + t);
+  }
+
+  if (a.requireSourceLink && !content.includes(item.link)) {
+    errors.push('article must link to the source URL: ' + item.link);
+  }
+
+  const copied = countCopiedNgrams(visibleText(content), item.description || '', a.copiedNgramSize);
+  if (copied > a.maxCopiedNgrams) {
+    errors.push('too many copied ' + a.copiedNgramSize + '-word sequences from the source: ' + copied);
+  }
+
+  const lower = visibleText(content).toLowerCase();
+  for (const p of a.forbiddenContentPatterns) {
+    try { if (new RegExp(p, 'i').test(lower)) errors.push('content matches forbidden pattern: ' + p); } catch (e) { /* ignore */ }
+  }
+
+  return { errors, words, h2 };
+}
+
+// ---------------------------------------------------------------- Wikimedia image
+function licenseAllowed(license, allowed) {
+  const clean = String(license || '').trim();
+  if (!clean) return false;
+  return allowed.some((l) => clean.toLowerCase().startsWith(l.toLowerCase()) || clean.toLowerCase().includes(l.toLowerCase()));
+}
+
+async function findWikimediaImage(query, rules) {
+  if (!query) return null;
+  const params = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: query + ' filetype:bitmap',
+    gsrnamespace: '6',
+    gsrlimit: '10',
+    prop: 'imageinfo',
+    iiprop: 'url|size|extmetadata',
+    iiurlwidth: '1200',
+    format: 'json',
+    origin: '*'
+  });
+  const res = await fetch('https://commons.wikimedia.org/w/api.php?' + params.toString(), {
+    headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+  for (const page of pages) {
+    const info = page.imageinfo && page.imageinfo[0];
+    if (!info) continue;
+    if ((info.width || 0) < rules.image.minWidth) continue;
+    const meta = info.extmetadata || {};
+    const license = meta.LicenseShortName?.value || '';
+    if (!licenseAllowed(license, rules.image.allowedLicenses)) continue;
+    return {
+      url: info.thumburl || info.url,
+      credit: stripHtml(meta.Artist?.value || meta.Credit?.value || 'Wikimedia Commons'),
+      license,
+      source: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(page.title || '')
+    };
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- main
+async function collectCandidates(sources, blog, state, rules) {
+  const all = [];
+  for (const feed of sources.feeds.filter((f) => f.enabled !== false)) {
+    try {
+      const xml = await fetchText(feed.url);
+      const items = parseFeed(xml, feed);
+      all.push(...items);
+      log('feed', feed.name + ':', items.length, 'items');
+    } catch (e) {
+      warn('feed failed', feed.name + ':', e.message);
+    }
+  }
+
+  const seen = new Map((state.seen || []).map((s) => [s.url, s]));
+  const blogTitles = blog.posts.map((p) => tokenSet(p.title));
+  const blogSlugs = new Set(blog.posts.map((p) => p.slug));
+  const candidates = [];
+
+  for (const item of all) {
+    if (!item.link || !item.title) continue;
+    if (isTooOld(item, rules.selection.maxAgeDays)) continue;
+    const prev = seen.get(item.link);
+    if (prev && (prev.status === 'draft' || (prev.attempts || 0) >= 2)) continue;
+    if (blogSlugs.has(slugify(item.title))) continue;
+    const t = tokenSet(item.title);
+    if (blogTitles.some((bt) => jaccard(t, bt) > 0.6)) continue;
+    candidates.push(Object.assign({}, item, { score: scoreItem(item) }));
+  }
+
+  candidates.sort((x, y) => y.score - x.score);
+  return candidates;
+}
+
+async function generateValidatedArticle(item, rules) {
+  let previousErrors = null;
+  for (let attempt = 0; attempt <= rules.article.maxRegenerations; attempt += 1) {
+    log('generating (attempt ' + (attempt + 1) + ') for:', item.title.slice(0, 90));
+    const raw = await callGroq(buildMessages(item, rules, previousErrors), rules);
+    const parsed = extractJson(raw);
+    parsed.content = sanitizeHtml(parsed.content, rules);
+    const check = validateArticle(parsed, item, rules);
+    if (!check.errors.length) {
+      log('article valid:', check.words, 'words,', check.h2, 'H2');
+      return parsed;
+    }
+    previousErrors = check.errors;
+    warn('attempt rejected:', check.errors.join(' | '));
+  }
+  return null;
+}
+
+async function main() {
+  const sources = readJson(SOURCES_PATH);
+  const rules = readJson(RULES_PATH);
+  const blog = readJson(BLOG_PATH);
+  const state = fs.existsSync(STATE_PATH)
+    ? readJson(STATE_PATH)
+    : { seen: [], lastRun: null };
+
+  const maxPerRun = MAX_OVERRIDE || rules.selection.maxPerRun;
+  const candidates = await collectCandidates(sources, blog, state, rules);
+
+  log(candidates.length, 'candidate(s) after dedupe');
+  for (const c of candidates.slice(0, 10)) {
+    log('  ' + c.score + '  [' + c.category + ']  ' + c.title.slice(0, 100));
+  }
+
+  if (DRY_RUN) {
+    log('dry run: stopping before generation and writes');
+    return;
+  }
+
+  const selected = candidates.filter((c) => c.score >= rules.selection.minScore).slice(0, maxPerRun);
+  if (!selected.length) {
+    log('nothing relevant enough today, no draft created');
+    state.lastRun = new Date().toISOString();
+    writeJson(STATE_PATH, state);
+    return;
+  }
+
+  let created = 0;
+  for (const item of selected) {
+    const prev = (state.seen || []).find((s) => s.url === item.link);
+    try {
+      const article = await generateValidatedArticle(item, rules);
+      if (!article) {
+        if (prev) prev.attempts = (prev.attempts || 0) + 1;
+        else state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'failed', attempts: 1 });
+        continue;
+      }
+
+      let image = null;
+      if (!NO_IMAGE) {
+        try {
+          image = await findWikimediaImage(article.imageQuery || item.title, rules);
+          log(image ? 'image: ' + image.license + ' ' + image.url : 'no licensed Wikimedia image found, leaving it empty');
+        } catch (e) {
+          warn('image lookup failed:', e.message);
+        }
+      }
+
+      const baseSlug = slugify(article.title);
+      let slug = baseSlug;
+      let n = 2;
+      while (blog.posts.some((p) => p.slug === slug)) {
+        slug = baseSlug + '-' + n;
+        n += 1;
+      }
+
+      const words = wordCount(article.content);
+      const post = {
+        id: String(Date.now()),
+        title: article.title.trim(),
+        slug,
+        lang: 'en',
+        category: item.category,
+        categoryLabel: ({ 'smart-kitchen': 'Smart Kitchen', 'privacy-security': 'Privacy & Security', 'digital-life': 'Digital Life', news: 'News' })[item.category] || item.category,
+        excerpt: article.excerpt.trim(),
+        content: article.content,
+        image: image ? image.url : '',
+        readTime: Math.max(rules.article.minReadTimeMinutes, Math.round(words / 200)) + ' min',
+        date: todayISO(),
+        updated: todayISO(),
+        status: 'draft',
+        static: false,
+        alternates: [],
+        author: 'Vantelyo',
+        publisher: 'Vantelyo',
+        sources: [item.link],
+        sourceTitle: item.title,
+        generatedBy: 'news-agent'
+      };
+      if (image) {
+        post.imageCredit = image.credit;
+        post.imageLicense = image.license;
+        post.imageSource = image.source;
+      }
+
+      blog.posts.unshift(post);
+      created += 1;
+      state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'draft', attempts: 1 });
+      log('draft created:', slug);
+    } catch (e) {
+      warn('generation failed for', item.title.slice(0, 80) + ':', e.message);
+      if (prev) prev.attempts = (prev.attempts || 0) + 1;
+      else state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'failed', attempts: 1 });
+    }
+  }
+
+  state.seen = (state.seen || []).slice(-rules.selection.maxSeenEntries);
+  state.lastRun = new Date().toISOString();
+
+  if (created > 0) {
+    writeJson(BLOG_PATH, blog);
+    log(created, 'draft(s) added to blog.json');
+  } else {
+    log('no draft created this run');
+  }
+  writeJson(STATE_PATH, state);
+}
+
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (IS_MAIN) {
+  main().catch((e) => {
+    console.error('[agent] fatal:', e);
+    process.exit(1);
+  });
+}
+
+export { sanitizeHtml, validateArticle, countCopiedNgrams, wordCount, slugify, parseFeed };

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "llm": {
+    "provider": "groq",
+    "baseUrl": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0.35,
+    "maxTokens": 6000,
+    "timeoutMs": 120000
+  },
+  "selection": {
+    "maxPerRun": 1,
+    "maxAgeDays": 7,
+    "minScore": 12,
+    "maxSeenEntries": 1000
+  },
+  "article": {
+    "minWords": 900,
+    "maxWords": 1800,
+    "minH2": 3,
+    "maxH2": 7,
+    "minTitleChars": 30,
+    "maxTitleChars": 70,
+    "minExcerptChars": 90,
+    "maxExcerptChars": 170,
+    "minReadTimeMinutes": 5,
+    "requireSourceLink": true,
+    "maxCopiedNgrams": 3,
+    "copiedNgramSize": 8,
+    "maxRegenerations": 1,
+    "forbiddenTitlePatterns": [
+      "!$",
+      "\\bshocking\\b",
+      "you won'?t believe",
+      "\\bthis is why\\b",
+      "\\bwhat happened next\\b",
+      "\\bAI\\b.*\\bAI\\b"
+    ],
+    "forbiddenContentPatterns": [
+      "as an ai",
+      "i cannot",
+      "i'm sorry, but",
+      "lorem ipsum",
+      "\\[insert",
+      "{{",
+      "}}"
+    ],
+    "allowedTags": ["h2", "h3", "p", "ul", "ol", "li", "strong", "em", "a", "blockquote"],
+    "forbiddenTags": ["h1", "img", "script", "style", "iframe", "form", "input", "video", "audio", "svg"],
+    "requiredSectionsHint": "Intro paragraph, 3 to 6 H2 sections, at least one practical takeaway list, closing paragraph with a source link"
+  },
+  "image": {
+    "provider": "wikimedia",
+    "minWidth": 800,
+    "maxPerArticle": 1,
+    "allowedLicenses": [
+      "CC0",
+      "Public domain",
+      "PD",
+      "CC BY",
+      "CC BY-SA",
+      "CC BY 2.0",
+      "CC BY 3.0",
+      "CC BY 4.0",
+      "CC BY-SA 2.0",
+      "CC BY-SA 3.0",
+      "CC BY-SA 4.0"
+    ]
+  },
+  "editorial": {
+    "tone": "Clear, practical, neutral. No hype, no clickbait, no first person.",
+    "audience": "General readers interested in smart kitchen habits, digital life, privacy and technology.",
+    "mustCiteSource": true,
+    "noFabricatedQuotes": true,
+    "noMedicalAdvice": true,
+    "noPoliticalOpinion": true
+  }
+}

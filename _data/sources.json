@@ -1,0 +1,24 @@
+{
+  "feeds": [
+    { "name": "Zero Waste Europe", "url": "https://zerowasteeurope.eu/feed/", "category": "smart-kitchen", "weight": 3, "enabled": true },
+    { "name": "FoodPrint", "url": "https://foodprint.org/feed/", "category": "smart-kitchen", "weight": 2, "enabled": true },
+    { "name": "Zero Waste Chef", "url": "https://zerowastechef.com/feed/", "category": "smart-kitchen", "weight": 2, "enabled": true },
+    { "name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "category": "privacy-security", "weight": 4, "enabled": true },
+    { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "category": "privacy-security", "weight": 3, "enabled": true },
+    { "name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews", "category": "privacy-security", "weight": 3, "enabled": true },
+    { "name": "EFF Deeplinks", "url": "https://www.eff.org/rss/updates.xml", "category": "privacy-security", "weight": 3, "enabled": true },
+    { "name": "The Register", "url": "https://www.theregister.com/headlines.atom", "category": "privacy-security", "weight": 2, "enabled": true },
+    { "name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "category": "digital-life", "weight": 3, "enabled": true },
+    { "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index", "category": "digital-life", "weight": 3, "enabled": true },
+    { "name": "Lifehacker", "url": "https://lifehacker.com/rss", "category": "digital-life", "weight": 2, "enabled": true },
+    { "name": "Zapier Blog", "url": "https://zapier.com/blog/feeds/latest/", "category": "digital-life", "weight": 2, "enabled": true },
+    { "name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "category": "news", "weight": 3, "enabled": true },
+    { "name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "category": "news", "weight": 3, "enabled": true },
+    { "name": "Hacker News", "url": "https://hnrss.org/frontpage", "category": "news", "weight": 1, "enabled": true },
+    { "name": "OpenAI Blog", "url": "https://openai.com/blog/rss.xml", "category": "news", "weight": 2, "enabled": true },
+    { "name": "Google DeepMind Blog", "url": "https://deepmind.google/blog/rss.xml", "category": "news", "weight": 2, "enabled": true },
+    { "name": "USDA News", "url": "https://www.usda.gov/rss/home.xml", "category": "smart-kitchen", "weight": 3, "enabled": false, "note": "HTTP 403 for bots" },
+    { "name": "Love Food Hate Waste", "url": "https://www.lovefoodhatewaste.com/rss.xml", "category": "smart-kitchen", "weight": 2, "enabled": false, "note": "HTTP 403 for bots" },
+    { "name": "Anthropic News", "url": "https://www.anthropic.com/news.rss", "category": "news", "weight": 2, "enabled": false, "note": "HTTP 404" }
+  ]
+}
