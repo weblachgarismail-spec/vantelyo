@@ -374,6 +374,18 @@ function licenseAllowed(license, allowed) {
   return allowed.some((l) => clean.toLowerCase().startsWith(l.toLowerCase()) || clean.toLowerCase().includes(l.toLowerCase()));
 }
 
+function cleanImageUrl(value) {
+  try {
+    const url = new URL(value);
+    for (const key of [...url.searchParams.keys()]) {
+      if (key.startsWith('utm_')) url.searchParams.delete(key);
+    }
+    return url.toString();
+  } catch (e) {
+    return value;
+  }
+}
+
 async function findWikimediaImage(query, rules) {
   if (!query) return null;
   const params = new URLSearchParams({
@@ -403,7 +415,7 @@ async function findWikimediaImage(query, rules) {
     const license = meta.LicenseShortName?.value || '';
     if (!licenseAllowed(license, rules.image.allowedLicenses)) continue;
     return {
-      url: info.thumburl || info.url,
+      url: cleanImageUrl(info.thumburl || info.url),
       credit: stripHtml(meta.Artist?.value || meta.Credit?.value || 'Wikimedia Commons'),
       license,
       source: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(page.title || '')
