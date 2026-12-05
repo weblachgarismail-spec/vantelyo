@@ -8,8 +8,14 @@
       "category": "smart-kitchen",
       "intent": "informational",
       "priority": 1,
-      "keywords": ["fridge", "storage", "how long", "food", "expiration"],
-      "status": "todo"
+      "keywords": [
+        "fridge",
+        "storage",
+        "how long",
+        "food",
+        "expiration"
+      ],
+      "status": "merged"
     },
     {
       "id": "freezing-guide",
@@ -17,7 +23,12 @@
       "category": "smart-kitchen",
       "intent": "informational",
       "priority": 2,
-      "keywords": ["freeze", "freezing", "leftovers", "food waste"],
+      "keywords": [
+        "freeze",
+        "freezing",
+        "leftovers",
+        "food waste"
+      ],
       "status": "todo"
     },
     {
@@ -26,7 +37,12 @@
       "category": "smart-kitchen",
       "intent": "informational",
       "priority": 3,
-      "keywords": ["fridge", "storage", "food", "waste"],
+      "keywords": [
+        "fridge",
+        "storage",
+        "food",
+        "waste"
+      ],
       "status": "todo"
     },
     {
@@ -35,8 +51,13 @@
       "category": "smart-kitchen",
       "intent": "informational",
       "priority": 4,
-      "keywords": ["expiry", "use by", "best before", "dates"],
-      "status": "todo"
+      "keywords": [
+        "expiry",
+        "use by",
+        "best before",
+        "dates"
+      ],
+      "status": "merged"
     },
     {
       "id": "remove-preinstalled-apps",
@@ -44,7 +65,12 @@
       "category": "digital-life",
       "intent": "informational",
       "priority": 5,
-      "keywords": ["android", "bloatware", "apps", "remove"],
+      "keywords": [
+        "android",
+        "bloatware",
+        "apps",
+        "remove"
+      ],
       "status": "todo"
     },
     {
@@ -53,7 +79,13 @@
       "category": "digital-life",
       "intent": "informational",
       "priority": 6,
-      "keywords": ["battery", "phone", "settings", "android", "iphone"],
+      "keywords": [
+        "battery",
+        "phone",
+        "settings",
+        "android",
+        "iphone"
+      ],
       "status": "todo"
     },
     {
@@ -62,7 +94,12 @@
       "category": "privacy-security",
       "intent": "informational",
       "priority": 7,
-      "keywords": ["gdpr", "privacy", "rights", "data"],
+      "keywords": [
+        "gdpr",
+        "privacy",
+        "rights",
+        "data"
+      ],
       "status": "todo"
     },
     {
@@ -71,8 +108,14 @@
       "category": "privacy-security",
       "intent": "informational",
       "priority": 8,
-      "keywords": ["app", "spyware", "permissions", "privacy", "phone"],
-      "status": "todo"
+      "keywords": [
+        "app",
+        "spyware",
+        "permissions",
+        "privacy",
+        "phone"
+      ],
+      "status": "merged"
     },
     {
       "id": "ad-cookies-off",
@@ -80,8 +123,14 @@
       "category": "privacy-security",
       "intent": "informational",
       "priority": 9,
-      "keywords": ["cookies", "ads", "android", "iphone", "tracking"],
-      "status": "todo"
+      "keywords": [
+        "cookies",
+        "ads",
+        "android",
+        "iphone",
+        "tracking"
+      ],
+      "status": "merged"
     },
     {
       "id": "offline-ai-apps",
@@ -89,7 +138,13 @@
       "category": "news",
       "intent": "informational",
       "priority": 10,
-      "keywords": ["ai", "offline", "apps", "phone", "privacy"],
+      "keywords": [
+        "ai",
+        "offline",
+        "apps",
+        "phone",
+        "privacy"
+      ],
       "status": "todo"
     }
   ]
