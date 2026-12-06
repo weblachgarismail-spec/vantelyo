@@ -33,15 +33,29 @@
       "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
       "at": "2026-12-06",
       "status": "failed",
-      "attempts": 1
+      "attempts": 2
     },
     {
       "url": "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites",
       "title": "How EFF and Certbot Are Working to Protect Websites",
       "at": "2026-12-06",
       "status": "failed",
+      "attempts": 2
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+      "title": "datasette-llm 0.2a0",
+      "at": "2026-12-06",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/how-to-avoid-the-high-costs-of-traditional-business-ownership-while-building-a-business-for-long-term-growth",
+      "title": "How to Avoid the High Costs of Traditional Business Ownership While Building a Business for Long-Term Growth",
+      "at": "2026-12-06",
+      "status": "failed",
       "attempts": 1
     }
   ],
-  "lastRun": "2026-12-06T13:22:37.162Z"
+  "lastRun": "2026-12-06T16:08:57.350Z"
 }
