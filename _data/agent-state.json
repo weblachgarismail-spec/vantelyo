@@ -13,7 +13,14 @@
       "at": "2026-12-05",
       "status": "failed",
       "attempts": 2
+    },
+    {
+      "url": "https://www.theverge.com/tech/1050315/telepathic-instruments-charl-laubscher-interview",
+      "title": "Telepathic Instruments co-founder Charl Laubscher feels ‘gross’ about how much he relies on Google",
+      "at": "2026-12-06",
+      "status": "failed",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-06T00:46:48.263Z"
+  "lastRun": "2026-12-06T13:01:13.232Z"
 }
