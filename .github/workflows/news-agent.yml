@@ -40,5 +40,6 @@ jobs:
             echo "No draft changes this run"
           else
             git commit -m "agent: new draft article"
+            git pull --rebase origin main
             git push
           fi

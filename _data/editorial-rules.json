@@ -17,7 +17,7 @@
     "newsPenalty": 8,
     "planMatchBonus": 15,
     "evergreenKeywords": ["how", "guide", "best", "vs", "what", "why", "explained", "tips", "checklist", "complete", "fix", "stop", "remove", "turn off", "settings"],
-    "preferCategories": ["ai", "robotics", "smart-kitchen", "privacy-security", "digital-life"]
+    "preferCategories": ["ai", "robotics", "make-money", "smart-kitchen", "privacy-security", "digital-life"]
   },
   "article": {
     "minWords": 1200,

@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "note": "Evergreen topics to write before generic news. AI and robotics are the priority themes. The agent boosts feed items that match these topics; reviewed manually.",
+  "version": 3,
+  "note": "Evergreen topics to write before generic news. AI, robotics and make-money are the priority themes. The agent boosts feed items that match these topics; reviewed manually.",
   "topics": [
     {
       "id": "ai-agents-guide",
@@ -8,7 +8,13 @@
       "category": "ai",
       "intent": "informational",
       "priority": 1,
-      "keywords": ["ai agent", "agents", "agentic", "tool use", "automation"],
+      "keywords": [
+        "ai agent",
+        "agents",
+        "agentic",
+        "tool use",
+        "automation"
+      ],
       "status": "todo"
     },
     {
@@ -17,7 +23,82 @@
       "category": "robotics",
       "intent": "informational",
       "priority": 2,
-      "keywords": ["humanoid", "robot", "robotics", "automation"],
+      "keywords": [
+        "humanoid",
+        "robot",
+        "robotics",
+        "automation"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "make-money-ai-tools",
+      "title": "How to Make Money with AI Tools in 2026: A Realistic Guide",
+      "category": "make-money",
+      "intent": "informational",
+      "priority": 3,
+      "keywords": [
+        "make money",
+        "ai tools",
+        "business",
+        "income"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "adsense-small-blog-earnings",
+      "title": "Google AdSense: How Much Do Small Blogs Really Earn?",
+      "category": "make-money",
+      "intent": "informational",
+      "priority": 4,
+      "keywords": [
+        "adsense",
+        "earnings",
+        "blog",
+        "revenue"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "youtube-ai-workflow",
+      "title": "Starting a YouTube Channel with AI: A Practical Workflow",
+      "category": "make-money",
+      "intent": "informational",
+      "priority": 5,
+      "keywords": [
+        "youtube",
+        "content creation",
+        "video",
+        "ai"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "amazon-beginners",
+      "title": "Selling on Amazon in 2026: What Beginners Should Know",
+      "category": "make-money",
+      "intent": "informational",
+      "priority": 6,
+      "keywords": [
+        "amazon",
+        "ecommerce",
+        "selling",
+        "business"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "ai-video-generation",
+      "title": "AI Video Generation for Creators: Tools and Limits",
+      "category": "make-money",
+      "intent": "informational",
+      "priority": 7,
+      "keywords": [
+        "ai video",
+        "generation",
+        "creator",
+        "content"
+      ],
       "status": "todo"
     },
     {
@@ -25,8 +106,14 @@
       "title": "Using AI Chatbots Without Giving Away Your Data",
       "category": "ai",
       "intent": "informational",
-      "priority": 3,
-      "keywords": ["chatgpt", "claude", "gemini", "privacy", "data"],
+      "priority": 8,
+      "keywords": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "privacy",
+        "data"
+      ],
       "status": "todo"
     },
     {
@@ -34,8 +121,12 @@
       "title": "Robot Vacuum Buying Guide: What Actually Matters",
       "category": "robotics",
       "intent": "commercial",
-      "priority": 4,
-      "keywords": ["robot vacuum", "robotics", "smart home"],
+      "priority": 9,
+      "keywords": [
+        "robot vacuum",
+        "robotics",
+        "smart home"
+      ],
       "status": "todo"
     },
     {
@@ -43,8 +134,14 @@
       "title": "Offline AI on Your Phone: Apps That Work Without Internet",
       "category": "ai",
       "intent": "informational",
-      "priority": 5,
-      "keywords": ["ai", "offline", "apps", "phone", "privacy"],
+      "priority": 10,
+      "keywords": [
+        "ai",
+        "offline",
+        "apps",
+        "phone",
+        "privacy"
+      ],
       "status": "todo"
     },
     {
@@ -52,8 +149,13 @@
       "title": "Can You Freeze Eggs, Rice or Avocados? A Complete Freezing Guide",
       "category": "smart-kitchen",
       "intent": "informational",
-      "priority": 6,
-      "keywords": ["freeze", "freezing", "leftovers", "food waste"],
+      "priority": 11,
+      "keywords": [
+        "freeze",
+        "freezing",
+        "leftovers",
+        "food waste"
+      ],
       "status": "todo"
     },
     {
@@ -61,8 +163,13 @@
       "title": "15 Foods You Should Never Store in the Fridge",
       "category": "smart-kitchen",
       "intent": "informational",
-      "priority": 7,
-      "keywords": ["fridge", "storage", "food", "waste"],
+      "priority": 12,
+      "keywords": [
+        "fridge",
+        "storage",
+        "food",
+        "waste"
+      ],
       "status": "todo"
     },
     {
@@ -70,8 +177,13 @@
       "title": "How to Remove Preinstalled Apps from Your Android Phone (No Root)",
       "category": "digital-life",
       "intent": "informational",
-      "priority": 8,
-      "keywords": ["android", "bloatware", "apps", "remove"],
+      "priority": 13,
+      "keywords": [
+        "android",
+        "bloatware",
+        "apps",
+        "remove"
+      ],
       "status": "todo"
     },
     {
@@ -79,8 +191,14 @@
       "title": "10 Phone Battery Settings That Actually Extend Its Life",
       "category": "digital-life",
       "intent": "informational",
-      "priority": 9,
-      "keywords": ["battery", "phone", "settings", "android", "iphone"],
+      "priority": 14,
+      "keywords": [
+        "battery",
+        "phone",
+        "settings",
+        "android",
+        "iphone"
+      ],
       "status": "todo"
     },
     {
@@ -88,8 +206,13 @@
       "title": "GDPR for Beginners: What Rights Do You Actually Have?",
       "category": "privacy-security",
       "intent": "informational",
-      "priority": 10,
-      "keywords": ["gdpr", "privacy", "rights", "data"],
+      "priority": 15,
+      "keywords": [
+        "gdpr",
+        "privacy",
+        "rights",
+        "data"
+      ],
       "status": "todo"
     },
     {
@@ -97,8 +220,14 @@
       "title": "How Long Can You Store Each Food in the Fridge? A Complete Chart",
       "category": "smart-kitchen",
       "intent": "informational",
-      "priority": 11,
-      "keywords": ["fridge", "storage", "how long", "food", "expiration"],
+      "priority": 16,
+      "keywords": [
+        "fridge",
+        "storage",
+        "how long",
+        "food",
+        "expiration"
+      ],
       "status": "merged"
     },
     {
@@ -106,8 +235,13 @@
       "title": "Expiry Dates Explained: Use By, Best Before and Lot Numbers",
       "category": "smart-kitchen",
       "intent": "informational",
-      "priority": 12,
-      "keywords": ["expiry", "use by", "best before", "dates"],
+      "priority": 17,
+      "keywords": [
+        "expiry",
+        "use by",
+        "best before",
+        "dates"
+      ],
       "status": "merged"
     },
     {
@@ -115,8 +249,14 @@
       "title": "How to Tell If an App Is Spying on You: Concrete Signs",
       "category": "privacy-security",
       "intent": "informational",
-      "priority": 13,
-      "keywords": ["app", "spyware", "permissions", "privacy", "phone"],
+      "priority": 18,
+      "keywords": [
+        "app",
+        "spyware",
+        "permissions",
+        "privacy",
+        "phone"
+      ],
       "status": "merged"
     },
     {
@@ -124,8 +264,14 @@
       "title": "How to Turn Off Advertising Cookies on Android and iPhone (2026)",
       "category": "privacy-security",
       "intent": "informational",
-      "priority": 14,
-      "keywords": ["cookies", "ads", "android", "iphone", "tracking"],
+      "priority": 19,
+      "keywords": [
+        "cookies",
+        "ads",
+        "android",
+        "iphone",
+        "tracking"
+      ],
       "status": "merged"
     }
   ]

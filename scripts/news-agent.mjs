@@ -187,6 +187,7 @@ function parseFeed(xml, feed) {
 const KEYWORDS = {
   ai: ['ai', 'model', 'llm', 'agent', 'chatgpt', 'claude', 'gemini', 'openai', 'anthropic', 'machine learning', 'neural', 'prompt', 'inference', 'training', 'benchmark', 'hugging face', 'deepmind'],
   robotics: ['robot', 'robotics', 'drone', 'humanoid', 'autonomous', 'sensor', 'lidar', 'actuator', 'manipulation', 'warehouse', 'self-driving'],
+  'make-money': ['money', 'monetize', 'monetization', 'revenue', 'income', 'earn', 'business', 'adsense', 'amazon', 'creator', 'creators', 'youtube', 'tiktok', 'instagram', 'affiliate', 'ecommerce', 'saas', 'startup', 'freelance', 'video', 'ai tools', 'passive income', 'content creation'],
   'smart-kitchen': ['food', 'waste', 'kitchen', 'cook', 'recipe', 'storage', 'fridge', 'freeze', 'compost', 'expiry', 'leftover'],
   'privacy-security': ['privacy', 'security', 'password', 'breach', 'malware', 'phishing', 'encryption', 'data', 'hack', 'scam', 'vulnerability'],
   'digital-life': ['app', 'productivity', 'phone', 'android', 'ios', 'software', 'digital', 'workflow', 'tool', 'automation'],
@@ -491,13 +492,27 @@ async function collectCandidates(sources, blog, state, rules, planTopics) {
   return candidates;
 }
 
-async function generateValidatedArticle(item, rules) {
-  let previousErrors = null;
+// Social copy is a nice-to-have: fill gaps with simple templates so a good
+// article is never rejected just because the model forgot a social field.
+function fillMissingSocial(candidate) {
+  const social = candidate.social && typeof candidate.social === 'object' ? candidate.social : {};
+  const title = String(candidate.title || '').trim();
+  const excerpt = String(candidate.excerpt || '').trim();
+  if (!social.x) social.x = (title + (excerpt ? ' -- ' + excerpt : '')).slice(0, 270);
+  if (!social.linkedin) social.linkedin = (excerpt || title + '.') + '\n\nFull guide on the blog.';
+  if (!social.redditTitle) social.redditTitle = title;
+  if (!social.redditBody) social.redditBody = excerpt || 'A short summary of the guide.';
+  candidate.social = social;
+  return candidate;
+}
+
+async function generateValidatedArticle(item, rules) {  let previousErrors = null;
   for (let attempt = 0; attempt <= rules.article.maxRegenerations; attempt += 1) {
     log('generating (attempt ' + (attempt + 1) + ') for:', item.title.slice(0, 90));
     const raw = await callGroq(buildMessages(item, rules, previousErrors), rules);
     const parsed = extractJson(raw);
     parsed.content = sanitizeHtml(parsed.content, rules);
+    fillMissingSocial(parsed);
     const check = validateArticle(parsed, item, rules);
     if (!check.errors.length) {
       log('article valid:', check.words, 'words,', check.h2, 'H2');
@@ -535,8 +550,10 @@ async function main() {
     return;
   }
 
-  const selected = candidates.filter((c) => c.score >= rules.selection.minScore).slice(0, maxPerRun);
-  if (!selected.length) {
+  const pool = candidates
+    .filter((c) => c.score >= rules.selection.minScore)
+    .slice(0, Math.max(maxPerRun * 4, 4));
+  if (!pool.length) {
     log('nothing relevant enough today, no draft created');
     state.lastRun = new Date().toISOString();
     writeJson(STATE_PATH, state);
@@ -544,7 +561,8 @@ async function main() {
   }
 
   let created = 0;
-  for (const item of selected) {
+  for (const item of pool) {
+    if (created >= maxPerRun) break;
     const prev = (state.seen || []).find((s) => s.url === item.link);
     try {
       const article = await generateValidatedArticle(item, rules);
@@ -579,7 +597,7 @@ async function main() {
         slug,
         lang: 'en',
         category: item.category,
-        categoryLabel: ({ ai: 'AI', robotics: 'Robotics', 'smart-kitchen': 'Smart Kitchen', 'privacy-security': 'Privacy & Security', 'digital-life': 'Digital Life', news: 'News' })[item.category] || item.category,
+        categoryLabel: ({ ai: 'AI', robotics: 'Robotics', 'make-money': 'Make Money', 'smart-kitchen': 'Smart Kitchen', 'privacy-security': 'Privacy & Security', 'digital-life': 'Digital Life', news: 'News' })[item.category] || item.category,
         excerpt: article.excerpt.trim(),
         content: article.content,
         image: image ? image.url : '',

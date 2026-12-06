@@ -11,6 +11,17 @@
     { "name": "NVIDIA Blog", "url": "https://blogs.nvidia.com/feed/", "category": "ai", "weight": 2, "enabled": true },
     { "name": "The Robot Report", "url": "https://www.therobotreport.com/feed/", "category": "robotics", "weight": 4, "enabled": true },
     { "name": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss", "category": "robotics", "weight": 3, "enabled": true },
+    { "name": "Google AdSense Blog", "url": "https://blog.google/products/adsense/rss/", "category": "make-money", "weight": 4, "enabled": true },
+    { "name": "YouTube Creators Blog", "url": "https://blog.youtube/rss/", "category": "make-money", "weight": 3, "enabled": true },
+    { "name": "Entrepreneur", "url": "https://www.entrepreneur.com/latest.rss", "category": "make-money", "weight": 3, "enabled": true },
+    { "name": "TechCrunch Startups", "url": "https://techcrunch.com/category/startups/feed/", "category": "make-money", "weight": 3, "enabled": true },
+    { "name": "TechCrunch Social", "url": "https://techcrunch.com/category/social/feed/", "category": "make-money", "weight": 3, "enabled": true },
+    { "name": "Buffer Blog", "url": "https://buffer.com/resources/rss/", "category": "make-money", "weight": 3, "enabled": true },
+    { "name": "HubSpot Marketing", "url": "https://blog.hubspot.com/marketing/rss.xml", "category": "make-money", "weight": 2, "enabled": true },
+    { "name": "Creators Science", "url": "https://creatorscience.com/feed/", "category": "make-money", "weight": 2, "enabled": true },
+    { "name": "Smart Passive Income", "url": "https://www.smartpassiveincome.com/feed/", "category": "make-money", "weight": 2, "enabled": true },
+    { "name": "Niche Pursuits", "url": "https://www.nichepursuits.com/feed/", "category": "make-money", "weight": 2, "enabled": true },
+    { "name": "Adweek", "url": "https://www.adweek.com/feed/", "category": "make-money", "weight": 2, "enabled": true },
     { "name": "Zero Waste Europe", "url": "https://zerowasteeurope.eu/feed/", "category": "smart-kitchen", "weight": 3, "enabled": true },
     { "name": "FoodPrint", "url": "https://foodprint.org/feed/", "category": "smart-kitchen", "weight": 2, "enabled": true },
     { "name": "Zero Waste Chef", "url": "https://zerowastechef.com/feed/", "category": "smart-kitchen", "weight": 2, "enabled": true },
@@ -32,6 +43,10 @@
     { "name": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/", "category": "ai", "weight": 2, "enabled": false, "note": "HTTP 429 rate limited" },
     { "name": "Microsoft AI Blog", "url": "https://blogs.microsoft.com/ai/feed/", "category": "ai", "weight": 2, "enabled": false, "note": "HTTP 410 gone" },
     { "name": "Meta AI Blog", "url": "https://ai.meta.com/blog/rss/", "category": "ai", "weight": 2, "enabled": false, "note": "empty feed" },
-    { "name": "arXiv cs.AI", "url": "https://export.arxiv.org/rss/cs.AI", "category": "ai", "weight": 1, "enabled": false, "note": "empty feed" }
+    { "name": "arXiv cs.AI", "url": "https://export.arxiv.org/rss/cs.AI", "category": "ai", "weight": 1, "enabled": false, "note": "empty feed" },
+    { "name": "Indie Hackers", "url": "https://www.indiehackers.com/feed.xml", "category": "make-money", "weight": 2, "enabled": false, "note": "HTTP 403 for bots" },
+    { "name": "Shopify Blog", "url": "https://www.shopify.com/blog/feed", "category": "make-money", "weight": 2, "enabled": false, "note": "HTTP 404" },
+    { "name": "Social Media Today", "url": "https://www.socialmediatoday.com/rss/", "category": "make-money", "weight": 2, "enabled": false, "note": "HTTP 404" },
+    { "name": "Authority Hacker", "url": "https://www.authorityhacker.com/feed/", "category": "make-money", "weight": 2, "enabled": false, "note": "empty feed" }
   ]
 }
