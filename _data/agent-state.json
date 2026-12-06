@@ -47,15 +47,29 @@
       "title": "datasette-llm 0.2a0",
       "at": "2026-12-06",
       "status": "failed",
-      "attempts": 1
+      "attempts": 2
     },
     {
       "url": "https://www.entrepreneur.com/building-a-business/how-to-avoid-the-high-costs-of-traditional-business-ownership-while-building-a-business-for-long-term-growth",
       "title": "How to Avoid the High Costs of Traditional Business Ownership While Building a Business for Long-Term Growth",
       "at": "2026-12-06",
       "status": "failed",
+      "attempts": 2
+    },
+    {
+      "url": "https://www.entrepreneur.com/leadership/how-to-earn-respect-when-youre-promoted-to-lead-your-former-peers",
+      "title": "How to Earn Respect When You’re Promoted to Lead Your Former Peers",
+      "at": "2026-12-06",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/i-didnt-set-out-to-build-a-fintech-company-i-was-just-trying-to-fix-my-own-business",
+      "title": "I Didn’t Set Out to Build a Fintech Company. I Was Just Trying to Fix My Own Business.",
+      "at": "2026-12-06",
+      "status": "failed",
       "attempts": 1
     }
   ],
-  "lastRun": "2026-12-06T16:08:57.350Z"
+  "lastRun": "2026-12-06T18:14:41.501Z"
 }
