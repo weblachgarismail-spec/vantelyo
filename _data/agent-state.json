@@ -19,8 +19,29 @@
       "title": "Telepathic Instruments co-founder Charl Laubscher feels ‘gross’ about how much he relies on Google",
       "at": "2026-12-06",
       "status": "failed",
+      "attempts": 2
+    },
+    {
+      "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+      "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+      "at": "2026-12-06",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "at": "2026-12-06",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites",
+      "title": "How EFF and Certbot Are Working to Protect Websites",
+      "at": "2026-12-06",
+      "status": "failed",
       "attempts": 1
     }
   ],
-  "lastRun": "2026-12-06T13:01:13.232Z"
+  "lastRun": "2026-12-06T13:22:37.162Z"
 }
