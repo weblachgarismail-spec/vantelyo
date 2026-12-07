@@ -69,7 +69,35 @@
       "at": "2026-12-06",
       "status": "failed",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+      "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+      "at": "2026-12-07",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+      "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+      "at": "2026-12-07",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+      "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+      "at": "2026-12-07",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+      "title": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
+      "at": "2026-12-07",
+      "status": "failed",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-06T18:14:41.501Z"
+  "lastRun": "2026-12-07T00:57:38.457Z"
 }
