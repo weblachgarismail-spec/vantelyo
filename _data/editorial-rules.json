@@ -6,7 +6,7 @@
     "model": "openai/gpt-oss-120b",
     "fallbackModels": ["openai/gpt-oss-20b"],
     "temperature": 0.35,
-    "maxTokens": 7000,
+    "maxTokens": 4096,
     "timeoutMs": 120000
   },
   "selection": {

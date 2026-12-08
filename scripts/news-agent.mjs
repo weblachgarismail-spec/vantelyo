@@ -232,6 +232,18 @@ function isTooOld(item, maxAgeDays) {
 }
 
 // ---------------------------------------------------------------- LLM
+function retryAfterSeconds(text) {
+  const match = String(text || '').match(/try again in\s+([\d.]+)\s*(ms|s|m)/i);
+  if (!match) return 20;
+  const value = parseFloat(match[1]);
+  const seconds = match[2].toLowerCase() === 'ms' ? value / 1000 : match[2].toLowerCase() === 'm' ? value * 60 : value;
+  return Math.min(60, Math.max(2, seconds + 2));
+}
+
+function sleep(seconds) {
+  return new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+}
+
 async function callGroq(messages, rules) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_API_KEY is not set');
@@ -243,31 +255,40 @@ async function callGroq(messages, rules) {
 
   let lastError = null;
   for (const model of models) {
-    const res = await fetch(baseUrl + '/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + apiKey,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: llm.temperature,
-        max_tokens: llm.maxTokens
-      }),
-      signal: AbortSignal.timeout(llm.timeoutMs || 120000)
-    });
-    const text = await res.text();
-    if (res.ok) {
-      const data = JSON.parse(text);
-      const content = data?.choices?.[0]?.message?.content;
-      if (!content) throw new Error('Groq returned no content for ' + model);
-      return content;
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      const res = await fetch(baseUrl + '/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + apiKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: llm.temperature,
+          max_tokens: llm.maxTokens
+        }),
+        signal: AbortSignal.timeout(llm.timeoutMs || 120000)
+      });
+      const text = await res.text();
+      if (res.ok) {
+        const data = JSON.parse(text);
+        const content = data?.choices?.[0]?.message?.content;
+        if (content) return content;
+        lastError = new Error('Groq returned no content for ' + model);
+        continue;
+      }
+      lastError = new Error('Groq HTTP ' + res.status + ' (' + model + '): ' + text.slice(0, 300));
+      lastError.status = res.status;
+      // A bad API key will fail the same way on every model.
+      if (res.status === 401 || res.status === 403) throw lastError;
+      // Free-tier TPM is small: wait for the window instead of burning it.
+      if (res.status === 429 && attempt < 3) {
+        await sleep(retryAfterSeconds(text));
+        continue;
+      }
+      break;
     }
-    lastError = new Error('Groq HTTP ' + res.status + ' (' + model + '): ' + text.slice(0, 400));
-    lastError.status = res.status;
-    // A bad API key will fail the same way on every model.
-    if (res.status === 401 || res.status === 403) break;
   }
   throw lastError || new Error('Groq request failed');
 }
@@ -323,7 +344,7 @@ function buildMessages(item, rules, previousErrors, previousDraft) {
       ? '\nYour previous attempt was rejected for these reasons:\n- ' + previousErrors.join('\n- ') + '\nFix every issue.'
       : '',
     previousDraft && previousDraft.content
-      ? '\n\nPREVIOUS DRAFT (keep what is good, fix the issues above, and expand it where it is too short):\n' + String(previousDraft.content).slice(0, 14000)
+      ? '\n\nPREVIOUS DRAFT (keep what is good, fix the issues above, and expand it where it is too short):\n' + String(previousDraft.content).slice(0, 6000)
       : ''
   ].join('\n');
   return [
@@ -579,7 +600,7 @@ async function main() {
 
   const pool = candidates
     .filter((c) => c.score >= rules.selection.minScore)
-    .slice(0, Math.max(maxPerRun * 4, 4));
+    .slice(0, Math.max(maxPerRun * 2, 2));
   if (!pool.length) {
     log('nothing relevant enough today, no draft created');
     state.lastRun = new Date().toISOString();
