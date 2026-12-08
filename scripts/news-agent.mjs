@@ -236,13 +236,14 @@ async function callGroq(messages, rules) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_API_KEY is not set');
   const llm = rules.llm;
+  const baseUrl = (process.env.GROQ_BASE_URL || llm.baseUrl).replace(/\/$/, '');
   const models = [process.env.GROQ_MODEL || llm.model, ...(llm.fallbackModels || [])]
     .map((m) => String(m || '').trim())
     .filter((m, i, arr) => m && arr.indexOf(m) === i);
 
   let lastError = null;
   for (const model of models) {
-    const res = await fetch(llm.baseUrl.replace(/\/$/, '') + '/chat/completions', {
+    const res = await fetch(baseUrl + '/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: 'Bearer ' + apiKey,
@@ -538,7 +539,12 @@ async function generateValidatedArticle(item, rules) {
       return { article: parsed, errors: [] };
     }
     lastErrors = check.errors;
-    previousErrors = check.errors;
+    const onlyLength = check.errors.length > 0 && check.errors.every((msg) => /words/.test(msg));
+    previousErrors = onlyLength
+      ? check.errors.concat([
+          'The draft is too short. Develop every section with concrete detail, examples, numbers, steps and a comparison instead of adding filler. Keep the same title and structure.'
+        ])
+      : check.errors;
     previousDraft = parsed;
     warn('attempt rejected:', check.errors.join(' | '));
   }
@@ -701,4 +707,4 @@ if (IS_MAIN) {
   });
 }
 
-export { sanitizeHtml, validateArticle, countCopiedNgrams, wordCount, slugify, parseFeed };
+export { sanitizeHtml, validateArticle, countCopiedNgrams, wordCount, slugify, parseFeed, generateValidatedArticle };
