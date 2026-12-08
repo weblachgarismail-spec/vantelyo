@@ -4,6 +4,7 @@
     "provider": "groq",
     "baseUrl": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
+    "fallbackModels": ["openai/gpt-oss-20b"],
     "temperature": 0.35,
     "maxTokens": 7000,
     "timeoutMs": 120000
@@ -34,7 +35,7 @@
     "requireSourceLink": true,
     "maxCopiedNgrams": 3,
     "copiedNgramSize": 8,
-    "maxRegenerations": 1,
+    "maxRegenerations": 2,
     "forbiddenTitlePatterns": [
       "!$",
       "\\bshocking\\b",

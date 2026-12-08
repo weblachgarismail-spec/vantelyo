@@ -236,26 +236,39 @@ async function callGroq(messages, rules) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_API_KEY is not set');
   const llm = rules.llm;
-  const res = await fetch(llm.baseUrl.replace(/\/$/, '') + '/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: 'Bearer ' + apiKey,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: process.env.GROQ_MODEL || llm.model,
-      messages,
-      temperature: llm.temperature,
-      max_tokens: llm.maxTokens
-    }),
-    signal: AbortSignal.timeout(llm.timeoutMs || 120000)
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error('Groq HTTP ' + res.status + ': ' + text.slice(0, 400));
-  const data = JSON.parse(text);
-  const content = data?.choices?.[0]?.message?.content;
-  if (!content) throw new Error('Groq returned no content');
-  return content;
+  const models = [process.env.GROQ_MODEL || llm.model, ...(llm.fallbackModels || [])]
+    .map((m) => String(m || '').trim())
+    .filter((m, i, arr) => m && arr.indexOf(m) === i);
+
+  let lastError = null;
+  for (const model of models) {
+    const res = await fetch(llm.baseUrl.replace(/\/$/, '') + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + apiKey,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: llm.temperature,
+        max_tokens: llm.maxTokens
+      }),
+      signal: AbortSignal.timeout(llm.timeoutMs || 120000)
+    });
+    const text = await res.text();
+    if (res.ok) {
+      const data = JSON.parse(text);
+      const content = data?.choices?.[0]?.message?.content;
+      if (!content) throw new Error('Groq returned no content for ' + model);
+      return content;
+    }
+    lastError = new Error('Groq HTTP ' + res.status + ' (' + model + '): ' + text.slice(0, 400));
+    lastError.status = res.status;
+    // A bad API key will fail the same way on every model.
+    if (res.status === 401 || res.status === 403) break;
+  }
+  throw lastError || new Error('Groq request failed');
 }
 
 function extractJson(text) {
@@ -265,7 +278,7 @@ function extractJson(text) {
   return JSON.parse(text.slice(start, end + 1));
 }
 
-function buildMessages(item, rules, previousErrors) {
+function buildMessages(item, rules, previousErrors, previousDraft) {
   const a = rules.article;
   const e = rules.editorial;
   const system = [
@@ -290,7 +303,7 @@ function buildMessages(item, rules, previousErrors) {
     '- Audience: ' + e.audience,
     '- Tone: ' + e.tone,
     '- Category: ' + item.category,
-    '- Length: ' + a.minWords + ' to ' + a.maxWords + ' words of visible text.',
+    '- Length: ' + a.minWords + ' to ' + a.maxWords + ' words of visible text. Aim for 1500. Each H2 section should hold 2 to 3 paragraphs of 80 to 120 words: this is a long-form article, not a summary.',
     '- Title: ' + a.minTitleChars + ' to ' + a.maxTitleChars + ' characters, informative, sentence case, no clickbait, no exclamation mark, do not reuse the source title.',
     '- Excerpt: ' + a.minExcerptChars + ' to ' + a.maxExcerptChars + ' characters.',
     '- Structure: one intro paragraph, ' + a.minH2 + ' to ' + a.maxH2 + ' H2 sections, at least ' + a.minH3 + ' H3 subsection(s), at least one practical takeaway list (ul or ol), one FAQ section with two questions, one closing paragraph.',
@@ -307,6 +320,9 @@ function buildMessages(item, rules, previousErrors) {
     '{ "title": "...", "excerpt": "...", "content": "<p>...</p>", "imageQuery": "...", "social": { "x": "...", "linkedin": "...", "redditTitle": "...", "redditBody": "..." } }',
     previousErrors && previousErrors.length
       ? '\nYour previous attempt was rejected for these reasons:\n- ' + previousErrors.join('\n- ') + '\nFix every issue.'
+      : '',
+    previousDraft && previousDraft.content
+      ? '\n\nPREVIOUS DRAFT (keep what is good, fix the issues above, and expand it where it is too short):\n' + String(previousDraft.content).slice(0, 14000)
       : ''
   ].join('\n');
   return [
@@ -481,7 +497,7 @@ async function collectCandidates(sources, blog, state, rules, planTopics) {
     if (!item.link || !item.title) continue;
     if (isTooOld(item, rules.selection.maxAgeDays)) continue;
     const prev = seen.get(item.link);
-    if (prev && (prev.status === 'draft' || (prev.attempts || 0) >= 2)) continue;
+    if (prev && (prev.status === 'draft' || (prev.attempts || 0) >= 3)) continue;
     if (blogSlugs.has(slugify(item.title))) continue;
     const t = tokenSet(item.title);
     if (blogTitles.some((bt) => jaccard(t, bt) > 0.6)) continue;
@@ -506,22 +522,27 @@ function fillMissingSocial(candidate) {
   return candidate;
 }
 
-async function generateValidatedArticle(item, rules) {  let previousErrors = null;
+async function generateValidatedArticle(item, rules) {
+  let previousErrors = null;
+  let previousDraft = null;
+  let lastErrors = [];
   for (let attempt = 0; attempt <= rules.article.maxRegenerations; attempt += 1) {
     log('generating (attempt ' + (attempt + 1) + ') for:', item.title.slice(0, 90));
-    const raw = await callGroq(buildMessages(item, rules, previousErrors), rules);
+    const raw = await callGroq(buildMessages(item, rules, previousErrors, previousDraft), rules);
     const parsed = extractJson(raw);
     parsed.content = sanitizeHtml(parsed.content, rules);
     fillMissingSocial(parsed);
     const check = validateArticle(parsed, item, rules);
     if (!check.errors.length) {
       log('article valid:', check.words, 'words,', check.h2, 'H2');
-      return parsed;
+      return { article: parsed, errors: [] };
     }
+    lastErrors = check.errors;
     previousErrors = check.errors;
+    previousDraft = parsed;
     warn('attempt rejected:', check.errors.join(' | '));
   }
-  return null;
+  return { article: null, errors: lastErrors };
 }
 
 async function main() {
@@ -565,12 +586,18 @@ async function main() {
     if (created >= maxPerRun) break;
     const prev = (state.seen || []).find((s) => s.url === item.link);
     try {
-      const article = await generateValidatedArticle(item, rules);
-      if (!article) {
-        if (prev) prev.attempts = (prev.attempts || 0) + 1;
-        else state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'failed', attempts: 1 });
+      const result = await generateValidatedArticle(item, rules);
+      if (!result.article) {
+        const reason = result.errors.join(' | ').slice(0, 300);
+        if (prev) {
+          prev.attempts = (prev.attempts || 0) + 1;
+          prev.error = reason;
+        } else {
+          state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'failed', attempts: 1, error: reason });
+        }
         continue;
       }
+      const article = result.article;
 
       let image = null;
       if (!NO_IMAGE) {
@@ -638,8 +665,13 @@ async function main() {
       log('draft created:', slug);
     } catch (e) {
       warn('generation failed for', item.title.slice(0, 80) + ':', e.message);
-      if (prev) prev.attempts = (prev.attempts || 0) + 1;
-      else state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'failed', attempts: 1 });
+      const reason = String(e.message || e).slice(0, 300);
+      if (prev) {
+        prev.attempts = (prev.attempts || 0) + 1;
+        prev.error = reason;
+      } else {
+        state.seen.push({ url: item.link, title: item.title, at: todayISO(), status: 'failed', attempts: 1, error: reason });
+      }
     }
   }
 
