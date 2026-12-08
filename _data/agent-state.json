@@ -131,22 +131,33 @@
       "title": "WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved",
       "at": "2026-12-08",
       "status": "failed",
-      "attempts": 1
+      "attempts": 2,
+      "error": "Groq HTTP 429 (openai/gpt-oss-20b): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m93ss3gtesnvwe64by29w4aw` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7310, Requested 2400. Please try again in 12.825s. Need more tokens? Upgra"
     },
     {
       "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
       "at": "2026-12-08",
       "status": "failed",
-      "attempts": 1
+      "attempts": 2,
+      "error": "Groq HTTP 429 (openai/gpt-oss-20b): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m93ss3gtesnvwe64by29w4aw` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7230, Requested 7680. Please try again in 51.825s. Need more tokens? Upgra"
     },
     {
       "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
       "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
       "at": "2026-12-08",
       "status": "failed",
-      "attempts": 1
+      "attempts": 2,
+      "error": "Groq HTTP 429 (openai/gpt-oss-20b): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m93ss3gtesnvwe64by29w4aw` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7214, Requested 850. Please try again in 480ms. Need more tokens? Upgrade "
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+      "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+      "at": "2026-12-08",
+      "status": "failed",
+      "attempts": 1,
+      "error": "Groq returned no content for openai/gpt-oss-20b"
     }
   ],
-  "lastRun": "2026-12-08T19:19:05.486Z"
+  "lastRun": "2026-12-08T23:31:59.103Z"
 }
