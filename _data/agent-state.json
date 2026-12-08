@@ -110,7 +110,7 @@
       "title": "Suno wants to redefine what counts as AI-generated music with new label",
       "at": "2026-12-07",
       "status": "failed",
-      "attempts": 1
+      "attempts": 2
     },
     {
       "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
@@ -125,7 +125,28 @@
       "at": "2026-12-07",
       "status": "failed",
       "attempts": 1
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html",
+      "title": "WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved",
+      "at": "2026-12-08",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "at": "2026-12-08",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+      "at": "2026-12-08",
+      "status": "failed",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-07T20:31:01.956Z"
+  "lastRun": "2026-12-08T19:19:05.486Z"
 }
