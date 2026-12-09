@@ -1,4 +1,15 @@
 {
-  "items": [],
-  "updatedAt": null
+  "items": [
+    {
+      "slug": "how-ai-agents-are-reshaping-automotive-design-processes",
+      "title": "How AI agents are reshaping automotive design processes",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-automotive-design-processes",
+      "at": "2026-12-09",
+      "x": "AI agents are transforming how cars are designed, from crash safety to aerodynamics. Learn the practical steps manufacturers can take.",
+      "linkedin": "Discover how AI agents are reshaping automotive design, enabling faster safety testing, aerodynamic optimization, and sustainable development. Practical guidance included.",
+      "redditTitle": "How AI agents are changing automotive design",
+      "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
+    }
+  ],
+  "updatedAt": "2026-12-09T22:03:54.761Z"
 }

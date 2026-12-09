@@ -163,8 +163,8 @@
       "title": "Why biomechanical accuracy matters more than photorealism in humanoid training",
       "at": "2026-12-09",
       "status": "failed",
-      "attempts": 1,
-      "error": "article has 1066 words, minimum is 1200 | disallowed tag: br | disallowed tag: br"
+      "attempts": 2,
+      "error": "article has 980 words, minimum is 1200 | disallowed tag: br | disallowed tag: br | too many copied 8-word sequences from the source: 4"
     },
     {
       "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
@@ -173,7 +173,14 @@
       "status": "failed",
       "attempts": 1,
       "error": "disallowed tag: br | disallowed tag: br"
+    },
+    {
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "at": "2026-12-09",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-09T21:01:08.604Z"
+  "lastRun": "2026-12-09T22:03:54.757Z"
 }
