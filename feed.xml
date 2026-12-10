@@ -5,8 +5,16 @@
     <link>https://vantelyo.online/blog/</link>
     <description>Technology, apps and smarter living.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 13:21:20 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 18:51:51 GMT</lastBuildDate>
     <atom:link href="https://vantelyo.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How AI agents are reshaping automotive design processes</title>
+      <link>https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-automotive-design-processes</link>
+      <guid isPermaLink="true">https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-automotive-design-processes</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate>
+      <description>AI agents let car makers test safety, aerodynamics and cost in virtual simulations, speeding development and cutting physical prototypes.</description>
+      <category>AI</category>
+    </item>
     <item>
       <title>تنظيم الثلاجة لتقليل هدر الطعام</title>
       <link>https://vantelyo.online/blog/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A9-%D9%84%D8%AA%D9%82%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%87%D8%AF%D8%B1.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Sun, 25 Oct 2026 08:00:00 GMT</pubDate>
       <description>The best free Android productivity apps for 2026. From task managers to note-taking apps, we cover tools with free tiers that respect your privacy.</description>
       <category>Digital Life</category>
-    </item>
-    <item>
-      <title>FIFO Kitchen Organization: First In, First Out</title>
-      <link>https://vantelyo.online/blog/fifo-kitchen-organization.html</link>
-      <guid isPermaLink="true">https://vantelyo.online/blog/fifo-kitchen-organization.html</guid>
-      <pubDate>Sat, 24 Oct 2026 08:00:00 GMT</pubDate>
-      <description>Master FIFO (First In, First Out) rotation for your fridge, freezer, and pantry. Keep produce fresh longer and stop buying duplicates.</description>
-      <category>Smart Kitchen</category>
     </item>
   </channel>
 </rss>
