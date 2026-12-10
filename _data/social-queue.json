@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen",
+      "title": "How Nvidia’s chip‑tracking plan could shape your smart kitchen",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen",
+      "at": "2026-12-10",
+      "x": "Nvidia’s new chip‑tracking plan aims to stop diversion and boost security for smart kitchen devices. Learn what it means for your home.",
+      "linkedin": "Jensen Huang’s proposal to curb Nvidia chip diversion could raise the reliability and privacy of AI‑enabled kitchen appliances. Discover practical steps for homeowners.",
+      "redditTitle": "How Nvidia’s chip‑tracking plan could affect your smart kitchen",
+      "redditBody": "Nvidia is rolling out safeguards to stop high‑performance chips from being diverted into consumer devices without proper licensing. The move promises better security, performance, and longer lifespans for AI‑powered appliances like smart ovens and fridges. The article explains why chip diversion matters, outlines the company’s new tracking and licensing measures, and offers concrete steps you can take today to ensure your devices are protected.\n\nKey takeaways:\n- Verify manufacturer certifications\n- Keep firmware updated\n- Secure your home network\n- Register your devices with the maker\n\nWhat do you think about these upcoming changes? Will they make you more confident in buying AI‑enabled kitchen gear?"
+    },
+    {
       "slug": "how-ai-agents-are-reshaping-automotive-design-processes",
       "title": "How AI agents are reshaping automotive design processes",
       "url": "https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-automotive-design-processes",
@@ -11,5 +21,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-09T22:03:54.761Z"
+  "updatedAt": "2026-12-10T23:45:00.549Z"
 }

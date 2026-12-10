@@ -180,7 +180,14 @@
       "at": "2026-12-09",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+      "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
+      "at": "2026-12-10",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-09T22:03:54.757Z"
+  "lastRun": "2026-12-10T23:45:00.548Z"
 }
