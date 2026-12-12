@@ -40,7 +40,7 @@
       "readTime": "6 min",
       "date": "2026-12-12",
       "updated": "2026-12-12",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -49,7 +49,8 @@
         "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
       ],
       "sourceTitle": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
-      "generatedBy": "news-agent"
+      "generatedBy": "news-agent",
+      "publishedAt": "2026-12-12"
     },
     {
       "id": "1796946300547",
