@@ -5,8 +5,16 @@
     <link>https://vantelyo.online/blog/</link>
     <description>Technology, apps and smarter living.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 23:27:48 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 23:28:20 GMT</lastBuildDate>
     <atom:link href="https://vantelyo.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How Nvidia’s chip‑tracking plan could shape your smart kitchen</title>
+      <link>https://vantelyo.online/blog/post.html?slug=how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen</link>
+      <guid isPermaLink="true">https://vantelyo.online/blog/post.html?slug=how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Nvidia’s new safeguards aim to stop chip diversion, promising safer, faster AI features for everyday appliances.</description>
+      <category>AI</category>
+    </item>
     <item>
       <title>How AI agents are reshaping automotive design processes</title>
       <link>https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-automotive-design-processes</link>
@@ -238,14 +246,6 @@
       <pubDate>Mon, 26 Oct 2026 08:00:00 GMT</pubDate>
       <description>معظم الشاشات الرئيسية مصممة لتشتيت انتباهك. إليك كيف تعيد تنظيمها لتعمل لصالحك.</description>
       <category>الحياة الرقمية</category>
-    </item>
-    <item>
-      <title>Best Free Android Productivity Apps 2026</title>
-      <link>https://vantelyo.online/blog/best-android-productivity-apps-2026.html</link>
-      <guid isPermaLink="true">https://vantelyo.online/blog/best-android-productivity-apps-2026.html</guid>
-      <pubDate>Sun, 25 Oct 2026 08:00:00 GMT</pubDate>
-      <description>The best free Android productivity apps for 2026. From task managers to note-taking apps, we cover tools with free tiers that respect your privacy.</description>
-      <category>Digital Life</category>
     </item>
   </channel>
 </rss>
