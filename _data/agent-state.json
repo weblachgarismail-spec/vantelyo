@@ -187,7 +187,14 @@
       "at": "2026-12-10",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+      "at": "2026-12-12",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-10T23:45:00.548Z"
+  "lastRun": "2026-12-12T00:10:39.415Z"
 }

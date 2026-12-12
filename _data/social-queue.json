@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp",
+      "title": "Instinct launches dedicated app as AI bots exit WhatsApp",
+      "url": "https://vantelyo.online/blog/post.html?slug=instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp",
+      "at": "2026-12-12",
+      "x": "Instinct launches its own app as WhatsApp tightens AI bot rules, bringing richer features and better privacy for smart‑kitchen users.",
+      "linkedin": "Instinct’s new standalone app replaces its WhatsApp bot, offering deeper smart‑home integration, stronger privacy controls, and a clear migration path for users who rely on AI assistants in the kitchen.",
+      "redditTitle": "Instinct moves AI assistant from WhatsApp to dedicated app",
+      "redditBody": "WhatsApp’s recent policy changes are pushing AI bots off the platform. Instinct has responded by launching a native mobile app that keeps conversational fluency while adding push notifications, smart‑home control, and granular privacy settings. The article walks through why the shift happened, how to migrate your data, and how Instinct compares to alternatives like Twin’s web portal. Practical tips and a FAQ help users transition smoothly."
+    },
+    {
       "slug": "how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen",
       "title": "How Nvidia’s chip‑tracking plan could shape your smart kitchen",
       "url": "https://vantelyo.online/blog/post.html?slug=how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen",
@@ -21,5 +31,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-10T23:45:00.549Z"
+  "updatedAt": "2026-12-12T00:10:39.418Z"
 }
