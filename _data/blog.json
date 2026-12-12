@@ -64,7 +64,7 @@
       "readTime": "7 min",
       "date": "2026-12-10",
       "updated": "2026-12-12",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -73,7 +73,8 @@
         "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
       ],
       "sourceTitle": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
-      "generatedBy": "news-agent"
+      "generatedBy": "news-agent",
+      "publishedAt": "2026-12-12"
     },
     {
       "id": "1796853834756",
