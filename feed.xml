@@ -5,8 +5,16 @@
     <link>https://vantelyo.online/blog/</link>
     <description>Technology, apps and smarter living.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 23:36:58 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 23:43:53 GMT</lastBuildDate>
     <atom:link href="https://vantelyo.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Instinct launches dedicated app as AI bots exit WhatsApp</title>
+      <link>https://vantelyo.online/blog/post.html?slug=instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp</link>
+      <guid isPermaLink="true">https://vantelyo.online/blog/post.html?slug=instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Instinct moves its conversational AI from WhatsApp to a standalone app, offering richer features, better privacy, and a clear migration path for smart‑kitchen users.</description>
+      <category>AI</category>
+    </item>
     <item>
       <title>How Nvidia’s chip‑tracking plan could shape your smart kitchen</title>
       <link>https://vantelyo.online/blog/post.html?slug=how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen</link>
@@ -238,14 +246,6 @@
       <pubDate>Mon, 26 Oct 2026 08:00:00 GMT</pubDate>
       <description>Reduce digital clutter with a clean, intentional home screen layout. Practical steps to reclaim your attention from your phone.</description>
       <category>Digital Life</category>
-    </item>
-    <item>
-      <title>هكذا تنظّم شاشة هاتفك الرئيسية للتركيز</title>
-      <link>https://vantelyo.online/blog/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D9%84%D9%87%D8%A7%D8%AA%D9%81.html</link>
-      <guid isPermaLink="true">https://vantelyo.online/blog/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D9%84%D9%87%D8%A7%D8%AA%D9%81.html</guid>
-      <pubDate>Mon, 26 Oct 2026 08:00:00 GMT</pubDate>
-      <description>معظم الشاشات الرئيسية مصممة لتشتيت انتباهك. إليك كيف تعيد تنظيمها لتعمل لصالحك.</description>
-      <category>الحياة الرقمية</category>
     </item>
   </channel>
 </rss>
