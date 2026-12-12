@@ -194,7 +194,22 @@
       "at": "2026-12-12",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.therobotreport.com/how-hai-robotics-doubled-its-contracted-robots-in-three-months/",
+      "title": "How Hai Robotics doubled its contracted robots in three months",
+      "at": "2026-12-12",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1172 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/how-to-turn-chatgpt-into-an-entire-marketing-department-for-your-one-person-business-no-staff-no-code",
+      "title": "How to Turn ChatGPT Into an Entire Marketing Department for Your One-Person Business (No Staff, No Code)",
+      "at": "2026-12-12",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-12T00:10:39.415Z"
+  "lastRun": "2026-12-12T22:56:04.944Z"
 }
