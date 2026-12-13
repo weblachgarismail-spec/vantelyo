@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "belgium-to-lose-cloudflare-s-1-1-1-1-dns-service-in-2027",
+      "title": "Belgium to lose Cloudflare’s 1.1.1.1 DNS service in 2027",
+      "url": "https://vantelyo.online/blog/post.html?slug=belgium-to-lose-cloudflare-s-1-1-1-1-dns-service-in-2027",
+      "at": "2026-12-13",
+      "x": "Belgium will lose Cloudflare's 1.1.1.1 DNS on Jan 2, 2027 after a court order. Learn how to switch to privacy‑first alternatives.",
+      "linkedin": "Cloudflare's 1.1.1.1 DNS service will be withdrawn from Belgium due to a court‑ordered block on copyright‑infringing sites. This article explains the impact and offers practical steps to choose and configure privacy‑focused DNS alternatives.",
+      "redditTitle": "Belgium to lose Cloudflare’s 1.1.1.1 DNS service in 2027",
+      "redditBody": "A Belgian court order forces Cloudflare to block copyrighted sites, leading the company to pull its 1.1.1.1 DNS resolver from the country on 2 January 2027. The move highlights how legal pressures can affect everyday internet privacy. The article breaks down why DNS matters, what the withdrawal means for users, and provides a step‑by‑step guide to switch to privacy‑first DNS providers or even run your own resolver at home."
+    },
+    {
       "slug": "using-chatgpt-as-a-solo-marketer-for-a-one-person-business",
       "title": "Using ChatGPT as a solo marketer for a one‑person business",
       "url": "https://vantelyo.online/blog/post.html?slug=using-chatgpt-as-a-solo-marketer-for-a-one-person-business",
@@ -41,5 +51,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-12T22:56:04.956Z"
+  "updatedAt": "2026-12-13T22:37:28.804Z"
 }

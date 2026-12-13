@@ -209,7 +209,22 @@
       "at": "2026-12-12",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/13/as-people-look-for-ways-to-make-new-friends-here-are-the-apps-promising-to-help/",
+      "title": "The best apps to make new friends right now",
+      "at": "2026-12-13",
+      "status": "failed",
+      "attempts": 1,
+      "error": "title length 73 outside 30-70 | article has 1174 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "at": "2026-12-13",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-12T22:56:04.944Z"
+  "lastRun": "2026-12-13T22:37:28.590Z"
 }
