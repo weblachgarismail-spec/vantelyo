@@ -38,7 +38,7 @@
       "readTime": "7 min",
       "date": "2026-12-13",
       "updated": "2026-12-15",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -50,7 +50,8 @@
       "generatedBy": "news-agent",
       "imageCredit": "Matthäus Wander",
       "imageLicense": "CC BY-SA 3.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File%3ADns-amplification-attack%20open-resolver%20german.png"
+      "imageSource": "https://commons.wikimedia.org/wiki/File%3ADns-amplification-attack%20open-resolver%20german.png",
+      "publishedAt": "2026-12-15"
     },
     {
       "id": "1797116164944",
