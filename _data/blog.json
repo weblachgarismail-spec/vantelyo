@@ -65,7 +65,7 @@
       "readTime": "6 min",
       "date": "2026-12-12",
       "updated": "2026-12-15",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -77,7 +77,8 @@
       "generatedBy": "news-agent",
       "imageCredit": "null",
       "imageLicense": "CC BY 2.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File%3AChandra%20Levy%20last%20seen%20alive%20here%204-30-01%20(214471893).jpg"
+      "imageSource": "https://commons.wikimedia.org/wiki/File%3AChandra%20Levy%20last%20seen%20alive%20here%204-30-01%20(214471893).jpg",
+      "publishedAt": "2026-12-15"
     },
     {
       "id": "1797034239415",
