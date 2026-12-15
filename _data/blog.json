@@ -13,7 +13,7 @@
       "readTime": "6 min",
       "date": "2026-12-15",
       "updated": "2026-12-15",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -22,7 +22,8 @@
         "https://buffer.com/resources/ai-marketing-tools/"
       ],
       "sourceTitle": "The 24 best AI marketing tools in 2027: Tried + Tested",
-      "generatedBy": "news-agent"
+      "generatedBy": "news-agent",
+      "publishedAt": "2026-12-15"
     },
     {
       "id": "1797201448590",
