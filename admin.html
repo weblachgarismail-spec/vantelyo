@@ -632,6 +632,9 @@
           '</div>' +
           '<div class="item-actions">' +
             (isDraft ? '<button type="button" class="btn-publish" data-action="publish" data-key="' + escapeHtml(key) + '">Publish</button>' : '') +
+            (post.translateRequested
+              ? '<span class="draft-badge" style="background:#4a7dbd;">AR queued</span>'
+              : (post.lang !== 'ar' ? '<button type="button" class="btn-edit" data-action="translate" data-key="' + escapeHtml(key) + '" title="Create an Arabic translation draft">Translate AR</button>' : '')) +
             '<button type="button" class="btn-edit" data-action="preview" data-key="' + escapeHtml(key) + '">Preview</button>' +
             '<button type="button" class="btn-edit" data-action="edit" data-key="' + escapeHtml(key) + '">Edit</button>' +
             '<button type="button" class="btn-delete" data-action="delete" data-key="' + escapeHtml(key) + '">Delete</button>' +
@@ -767,6 +770,20 @@
 
       if (btn.getAttribute('data-action') === 'preview') {
         openPreview(post);
+        return;
+      }
+
+      if (btn.getAttribute('data-action') === 'translate') {
+        if (!window.confirm('Request an Arabic translation for "' + (post.title || post.slug) + '"?\n\nThe agent will create a draft on its next run.')) return;
+        const updated = Object.assign({}, post, { translateRequested: true, translateRequestedAt: todayISO() });
+        const posts = state.blog.posts.map(p => (p === post ? updated : p));
+        const newData = Object.assign({}, state.blog, { posts });
+        const result = await saveFile(BLOG_PATH, newData, state.blogSha);
+        if (!result.ok) return;
+        state.blog = newData;
+        state.blogSha = result.sha;
+        renderBlogList();
+        showAlert('Arabic translation requested.', 'success');
         return;
       }
 

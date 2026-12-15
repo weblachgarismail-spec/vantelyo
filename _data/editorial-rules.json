@@ -82,6 +82,14 @@
       "CC BY-SA 4.0"
     ]
   },
+  "translation": {
+    "maxPerRun": 2,
+    "minWordsRatio": 0.6,
+    "chunkChars": 4500,
+    "chunkMaxTokens": 3000,
+    "titleMaxTokens": 800,
+    "noteMaxTokens": 1200
+  },
   "editorial": {
     "tone": "Clear, practical, neutral. No hype, no clickbait, no first person.",
     "audience": "General readers interested in smart kitchen habits, digital life, privacy and technology.",

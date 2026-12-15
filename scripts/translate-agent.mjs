@@ -1,0 +1,446 @@
+#!/usr/bin/env node
+/**
+ * Vantelyo translation agent
+ * --------------------------
+ * Finds published non-Arabic articles that have no Arabic version, translates
+ * them into Modern Standard Arabic with Groq, adds a short Moroccan Darija
+ * explanation, and creates an Arabic DRAFT for human review.
+ *
+ * Automatic mode: never touches an article that already has an Arabic version.
+ * Manual mode: the admin "Translate" button sets translateRequested=true; the
+ * agent then re-translates even an existing Arabic post (kept in draft).
+ *
+ * Usage:
+ *   node scripts/translate-agent.mjs            # automatic + requested
+ *   node scripts/translate-agent.mjs --dry-run  # list targets only
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { callGroq } from './lib/groq.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BLOG_PATH = path.join(ROOT, '_data', 'blog.json');
+const RULES_PATH = path.join(ROOT, '_data', 'editorial-rules.json');
+const STATE_PATH = path.join(ROOT, '_data', 'translation-state.json');
+const DRY_RUN = process.argv.includes('--dry-run');
+const MAX_OVERRIDE = (() => {
+  const arg = process.argv.find((x) => x.startsWith('--max='));
+  return arg ? Number(arg.split('=')[1]) : null;
+})();
+
+// ---------------------------------------------------------------- utilities
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function writeJson(file, data) {
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+function log(...parts) {
+  console.log('[translate]', ...parts);
+}
+
+function warn(...parts) {
+  console.warn('[translate]', ...parts);
+}
+
+function todayISO() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function stripHtml(value) {
+  return String(value || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function wordCount(html) {
+  const text = stripHtml(html);
+  return text ? text.split(/\s+/).filter(Boolean).length : 0;
+}
+
+function arabicRatio(text) {
+  const letters = String(text || '').match(/\p{L}/gu) || [];
+  if (!letters.length) return 0;
+  const arabic = letters.filter((ch) => /[\u0600-\u06FF]/.test(ch)).length;
+  return arabic / letters.length;
+}
+
+function arabicSlug(title) {
+  return String(title || '')
+    .replace(/[\u064B-\u0652]/g, '')
+    .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 70)
+    .replace(/-+$/g, '');
+}
+
+function uniqueSlug(blog, base, fallback) {
+  let slug = base || fallback;
+  let n = 2;
+  while (blog.posts.some((p) => p.slug === slug)) {
+    slug = (base || fallback) + '-' + n;
+    n += 1;
+  }
+  return slug;
+}
+
+// ---------------------------------------------------------------- grouping
+function groupOf(blog, post) {
+  const bySlug = new Map(blog.posts.map((p) => [p.slug, p]));
+  const group = new Map([[post.slug, post]]);
+  const queue = [post];
+  while (queue.length) {
+    const current = queue.pop();
+    for (const alt of current.alternates || []) {
+      const sibling = bySlug.get(alt.slug);
+      if (sibling && !group.has(sibling.slug)) {
+        group.set(sibling.slug, sibling);
+        queue.push(sibling);
+      }
+    }
+    for (const other of blog.posts) {
+      if (group.has(other.slug)) continue;
+      if ((other.alternates || []).some((a) => a.slug === current.slug)) {
+        group.set(other.slug, other);
+        queue.push(other);
+      }
+    }
+  }
+  return [...group.values()];
+}
+
+function buildGroups(blog) {
+  const used = new Set();
+  const groups = [];
+  for (const post of blog.posts) {
+    if (used.has(post.slug)) continue;
+    const group = groupOf(blog, post);
+    group.forEach((p) => used.add(p.slug));
+    groups.push(group);
+  }
+  return groups;
+}
+
+// ---------------------------------------------------------------- HTML split
+const SPLIT_RE = /(?<=<\/(?:p|h2|h3|ul|ol|blockquote)>)\s*/;
+
+function splitHtml(html, maxChars) {
+  const pieces = String(html || '').split(SPLIT_RE).filter((p) => p.trim());
+  const chunks = [];
+  let current = '';
+  for (const piece of pieces) {
+    if (current && current.length + piece.length > maxChars) {
+      chunks.push(current);
+      current = piece;
+    } else {
+      current = current ? current + '\n' + piece : piece;
+    }
+  }
+  if (current.trim()) chunks.push(current);
+  return chunks.length ? chunks : [String(html || '')];
+}
+
+// ---------------------------------------------------------------- prompts
+function contentMessages(chunk, prevSource, prevTranslation) {
+  const context = [];
+  if (prevSource) context.push('Previous source excerpt:\n' + prevSource.slice(-400));
+  if (prevTranslation) context.push('Previous Arabic translation (for continuity):\n' + prevTranslation.slice(-400));
+  return [
+    {
+      role: 'system',
+      content:
+        'You are a professional English-to-Arabic translator and editor. Translate into clear Modern Standard Arabic (فصحى). ' +
+        'Preserve the HTML structure exactly: same tags, same nesting, same attributes. Never translate URLs, code, product names or model IDs. ' +
+        'Do not add or remove sections, do not summarize, do not explain. Output only the translated HTML, with no commentary or markdown fences.'
+    },
+    {
+      role: 'user',
+      content: (context.length ? context.join('\n\n') + '\n\n' : '') + 'Translate this segment into Modern Standard Arabic:\n\n' + chunk
+    }
+  ];
+}
+
+function titleMessages(title, excerpt) {
+  return [
+    {
+      role: 'system',
+      content:
+        'You translate editorial fields into Modern Standard Arabic (فصحى). Keep the meaning and the tone: no clickbait, no added words. ' +
+        'Return strict JSON with exactly two keys: {"title": "...", "excerpt": "..."}'
+    },
+    {
+      role: 'user',
+      content: JSON.stringify({ title, excerpt })
+    }
+  ];
+}
+
+function noteMessages(title, text) {
+  return [
+    {
+      role: 'system',
+      content:
+        'You write for a Moroccan audience. Return strict JSON with exactly two keys: ' +
+        '{"summary": "two sentences in Modern Standard Arabic", "darija": "three sentences in Moroccan Darija (Arabic script), explaining the article simply to a Moroccan reader"}. ' +
+        'The summary must state what the article covers. The Darija note must explain it in everyday words, not translate word for word.'
+    },
+    {
+      role: 'user',
+      content: 'Article title: ' + title + '\n\nArticle:\n\n' + text.slice(0, 5000)
+    }
+  ];
+}
+
+function extractJson(text) {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) throw new Error('Model output contains no JSON object');
+  return JSON.parse(text.slice(start, end + 1));
+}
+
+// ---------------------------------------------------------------- translation
+async function translateFields(source, rules) {
+  const raw = await callGroq(titleMessages(source.title, source.excerpt || ''), rules, rules.translation.titleMaxTokens);
+  const parsed = extractJson(raw);
+  const title = String(parsed.title || '').trim();
+  const excerpt = String(parsed.excerpt || '').trim();
+  if (!title || arabicRatio(title) < 0.5) throw new Error('translated title is missing or not Arabic');
+  if (!excerpt || arabicRatio(excerpt) < 0.5) throw new Error('translated excerpt is missing or not Arabic');
+  return { title, excerpt };
+}
+
+async function translateContent(sourceContent, rules) {
+  const chunks = splitHtml(sourceContent, rules.translation.chunkChars);
+  const outputs = [];
+  let prevSource = '';
+  let prevTranslation = '';
+  for (let i = 0; i < chunks.length; i += 1) {
+    const chunk = chunks[i];
+    log(`  translating segment ${i + 1}/${chunks.length} (${chunk.length} chars)`);
+    let translated = '';
+    let lastError = null;
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        const raw = await callGroq(contentMessages(chunk, prevSource, prevTranslation), rules, rules.translation.chunkMaxTokens);
+        const clean = raw.trim().replace(/^```(?:html)?\s*/i, '').replace(/\s*```$/, '');
+        if (!clean) throw new Error('empty translation');
+        if (arabicRatio(clean) < 0.4) throw new Error('output is not mostly Arabic');
+        translated = clean;
+        lastError = null;
+        break;
+      } catch (e) {
+        lastError = e;
+        warn('  segment failed (attempt ' + attempt + '):', e.message);
+      }
+    }
+    if (lastError) throw lastError;
+    outputs.push(translated);
+    prevSource = chunk;
+    prevTranslation = translated;
+  }
+  return outputs.join('\n\n');
+}
+
+async function writeNote(arTitle, arContent, rules) {
+  try {
+    const raw = await callGroq(noteMessages(arTitle, stripHtml(arContent)), rules, rules.translation.noteMaxTokens);
+    const parsed = extractJson(raw);
+    return {
+      summary: String(parsed.summary || '').trim(),
+      darija: String(parsed.darija || '').trim()
+    };
+  } catch (e) {
+    warn('note generation failed:', e.message);
+    return { summary: '', darija: '' };
+  }
+}
+
+function validateTranslation(ar, source, rules) {
+  const errors = [];
+  const sourceWords = wordCount(source.content);
+  const arWords = wordCount(ar.content);
+  const minWords = Math.floor(sourceWords * rules.translation.minWordsRatio);
+  if (arWords < minWords) errors.push(`translation has ${arWords} words, expected at least ${minWords}`);
+  const srcH2 = (source.content.match(/<h2\b/gi) || []).length;
+  const arH2 = (ar.content.match(/<h2\b/gi) || []).length;
+  if (Math.abs(srcH2 - arH2) > 1) errors.push(`H2 count differs (source ${srcH2}, translation ${arH2})`);
+  if (arabicRatio(stripHtml(ar.content)) < 0.5) errors.push('content is not mostly Arabic');
+  for (const match of String(source.content).matchAll(/href="(https?:\/\/[^"]+)"/g)) {
+    if (!ar.content.includes(match[1])) errors.push('missing source link ' + match[1]);
+  }
+  const tags = [...ar.content.matchAll(/<\/?([a-z0-9]+)\b/gi)].map((m) => m[1].toLowerCase());
+  for (const tag of tags) {
+    if (!rules.article.allowedTags.includes(tag)) errors.push('disallowed tag: ' + tag);
+  }
+  return errors;
+}
+
+// ---------------------------------------------------------------- main
+function isPublished(post) {
+  return post && post.status !== 'draft' && post.content;
+}
+
+async function main() {
+  const blog = readJson(BLOG_PATH);
+  const rules = readJson(RULES_PATH);
+  const state = fs.existsSync(STATE_PATH) ? readJson(STATE_PATH) : { entries: [], lastRun: null };
+  const maxPerRun = MAX_OVERRIDE || rules.translation.maxPerRun;
+
+  const groups = buildGroups(blog);
+  const failures = (state.entries || []).filter((e) => e.status === 'failed');
+  const targets = [];
+  for (const group of groups) {
+    const ar = group.find((p) => p.lang === 'ar');
+    const requested = group.some((p) => p.translateRequested === true);
+    const published = group.filter(isPublished);
+    if (!published.length) continue;
+    if (ar && !requested) continue;
+    // Do not loop forever on a translation that keeps failing.
+    const failCount = failures.filter((f) => (f.group || []).some((slug) => group.some((g) => g.slug === slug))).length;
+    if (!requested && failCount >= 2) continue;
+    // Prefer English, then French, as the translation source.
+    const source = published.find((p) => p.lang === 'en') || published.find((p) => p.lang === 'fr');
+    if (!source) continue;
+    targets.push({ group, source, ar, mode: ar ? 'manual' : 'auto' });
+  }
+
+  log(targets.length, 'translation target(s)');
+  for (const t of targets.slice(0, 10)) {
+    log('  [' + t.mode + '] ' + t.source.lang + ' -> ar: ' + t.source.title.slice(0, 80) + (t.ar ? ' (replacing ' + t.ar.slug + ')' : ''));
+  }
+  if (DRY_RUN) {
+    log('dry run: stopping before translation');
+    return;
+  }
+
+  let done = 0;
+  for (const target of targets) {
+    if (done >= maxPerRun) break;
+    const { group, source, ar, mode } = target;
+    log('translating:', source.title.slice(0, 80));
+    try {
+      const fields = await translateFields(source, rules);
+      const content = await translateContent(source.content, rules);
+      const note = await writeNote(fields.title, content, rules);
+
+      const summaryHtml = note.summary ? `<p><strong>ملخص:</strong> ${note.summary}</p>\n` : '';
+      const darijaHtml = note.darija ? `\n<h2>شرح بالدارجة المغربية</h2>\n<p>${note.darija}</p>` : '';
+      const arContent = summaryHtml + content + darijaHtml;
+
+      const candidate = { title: fields.title, excerpt: fields.excerpt, content: arContent };
+      const errors = validateTranslation(candidate, source, rules);
+      if (errors.length) throw new Error('validation failed: ' + errors.join(' | '));
+
+      const alternates = group
+        .filter((p) => p !== ar && p.slug !== ar?.slug)
+        .map((p) => ({ lang: p.lang, slug: p.slug }));
+
+      if (ar) {
+        Object.assign(ar, {
+          title: candidate.title,
+          excerpt: candidate.excerpt,
+          content: candidate.content,
+          updated: todayISO(),
+          status: 'draft'
+        });
+        log('  updated existing AR draft:', ar.slug);
+      } else {
+        const template = blog.posts.find((p) => p.lang === 'ar' && p.static === true);
+        const slug = uniqueSlug(blog, arabicSlug(candidate.title), source.slug + '-ar');
+        const arWords = wordCount(candidate.content);
+        const newPost = {
+          id: String(Date.now() + blog.posts.length),
+          title: candidate.title,
+          slug,
+          lang: 'ar',
+          category: source.category,
+          categoryLabel: ({
+            ai: 'الذكاء الاصطناعي',
+            robotics: 'الروبوتات',
+            'make-money': 'كسب المال',
+            'smart-kitchen': 'مطبخ ذكي',
+            'privacy-security': 'الخصوصية والأمان',
+            'digital-life': 'الحياة الرقمية',
+            news: 'أخبار'
+          })[source.category] || source.category,
+          excerpt: candidate.excerpt,
+          content: candidate.content,
+          image: source.image || '',
+          readTime: Math.max(4, Math.round(arWords / 180)) + ' min',
+          date: todayISO(),
+          updated: todayISO(),
+          status: 'draft',
+          static: Boolean(template),
+          alternates,
+          author: 'Vantelyo',
+          publisher: 'Vantelyo',
+          translatedFrom: source.slug,
+          sources: source.sources || []
+        };
+        blog.posts.push(newPost);
+        if (template) {
+          fs.copyFileSync(
+            path.join(ROOT, 'blog', `${template.slug}.html`),
+            path.join(ROOT, 'blog', `${slug}.html`)
+          );
+        }
+        log('  created AR draft:', slug, template ? '(static)' : '(dynamic)');
+      }
+
+      const arPost = ar || blog.posts[blog.posts.length - 1];
+      for (const sibling of group) {
+        if (sibling.slug === arPost.slug) continue;
+        sibling.alternates = (sibling.alternates || []).filter((a) => a.lang !== 'ar');
+        sibling.alternates.push({ lang: 'ar', slug: arPost.slug });
+        delete sibling.translateRequested;
+        delete sibling.translateRequestedAt;
+      }
+      if (ar) {
+        delete ar.translateRequested;
+        delete ar.translateRequestedAt;
+      }
+
+      state.entries.push({
+        group: group.map((p) => p.slug),
+        arSlug: arPost.slug,
+        mode,
+        at: todayISO(),
+        status: 'draft'
+      });
+      done += 1;
+    } catch (e) {
+      warn('translation failed for', source.slug + ':', e.message);
+      state.entries.push({
+        group: group.map((p) => p.slug),
+        arSlug: ar ? ar.slug : null,
+        mode,
+        at: todayISO(),
+        status: 'failed',
+        error: String(e.message || e).slice(0, 300)
+      });
+    }
+  }
+
+  state.entries = state.entries.slice(-500);
+  state.lastRun = new Date().toISOString();
+  writeJson(BLOG_PATH, blog);
+  writeJson(STATE_PATH, state);
+  log(done, 'translation(s) written');
+}
+
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (IS_MAIN) {
+  main().catch((e) => {
+    console.error('[translate] fatal:', e);
+    process.exit(1);
+  });
+}
+
+export { splitHtml, arabicSlug, groupOf, validateTranslation, arabicRatio, translateContent, translateFields };

@@ -1,0 +1,52 @@
+name: translate-agent
+
+on:
+  push:
+    paths:
+      - '_data/blog.json'
+  schedule:
+    # Once a day as a safety net for articles published while Actions was down
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate-agent
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, 'agent: Arabic translation')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Translate published articles to Arabic
+        run: node scripts/translate-agent.mjs
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+      - name: Rebuild static article pages
+        run: node scripts/build-blog.mjs --write
+
+      - name: Commit translations
+        run: |
+          git config user.name "vantelyo-agent"
+          git config user.email "agent@vantelyo.online"
+          git add _data/blog.json _data/translation-state.json blog
+          if git diff --cached --quiet; then
+            echo "No translation changes this run"
+          else
+            git commit -m "agent: Arabic translation draft"
+            git pull --rebase origin main
+            git push
+          fi
