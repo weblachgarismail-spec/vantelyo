@@ -380,6 +380,11 @@
       return 'id:' + (a && a.id);
     }
 
+    function translationRequested(post, lang) {
+      if ((post.translationRequests || []).includes(lang)) return true;
+      return lang === 'ar' && post.translateRequested === true;
+    }
+
     function splitLines(text) {
       return String(text || '')
         .split('\n')
@@ -632,9 +637,8 @@
           '</div>' +
           '<div class="item-actions">' +
             (isDraft ? '<button type="button" class="btn-publish" data-action="publish" data-key="' + escapeHtml(key) + '">Publish</button>' : '') +
-            (post.translateRequested
-              ? '<span class="draft-badge" style="background:#4a7dbd;">AR queued</span>'
-              : (post.lang !== 'ar' ? '<button type="button" class="btn-edit" data-action="translate" data-key="' + escapeHtml(key) + '" title="Create an Arabic translation draft">Translate AR</button>' : '')) +
+            (post.lang !== 'ar' ? (translationRequested(post, 'ar') ? '<span class="draft-badge" style="background:#4a7dbd;">AR queued</span>' : '<button type="button" class="btn-edit" data-action="translate" data-lang="ar" data-key="' + escapeHtml(key) + '" title="Create an Arabic translation draft">Translate AR</button>') : '') +
+            (post.lang !== 'fr' ? (translationRequested(post, 'fr') ? '<span class="draft-badge" style="background:#7a5cbd;">FR queued</span>' : '<button type="button" class="btn-edit" data-action="translate" data-lang="fr" data-key="' + escapeHtml(key) + '" title="Create a French translation draft">Translate FR</button>') : '') +
             '<button type="button" class="btn-edit" data-action="preview" data-key="' + escapeHtml(key) + '">Preview</button>' +
             '<button type="button" class="btn-edit" data-action="edit" data-key="' + escapeHtml(key) + '">Edit</button>' +
             '<button type="button" class="btn-delete" data-action="delete" data-key="' + escapeHtml(key) + '">Delete</button>' +
@@ -774,8 +778,16 @@
       }
 
       if (btn.getAttribute('data-action') === 'translate') {
-        if (!window.confirm('Request an Arabic translation for "' + (post.title || post.slug) + '"?\n\nThe agent will create a draft on its next run.')) return;
-        const updated = Object.assign({}, post, { translateRequested: true, translateRequestedAt: todayISO() });
+        const lang = btn.getAttribute('data-lang') || 'ar';
+        const label = lang === 'ar' ? 'Arabic' : 'French';
+        if (!window.confirm('Request a ' + label + ' translation for "' + (post.title || post.slug) + '"?\n\nThe agent will create a draft on its next run.')) return;
+        const requests = new Set(post.translationRequests || []);
+        requests.add(lang);
+        const updated = Object.assign({}, post, { translationRequests: [...requests], translationRequestedAt: todayISO() });
+        if (lang === 'ar') {
+          updated.translateRequested = true;
+          updated.translateRequestedAt = todayISO();
+        }
         const posts = state.blog.posts.map(p => (p === post ? updated : p));
         const newData = Object.assign({}, state.blog, { posts });
         const result = await saveFile(BLOG_PATH, newData, state.blogSha);
@@ -783,7 +795,7 @@
         state.blog = newData;
         state.blogSha = result.sha;
         renderBlogList();
-        showAlert('Arabic translation requested.', 'success');
+        showAlert(label + ' translation requested.', 'success');
         return;
       }
 
