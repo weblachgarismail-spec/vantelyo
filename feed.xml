@@ -5,7 +5,7 @@
     <link>https://vantelyo.online/blog/</link>
     <description>Technology, apps and smarter living.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:22:11 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 13:46:59 GMT</lastBuildDate>
     <atom:link href="https://vantelyo.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Choosing AI marketing tools that boost revenue $$$ without overspending</title>
@@ -14,6 +14,14 @@
       <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
       <description>A practical guide to evaluating AI marketing platforms, covering costs, privacy, and step‑by‑step selection for revenue‑focused businesses.</description>
       <category>Make Money</category>
+    </item>
+    <item>
+      <title>Belgium to lose Cloudflare’s 1.1.1.1 DNS service in 2027</title>
+      <link>https://vantelyo.online/blog/post.html?slug=belgium-to-lose-cloudflare-s-1-1-1-1-dns-service-in-2027</link>
+      <guid isPermaLink="true">https://vantelyo.online/blog/post.html?slug=belgium-to-lose-cloudflare-s-1-1-1-1-dns-service-in-2027</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Belgium will see Cloudflare’s 1.1.1.1 DNS resolver shut down on 2 January 2027 after a court order forces the company to block copyright‑infringing sites.</description>
+      <category>Privacy &amp; Security</category>
     </item>
     <item>
       <title>Using ChatGPT as a solo marketer Ads for a one‑person business</title>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 27 Oct 2026 08:00:00 GMT</pubDate>
       <description>A complete privacy checklist for mobile apps. Learn what permissions to question, how to spot local-first apps, and why FreshGuard is built differently.</description>
       <category>Privacy &amp; Security</category>
-    </item>
-    <item>
-      <title>Meilleures apps productivité Android 2026</title>
-      <link>https://vantelyo.online/blog/meilleures-applications-productivite-android-2026.html</link>
-      <guid isPermaLink="true">https://vantelyo.online/blog/meilleures-applications-productivite-android-2026.html</guid>
-      <pubDate>Tue, 27 Oct 2026 08:00:00 GMT</pubDate>
-      <description>Les meilleures applications de productivité Android gratuites pour 2026, respectueuses de votre vie privée.</description>
-      <category>Vie numérique</category>
     </item>
   </channel>
 </rss>
