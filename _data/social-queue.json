@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "whatsapp-must-allow-rival-ai-agents-impact-for-everyday-users",
+      "title": "WhatsApp must allow rival AI agents: impact for everyday users",
+      "url": "https://vantelyo.online/blog/post.html?slug=whatsapp-must-allow-rival-ai-agents-impact-for-everyday-users",
+      "at": "2026-12-16",
+      "x": "WhatsApp must now host rival AI assistants, opening new options for smart‑home tasks while raising privacy considerations.",
+      "linkedin": "The UK CMA has ordered WhatsApp to allow third‑party AI agents, offering more choices for everyday automation but also requiring careful privacy management.",
+      "redditTitle": "WhatsApp forced to open its platform to rival AI assistants",
+      "redditBody": "The Competition and Markets Authority has instructed Meta to let third‑party AI agents operate on WhatsApp. This could mean more convenient kitchen automation and grocery‑list bots, but users need to watch permissions and data handling. What do you think about AI assistants inside your messaging apps?"
+    },
+    {
       "slug": "choosing-ai-marketing-tools-that-boost-revenue-without-overspending",
       "title": "Choosing AI marketing tools that boost revenue without overspending",
       "url": "https://vantelyo.online/blog/post.html?slug=choosing-ai-marketing-tools-that-boost-revenue-without-overspending",
@@ -61,5 +71,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-15T03:13:15.111Z"
+  "updatedAt": "2026-12-16T02:49:29.530Z"
 }
