@@ -367,6 +367,9 @@ function translationTargets(blog, state) {
       targets.push({ group, source, existing, lang, mode: existing ? 'manual' : wants ? 'requested' : 'auto' });
     }
   }
+  // Manual requests first, then automatic work.
+  const rank = (t) => (t.mode === 'auto' ? 1 : 0);
+  targets.sort((a, b) => rank(a) - rank(b));
   return targets;
 }
 
