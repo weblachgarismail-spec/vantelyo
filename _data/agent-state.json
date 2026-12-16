@@ -254,7 +254,23 @@
       "at": "2026-12-16",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "at": "2026-12-16",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 953 words, minimum is 1200 | article must link to the source URL: https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+      "at": "2026-12-16",
+      "status": "failed",
+      "attempts": 1,
+      "error": "Expected ',' or '}' after property value in JSON at position 3893 (line 11 column 4)"
     }
   ],
-  "lastRun": "2026-12-16T02:49:29.528Z"
+  "lastRun": "2026-12-16T17:48:18.458Z"
 }
