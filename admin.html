@@ -70,6 +70,13 @@
     .preview-head { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
     .preview-head strong { color: var(--dark-green); }
     #previewFrame { border: 0; width: 100%; flex: 1; background: var(--white); }
+    .score-badge { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; background: var(--white); color: var(--text-muted); }
+    .score-badge:hover { border-color: var(--dark-green); }
+    .score-badge.score-good { color: #1e6b3a; border-color: #b8dfc4; background: #e7f4ea; }
+    .score-badge.score-mid { color: #8a6d00; border-color: #f0dfa8; background: #fdf6e3; }
+    .score-badge.score-low { color: #b03a2e; border-color: #f5b7b1; background: #fdecea; }
+    .score-bar { height: 8px; background: var(--cream-dark); border-radius: 999px; overflow: hidden; margin: 0.2rem 0; }
+    .score-bar > div { height: 100%; }
     .lang-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
     .lang-grid .form-group { margin-bottom: 0; }
     .checkbox-row { display: flex; align-items: center; gap: 0.5rem; }
@@ -326,6 +333,17 @@
         <button type="button" id="previewCloseBtn" class="btn-cancel-edit" style="margin-left:0;">Close</button>
       </div>
       <iframe id="previewFrame" sandbox="" title="Article preview"></iframe>
+    </div>
+  </div>
+
+  <!-- Quality score modal (admin only) -->
+  <div id="scoreOverlay" class="preview-overlay" hidden>
+    <div class="preview-modal" role="dialog" aria-modal="true" aria-label="Article quality score" style="height:auto;max-height:90vh;">
+      <div class="preview-head">
+        <strong id="scoreModalTitle">Quality score</strong>
+        <button type="button" id="scoreCloseBtn" class="btn-cancel-edit" style="margin-left:0;">Close</button>
+      </div>
+      <div id="scoreDetails" style="overflow-y:auto;padding:1rem 1.25rem;"></div>
     </div>
   </div>
 
@@ -628,11 +646,12 @@
       for (const post of items) {
         const key = keyOfPost(post);
         const isDraft = post.status === 'draft';
+        const score = scorePost(post);
         const el = document.createElement('div');
         el.className = 'item-card';
         el.innerHTML =
           '<div>' +
-            '<h4>' + escapeHtml(post.title) + ' <span class="readonly-chip">' + escapeHtml(post.lang) + '</span>' + (isDraft ? ' <span class="draft-badge">DRAFT</span>' : '') + '</h4>' +
+            '<h4>' + escapeHtml(post.title) + ' <span class="readonly-chip">' + escapeHtml(post.lang) + '</span>' + (isDraft ? ' <span class="draft-badge">DRAFT</span>' : '') + ' <button type="button" class="score-badge ' + scoreClass(score.total) + '" data-action="score" data-key="' + escapeHtml(key) + '" title="Click for the score breakdown">' + score.total + '/' + score.max + '</button></h4>' +
             '<p>' + escapeHtml(post.slug) + ' · ' + escapeHtml(post.date) + (Array.isArray(post.sources) && post.sources.length ? ' · ' + post.sources.length + ' source(s)' : '') + '</p>' +
           '</div>' +
           '<div class="item-actions">' +
@@ -771,6 +790,11 @@
       const key = btn.getAttribute('data-key');
       const post = findPostByKey(key);
       if (!post) return;
+
+      if (btn.getAttribute('data-action') === 'score') {
+        openScoreModal(post);
+        return;
+      }
 
       if (btn.getAttribute('data-action') === 'preview') {
         openPreview(post);
@@ -1019,6 +1043,121 @@
       renderAppList();
       showAlert('Application deleted and saved to GitHub.', 'success');
     });
+
+    // =========================================================
+    // QUALITY SCORE (admin only, never saved to blog.json)
+    // =========================================================
+    const scoreOverlay = document.getElementById('scoreOverlay');
+
+    function scoreWords(html) {
+      return String(html || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    }
+
+    function scoreTokens(value) {
+      return new Set(String(value || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 2));
+    }
+
+    function scoreJaccard(a, b) {
+      if (!a.size || !b.size) return 0;
+      let inter = 0;
+      for (const w of a) if (b.has(w)) inter += 1;
+      return inter / (a.size + b.size - inter);
+    }
+
+    function scorePost(post) {
+      const items = [];
+      const add = (group, label, points, max, hint) => items.push({ group, label, points: Math.max(0, Math.min(max, points)), max, hint });
+      const content = String(post.content || '');
+      const words = scoreWords(content);
+
+      // --- Content (35)
+      add('Content', 'Article length', words >= 1200 ? 15 : words >= 800 ? 10 : words >= 500 ? 6 : words >= 300 ? 3 : 0, 15, words + ' words' + (words < 1200 ? ' (1200+ recommended)' : ''));
+      const h2 = (content.match(/<h2\b/gi) || []).length;
+      add('Content', 'H2 sections', h2 >= 4 ? 7 : h2 >= 2 ? 4 : h2 === 1 ? 2 : 0, 7, h2 + ' H2 section(s)');
+      const h3 = (content.match(/<h3\b/gi) || []).length;
+      add('Content', 'H3 subsections', h3 >= 2 ? 3 : h3 === 1 ? 1 : 0, 3, h3 + ' H3 subsection(s)');
+      const lists = (content.match(/<(ul|ol)\b/gi) || []).length;
+      add('Content', 'Lists / takeaways', lists >= 1 ? 3 : 0, 3, lists + ' list(s)');
+      const hasFaq = /<h2[^>]*>[^<]*(faq|questions? fr[ée]quentes|الأسئلة الشائعة)/i.test(content) || h3 >= 3;
+      add('Content', 'FAQ section', hasFaq ? 4 : 0, 4, hasFaq ? 'detected' : 'add a FAQ section');
+      const placeholder = /lorem ipsum|\[insert|todo:|\{\{/i.test(content);
+      add('Content', 'No placeholders', placeholder ? 0 : 3, 3, placeholder ? 'placeholder text found' : 'clean');
+
+      // --- SEO (30)
+      const title = String(post.title || '');
+      add('SEO', 'Title length', title.length >= 30 && title.length <= 70 ? 8 : title.length >= 20 && title.length <= 80 ? 4 : 0, 8, title.length + ' chars (30-70 ideal)');
+      const excerpt = String(post.excerpt || '');
+      add('SEO', 'Excerpt length', excerpt.length >= 90 && excerpt.length <= 170 ? 6 : excerpt.length >= 50 ? 3 : 0, 6, excerpt.length + ' chars (90-170 ideal)');
+      const slug = String(post.slug || '');
+      add('SEO', 'Slug quality', slug && slug.length <= 60 && !/\s/.test(slug) ? 5 : slug ? 3 : 0, 5, slug || 'missing');
+      add('SEO', 'Cover image', post.image ? 5 : 0, 5, post.image ? 'present' : 'add an image');
+      const externalLinks = (content.match(/<a\b[^>]*href="https?:\/\//gi) || []).length;
+      const sources = Array.isArray(post.sources) ? post.sources.length : 0;
+      add('SEO', 'Source links', sources >= 1 || externalLinks >= 1 ? 6 : 0, 6, sources + ' source(s), ' + externalLinks + ' external link(s)');
+
+      // --- Freshness (10)
+      const updated = post.updated ? new Date(post.updated) : null;
+      const days = updated && !isNaN(updated.getTime()) ? (Date.now() - updated.getTime()) / 86400000 : Infinity;
+      add('Freshness', 'Recently updated', days <= 90 ? 5 : days <= 365 ? 3 : 0, 5, isFinite(days) ? Math.round(days) + ' days old' : 'no updated date');
+      add('Freshness', 'Date present', post.date ? 3 : 0, 3, post.date || 'missing');
+      const readTime = parseInt(post.readTime, 10);
+      const expected = Math.max(1, Math.round(words / 200));
+      add('Freshness', 'Read time consistent', readTime && Math.abs(readTime - expected) <= Math.max(2, expected * 0.4) ? 2 : readTime ? 1 : 0, 2, (post.readTime || 'missing') + ' vs ~' + expected + ' min');
+
+      // --- Languages (15)
+      const langs = new Set([post.lang || 'en', ...(post.alternates || []).map(a => a.lang)]);
+      for (const [code, label] of [['en', 'English'], ['fr', 'French'], ['ar', 'Arabic']]) {
+        add('Languages', label + ' version', langs.has(code) ? 5 : 0, 5, langs.has(code) ? 'available' : 'missing');
+      }
+
+      // --- Uniqueness (10)
+      const others = state.blog.posts.filter(p => p !== post);
+      const mine = scoreTokens(title);
+      const closest = others.reduce((max, p) => Math.max(max, scoreJaccard(mine, scoreTokens(p.title))), 0);
+      add('Uniqueness', 'Distinct title', closest < 0.6 ? 6 : closest < 0.8 ? 3 : 0, 6, 'closest match ' + Math.round(closest * 100) + '%');
+      add('Uniqueness', 'Unique slug', others.some(p => p.slug === slug) ? 0 : 4, 4, others.some(p => p.slug === slug) ? 'duplicated slug' : 'unique');
+
+      const total = items.reduce((sum, i) => sum + i.points, 0);
+      const max = items.reduce((sum, i) => sum + i.max, 0);
+      return { total, max, items };
+    }
+
+    function scoreClass(total) {
+      return total >= 80 ? 'score-good' : total >= 60 ? 'score-mid' : 'score-low';
+    }
+
+    function openScoreModal(post) {
+      const score = scorePost(post);
+      document.getElementById('scoreModalTitle').textContent = 'Quality score: ' + score.total + '/' + score.max;
+      const groups = {};
+      for (const item of score.items) (groups[item.group] = groups[item.group] || []).push(item);
+      let html = '<p style="margin-top:0;color:var(--text-muted);font-size:.9rem;">Internal score, visible only in this admin panel. It is never saved to blog.json.</p>' +
+        '<p style="font-size:.9rem;"><strong>' + escapeHtml(post.title || post.slug) + '</strong></p>';
+      for (const [group, items] of Object.entries(groups)) {
+        const pts = items.reduce((s, i) => s + i.points, 0);
+        const max = items.reduce((s, i) => s + i.max, 0);
+        html += '<h3 style="margin:1.2rem 0 .5rem;color:var(--dark-green);font-size:1rem;">' + escapeHtml(group) + ' <span class="readonly-chip">' + pts + '/' + max + '</span></h3>';
+        for (const item of items) {
+          const pct = item.max ? Math.round((item.points / item.max) * 100) : 0;
+          html += '<div style="margin-bottom:.6rem;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:.85rem;"><span>' + escapeHtml(item.label) + '</span><strong>' + item.points + '/' + item.max + '</strong></div>' +
+            '<div class="score-bar"><div style="width:' + pct + '%;background:' + (pct >= 75 ? '#2e8b57' : pct >= 40 ? '#d4a017' : '#c0392b') + ';"></div></div>' +
+            '<div style="font-size:.78rem;color:var(--text-muted);">' + escapeHtml(item.hint) + '</div>' +
+          '</div>';
+        }
+      }
+      document.getElementById('scoreDetails').innerHTML = html;
+      scoreOverlay.hidden = false;
+    }
+
+    function closeScoreModal() {
+      scoreOverlay.hidden = true;
+      document.getElementById('scoreDetails').innerHTML = '';
+    }
+
+    document.getElementById('scoreCloseBtn').addEventListener('click', closeScoreModal);
+    scoreOverlay.addEventListener('click', (e) => { if (e.target === scoreOverlay) closeScoreModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !scoreOverlay.hidden) closeScoreModal(); });
 
     // =========================================================
     // ARTICLE PREVIEW
