@@ -1,4 +1,95 @@
 {
-  "entries": [],
-  "lastRun": null
+  "entries": [
+    {
+      "group": [
+        "choosing-ai-marketing-tools-that-boost-revenue-without-overspending"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "requested",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: translation has 745 words, expected at least 752 | H2 count differs (source 7, translation 4) | missing source link https://buffer.com/resources/ai-marketing-tools/"
+    },
+    {
+      "group": [
+        "belgium-to-lose-cloudflare-s-1-1-1-1-dns-service-in-2027"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: H2 count differs (source 6, translation 4) | missing source link https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/ | missing source link https://dnsleaktest.com/ | disallowed tag: img"
+    },
+    {
+      "group": [
+        "using-chatgpt-as-a-solo-marketer-Ads-for-a-one-person-business"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: H2 count differs (source 8, translation 6)"
+    },
+    {
+      "group": [
+        "instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: missing source link https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+    },
+    {
+      "group": [
+        "how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: missing source link https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
+    },
+    {
+      "group": [
+        "how-ai-agents-are-reshaping-automotive-design-processes"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: H2 count differs (source 6, translation 4)"
+    },
+    {
+      "group": [
+        "tech-news-freshguard-featured",
+        "actualites-tech-freshguard-mis-en-avant"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: H2 count differs (source 10, translation 8) | missing source link https://www.wrap.ngo/resources/report/understanding-household-food-waste-uk-household-food-management-survey | missing source link https://refed.org/"
+    },
+    {
+      "group": [
+        "tech-news-mobile-privacy-2026",
+        "actualites-confidentialite-mobile-2026"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-16",
+      "status": "failed",
+      "error": "validation failed: H2 count differs (source 15, translation 12)"
+    }
+  ],
+  "lastRun": "2026-12-16T22:37:20.547Z"
 }
