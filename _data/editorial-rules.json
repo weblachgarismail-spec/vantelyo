@@ -85,7 +85,7 @@
   "translation": {
     "maxPerRun": 2,
     "minWordsRatio": 0.6,
-    "chunkChars": 4500,
+    "chunkChars": 3000,
     "chunkMaxTokens": 3000,
     "titleMaxTokens": 800,
     "noteMaxTokens": 1200

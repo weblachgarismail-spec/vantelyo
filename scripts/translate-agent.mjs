@@ -204,16 +204,19 @@ function splitHtml(html, maxChars) {
 }
 
 // ---------------------------------------------------------------- prompts
-function contentMessages(chunk, lang, prevSource, prevTranslation) {
+function contentMessages(chunk, lang, prevSource, prevTranslation, feedback) {
   const context = [];
   if (prevSource) context.push('Previous source excerpt:\n' + prevSource.slice(-400));
   if (prevTranslation) context.push('Previous translation (for continuity):\n' + prevTranslation.slice(-400));
+  if (feedback && feedback.length) {
+    context.push('Your previous translation of this segment was rejected for:\n- ' + feedback.join('\n- ') + '\nFix every issue. Keep EVERY heading, list and link exactly as in the source.');
+  }
   return [
     {
       role: 'system',
       content:
         `You are a professional translator and editor. Translate into ${LANG_NAMES[lang]}. ` +
-        'Preserve the HTML structure exactly: same tags, same nesting, same attributes. Never translate URLs, code, product names or model IDs. ' +
+        'Preserve the HTML structure exactly: same tags, same nesting, same attributes, same number of headings. Never translate URLs, code, product names or model IDs. ' +
         'Do not add or remove sections, do not summarize, do not explain. Output only the translated HTML, with no commentary or markdown fences.'
     },
     {
@@ -272,6 +275,30 @@ async function translateFields(source, rules, lang) {
   return { title, excerpt };
 }
 
+function tagStats(html) {
+  const stats = {};
+  for (const match of String(html).matchAll(/<([a-z0-9]+)\b[^>]*>/gi)) {
+    const tag = match[1].toLowerCase();
+    stats[tag] = (stats[tag] || 0) + 1;
+  }
+  return stats;
+}
+
+function chunkErrors(source, translated) {
+  const errors = [];
+  const expected = tagStats(source);
+  const got = tagStats(translated);
+  for (const tag of ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'blockquote', 'a', 'strong', 'em']) {
+    if ((expected[tag] || 0) !== (got[tag] || 0)) {
+      errors.push(`<${tag}>: expected ${expected[tag] || 0}, got ${got[tag] || 0}`);
+    }
+  }
+  for (const match of String(source).matchAll(/href="([^"]+)"/g)) {
+    if (!translated.includes(match[1])) errors.push('missing link ' + match[1]);
+  }
+  return errors;
+}
+
 async function translateContent(sourceContent, rules, lang) {
   const chunks = splitHtml(sourceContent, rules.translation.chunkChars);
   const outputs = [];
@@ -281,13 +308,19 @@ async function translateContent(sourceContent, rules, lang) {
     const chunk = chunks[i];
     log(`  translating segment ${i + 1}/${chunks.length} to ${lang} (${chunk.length} chars)`);
     let translated = '';
+    let feedback = null;
     let lastError = null;
-    for (let attempt = 1; attempt <= 2; attempt += 1) {
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
       try {
-        const raw = await callGroq(contentMessages(chunk, lang, prevSource, prevTranslation), rules, rules.translation.chunkMaxTokens);
+        const raw = await callGroq(contentMessages(chunk, lang, prevSource, prevTranslation, feedback), rules, rules.translation.chunkMaxTokens);
         const clean = raw.trim().replace(/^```(?:html)?\s*/i, '').replace(/\s*```$/, '');
         if (!clean) throw new Error('empty translation');
         if (scriptRatio(stripHtml(clean), lang) < 0.4) throw new Error('output is not mostly ' + lang);
+        const errors = chunkErrors(chunk, clean);
+        if (errors.length) {
+          feedback = errors;
+          throw new Error('structure changed: ' + errors.join(' | '));
+        }
         translated = clean;
         lastError = null;
         break;
@@ -398,6 +431,11 @@ async function main() {
       const fields = await translateFields(source, rules, lang);
       const content = await translateContent(source.content, rules, lang);
 
+      // Validate the strict translation first; the MSA summary and Darija
+      // note are editorial extras added afterwards.
+      const errors = validateTranslation({ title: fields.title, excerpt: fields.excerpt, content }, source, rules, lang);
+      if (errors.length) throw new Error('validation failed: ' + errors.join(' | '));
+
       let finalContent = content;
       if (lang === 'ar') {
         const note = await writeNote(fields.title, content, rules);
@@ -407,8 +445,6 @@ async function main() {
       }
 
       const candidate = { title: fields.title, excerpt: fields.excerpt, content: finalContent };
-      const errors = validateTranslation(candidate, source, rules, lang);
-      if (errors.length) throw new Error('validation failed: ' + errors.join(' | '));
 
       if (existing) {
         Object.assign(existing, {
@@ -505,4 +541,4 @@ if (IS_MAIN) {
   });
 }
 
-export { splitHtml, arabicSlug, latinSlug, groupOf, validateTranslation, scriptRatio, arabicRatio, translateContent, translateFields, translationTargets };
+export { splitHtml, arabicSlug, latinSlug, groupOf, validateTranslation, scriptRatio, arabicRatio, translateContent, translateFields, translationTargets, chunkErrors };
