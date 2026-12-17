@@ -41,7 +41,7 @@
       "readTime": "6 min",
       "date": "2026-12-16",
       "updated": "2026-12-17",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -50,7 +50,8 @@
         "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
       ],
       "sourceTitle": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
-      "generatedBy": "news-agent"
+      "generatedBy": "news-agent",
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "1797304395109",
