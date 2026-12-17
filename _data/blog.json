@@ -1484,7 +1484,7 @@
       "readTime": "8 min",
       "date": "2026-12-17",
       "updated": "2026-12-17",
-      "status": "draft",
+      "status": "published",
       "static": true,
       "alternates": [
         {
@@ -1497,7 +1497,8 @@
       "translatedFrom": "how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen",
       "sources": [
         "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
-      ]
+      ],
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "1797507902337",
