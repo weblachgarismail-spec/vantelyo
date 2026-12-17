@@ -17,21 +17,21 @@
       mostread: 'Most read', archive: 'Archive', prayer: 'Prayer times', currency: 'Currency rates', gold: 'Gold price',
       unavailable: 'Unavailable right now.', loading: 'Loading…', indicative: 'Indicative times for Casablanca, Morocco.',
       fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
-      perGram: 'per gram', ounce: 'ounce', articles: 'articles', source: 'Sources: open.er-api.com, gold-api.com', today: 'Today',
+      perGram: 'per gram', ounce: 'ounce', articles: 'articles', source: 'Sources: open.er-api.com, gold-api.com', today: 'Today', updated: 'Last update',
       remaining: 'Time left before', hours: 'hours', minutesShort: 'min', seconds: 'sec', more: 'More'
     },
     fr: {
       mostread: 'Les plus lus', archive: 'Archives', prayer: 'Heures de prière', currency: 'Taux de change', gold: "Prix de l'or",
       unavailable: 'Indisponible pour le moment.', loading: 'Chargement…', indicative: 'Horaires indicatifs pour Casablanca, Maroc.',
       fajr: 'Fajr', sunrise: 'Lever', dhuhr: 'Dohr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Icha',
-      perGram: 'le gramme', ounce: 'once', articles: 'articles', source: 'Sources : open.er-api.com, gold-api.com', today: "Aujourd'hui",
+      perGram: 'le gramme', ounce: 'once', articles: 'articles', source: 'Sources : open.er-api.com, gold-api.com', today: "Aujourd'hui", updated: 'Dernière mise à jour',
       remaining: 'Temps restant avant', hours: 'heures', minutesShort: 'min', seconds: 'sec', more: 'Plus'
     },
     ar: {
       mostread: 'الأكثر قراءة', archive: 'الأرشيف', prayer: 'مواقيت الصلاة', currency: 'أسعار العملات', gold: 'أسعار الذهب',
       unavailable: 'غير متاح حاليا.', loading: 'جاري التحميل…', indicative: 'مواقيت تقريبية لمدينة الدار البيضاء، المغرب.',
       fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
-      perGram: 'للغرام', ounce: 'أونصة', articles: 'مقالات', source: 'المصادر: open.er-api.com، gold-api.com', today: 'اليوم',
+      perGram: 'للغرام', ounce: 'أونصة', articles: 'مقالات', source: 'المصادر: open.er-api.com، gold-api.com', today: 'اليوم', updated: 'آخر تحديث',
       remaining: 'باقي على', hours: 'ساعة', minutesShort: 'دقيقة', seconds: 'ثانية', more: 'المزيد'
     }
   };
@@ -119,6 +119,32 @@
     '</div>';
   }
 
+  function readSnapshot(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+
+  function deltasFor(key, values) {
+    var stored = readSnapshot(key);
+    var today = new Date().toISOString().slice(0, 10);
+    var deltas = {};
+    if (stored && stored.values) {
+      Object.keys(values).forEach(function (code) {
+        var prev = Number(stored.values[code]);
+        if (prev) deltas[code] = ((values[code] - prev) / prev) * 100;
+      });
+    }
+    if (!stored || stored.date !== today) {
+      try { localStorage.setItem(key, JSON.stringify({ date: today, values: values })); } catch (e) {}
+    }
+    return deltas;
+  }
+
+  function deltaHtml(pct) {
+    if (pct == null || isNaN(pct) || Math.abs(pct) < 0.01) return '';
+    return ' <small class="fx-delta ' + (pct > 0 ? 'fx-up' : 'fx-down') + '">' +
+      (pct > 0 ? '▲' : '▼') + ' ' + Math.abs(pct).toFixed(2) + '%</small>';
+  }
+
   function currencyHtml() {
     var L = labels();
     return new Promise(function (resolve) {
@@ -126,14 +152,21 @@
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
           var rates = data.rates || {};
-          var pairs = [['USD', 'US dollar'], ['EUR', 'Euro'], ['GBP', 'British pound'], ['SAR', 'Saudi riyal']];
-          var rows = pairs.filter(function (p) { return rates[p[0]]; }).map(function (p) {
-            var value = 1 / rates[p[0]];
-            return '<div class="info-row"><span>1 ' + p[0] + ' · ' + esc(p[1]) + '</span><strong>' + value.toFixed(2) + ' MAD</strong></div>';
+          var codes = ['USD', 'EUR', 'GBP', 'SAR'];
+          var names = { USD: 'US dollar', EUR: 'Euro', GBP: 'British pound', SAR: 'Saudi riyal' };
+          var values = {};
+          codes.forEach(function (code) { if (rates[code]) values[code] = 1 / rates[code]; });
+          var deltas = deltasFor('vantelyo-fx-last', values);
+          var rows = codes.filter(function (code) { return values[code]; }).map(function (code) {
+            return '<div class="info-row"><span>1 ' + code + ' · ' + esc(names[code]) + '</span><strong>' +
+              values[code].toFixed(2) + ' MAD' + deltaHtml(deltas[code]) + '</strong></div>';
           }).join('');
+          var updated = data.time_last_update_utc
+            ? new Date(data.time_last_update_utc).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            : '';
           resolve('<h3 class="info-title">' + esc(L.currency) + '</h3><div class="info-grid">' + rows + '</div>' +
             '<a class="info-more" href="currency.html">' + esc(L.more) + ' →</a>' +
-            '<p class="info-note">' + esc(L.source) + '</p>');
+            '<p class="info-note">' + (updated ? esc(L.updated) + ': ' + esc(updated) + ' · ' : '') + esc(L.source) + '</p>');
         })
         .catch(function () {
           resolve('<h3 class="info-title">' + esc(L.currency) + '</h3><p class="info-note">' + esc(L.unavailable) + '</p>');
@@ -153,7 +186,8 @@
             var madPerUsd = ratesData && ratesData.rates && ratesData.rates.USD ? 1 / ratesData.rates.USD : null;
             var gramUsd = ounce / 31.1035;
             var gramMad = madPerUsd ? gramUsd * madPerUsd : null;
-            var rows = '<div class="info-row"><span>' + esc(L.ounce) + '</span><strong>$' + ounce.toFixed(2) + '</strong></div>' +
+            var deltas = deltasFor('vantelyo-gold-last', { XAU: ounce });
+            var rows = '<div class="info-row"><span>' + esc(L.ounce) + '</span><strong>$' + ounce.toFixed(2) + deltaHtml(deltas.XAU) + '</strong></div>' +
               '<div class="info-row"><span>' + esc(L.perGram) + '</span><strong>$' + gramUsd.toFixed(2) + (gramMad ? ' · ' + gramMad.toFixed(0) + ' MAD' : '') + '</strong></div>';
             resolve('<h3 class="info-title">' + esc(L.gold) + '</h3><div class="info-grid">' + rows + '</div>' +
               '<a class="info-more" href="gold.html">' + esc(L.more) + ' →</a>' +

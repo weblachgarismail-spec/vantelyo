@@ -1637,3 +1637,11 @@ footer {
 .converter input { width: 130px; }
 .converter-eq { color: var(--text-muted); font-weight: 700; }
 .converter strong { color: var(--dark-green); font-size: 1.1rem; }
+
+.currency-search { width: 100%; margin-bottom: 0.6rem; }
+.market-table--scroll { max-height: 460px; overflow-y: auto; }
+.fav-btn { border: 0; background: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; padding: 0 0.2rem; }
+.fav-btn.is-fav { color: #d4a017; }
+.fx-delta { font-size: 0.72rem; font-weight: 700; }
+.fx-up { color: #2e8b57; }
+.fx-down { color: #c0392b; }
