@@ -1751,3 +1751,11 @@ html[dir] .nav-start { order: 1 !important; }
 html[dir] .info-strip { order: 2 !important; }
 html[dir] .nav-selects { order: 3 !important; }
 html[dir] .nav-search { order: 4 !important; }
+
+/* --- Info strip: one line, ~15% more usable width --- */
+.info-strip--inline .info-strip-inner { flex-wrap: nowrap; overflow-x: auto; }
+.nav-select-input { max-width: 140px; }
+@media (min-width: 981px) {
+  .info-strip--inline { flex: 1 1 auto; min-width: 0; }
+  .info-btn { font-size: 0.78rem; padding: 0.3rem 0.45rem; }
+}
