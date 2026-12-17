@@ -274,6 +274,19 @@
         return 'en';
       }
 
+      function normalizeSearch(value) {
+        return String(value || '')
+          .toLowerCase()
+          .replace(/[\u064B-\u0652]/g, '')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ى/g, 'ي')
+          .replace(/ة/g, 'ه')
+          .split(/\s+/)
+          .map(function (word) { return word.replace(/^ال/, ''); })
+          .join(' ')
+          .trim();
+      }
+
       function ui() {
         return UI[currentLang()] || UI.en;
       }
@@ -393,8 +406,8 @@
           if (monthQuery && String(post.date || '').indexOf(monthQuery) !== 0) return false;
           if (activeFilter !== 'all' && String(post.category).toLowerCase() !== activeFilter) return false;
           if (!searchQuery) return true;
-          var hay = (post.title + ' ' + (post.excerpt || '') + ' ' + (post.categoryLabel || '') + ' ' + (post.category || '')).toLowerCase();
-          return hay.indexOf(searchQuery) !== -1;
+          var hay = normalizeSearch(post.title + ' ' + (post.excerpt || '') + ' ' + (post.categoryLabel || '') + ' ' + (post.category || ''));
+          return hay.indexOf(normalizeSearch(searchQuery)) !== -1;
         });
         var info = document.getElementById('searchInfo');
         if (info) info.textContent = monthQuery ? monthQuery : searchQuery ? visible.length + ' ' + ui().results : '';
