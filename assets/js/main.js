@@ -379,3 +379,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 })();
+
+/* Track article views for the home most-read widget (local to this device). */
+(function () {
+  'use strict';
+  if (!document.querySelector('.article-body')) return;
+  var slug = '';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    slug = params.get('slug') || '';
+    if (!slug) slug = decodeURIComponent(window.location.pathname).split('/').pop().replace(/\.html$/, '');
+  } catch (e) { return; }
+  if (!slug) return;
+  try {
+    var views = JSON.parse(localStorage.getItem('vantelyo-views') || '{}');
+    views[slug] = (views[slug] || 0) + 1;
+    localStorage.setItem('vantelyo-views', JSON.stringify(views));
+  } catch (e) {}
+})();

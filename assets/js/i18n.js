@@ -328,7 +328,7 @@ function detectLang() {
   // Arabic or French article opens with matching navigation labels.
   const contentLang = document.documentElement.getAttribute('data-content-lang');
   if (contentLang && translations[contentLang]) return contentLang;
-  return 'en';
+  return 'ar';
 }
 
 function setLang(lang, options) {
