@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-content-lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مواعيد مباريات اليوم — فانتليو</title>
+  <meta name="description" content="برنامج مباريات اليوم وأمس وغدا: كرة القدم ورياضات أخرى، مجمعة حسب البطولة مع النتائج والتوقيت المغربي والقنوات الناقلة.">
+  <link rel="canonical" href="https://vantelyo.online/matches.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=24">
+  <script src="assets/js/i18n.js?v=13" defer></script>
+  <script src="assets/js/main.js?v=19" defer></script>
+</head>
+<body class="prayer-page">
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand"><a href="index.html">Vantelyo</a></div>
+        <a class="btn btn-outline" href="index.html" style="padding:0.5rem 1rem;font-size:0.9rem;">← الرئيسية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prayer-main">
+    <h1 class="market-title">مواعيد مباريات اليوم</h1>
+
+    <div class="match-tabs">
+      <button type="button" class="match-tab active" data-day="0">اليوم</button>
+      <button type="button" class="match-tab" data-day="-1">أمس</button>
+      <button type="button" class="match-tab" data-day="1">غدا</button>
+      <input type="date" id="matchDate" class="prayer-tool" aria-label="اختر التاريخ">
+    </div>
+
+    <div class="match-filters">
+      <button type="button" class="match-filter active" data-sport="all">الكل</button>
+      <button type="button" class="match-filter" data-sport="Soccer">كرة القدم</button>
+      <button type="button" class="match-filter" data-sport="other">مباريات أخرى</button>
+    </div>
+
+    <div id="matchList" class="match-list">جاري التحميل…</div>
+
+    <section class="market-card">
+      <h2>أخبار رياضية</h2>
+      <div id="sportsNews" class="market-table">جاري التحميل…</div>
+    </section>
+
+    <p class="prayer-note">المصدر: TheSportsDB · التوقيت معروض بتوقيت المغرب. القنوات تظهر عندما يوفرها المصدر.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 Vantelyo. All rights reserved.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+      var API = 'https://www.thesportsdb.com/api/v1/json/123/eventsday.php';
+      var TZ = 'Africa/Casablanca';
+      var listEl = document.getElementById('matchList');
+      var dateEl = document.getElementById('matchDate');
+      var state = { date: new Date(), sport: 'all' };
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function iso(date) {
+        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+      }
+
+      function moroccoTime(time) {
+        if (!time) return '';
+        var date = new Date(iso(state.date) + 'T' + String(time).slice(0, 8) + 'Z');
+        if (isNaN(date.getTime())) return String(time).slice(0, 5);
+        return date.toLocaleTimeString('ar-MA', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+      }
+
+      function badge(team, url) {
+        if (url) return '<img class="team-badge" src="' + esc(url) + '" alt="" loading="lazy">';
+        return '<span class="team-initial">' + esc(String(team || '?').charAt(0)) + '</span>';
+      }
+
+      function matchRow(event) {
+        var score = event.intHomeScore != null && event.intAwayScore != null
+          ? event.intHomeScore + ' - ' + event.intAwayScore
+          : '×';
+        return '<div class="match-row">' +
+          '<span class="match-channel">' + esc(event.strTVStation || '') + '</span>' +
+          '<span class="match-time">' + esc(moroccoTime(event.strTime)) + '</span>' +
+          '<span class="match-score">' + esc(score) + '</span>' +
+          '<div class="match-teams">' +
+            '<div class="team"><span>' + esc(event.strHomeTeam || '') + '</span>' + badge(event.strHomeTeam, event.strHomeTeamBadge) + '</div>' +
+            '<div class="team">' + badge(event.strAwayTeam, event.strAwayTeamBadge) + '<span>' + esc(event.strAwayTeam || '') + '</span></div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function render(events) {
+        if (!events.length) {
+          listEl.innerHTML = '<p class="blog-status">لا توجد مباريات في هذا اليوم.</p>';
+          return;
+        }
+        var groups = {};
+        events.forEach(function (event) {
+          var key = event.strLeague || 'بطولات أخرى';
+          (groups[key] = groups[key] || []).push(event);
+        });
+        listEl.innerHTML = Object.keys(groups).map(function (league) {
+          return '<section class="match-league"><h3>' + esc(league) + '</h3>' +
+            groups[league].map(matchRow).join('') + '</section>';
+        }).join('');
+      }
+
+      function load() {
+        listEl.textContent = 'جاري التحميل…';
+        fetch(API + '?d=' + iso(state.date))
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) {
+            var events = (data.events || []).filter(function (event) {
+              if (state.sport === 'all') return true;
+              if (state.sport === 'Soccer') return event.strSport === 'Soccer';
+              return event.strSport !== 'Soccer';
+            });
+            render(events);
+          })
+          .catch(function () { listEl.innerHTML = '<p class="blog-status">تعذر تحميل المباريات حاليا.</p>'; });
+      }
+
+      document.querySelectorAll('.match-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.match-tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          var offset = Number(btn.getAttribute('data-day'));
+          var date = new Date();
+          date.setDate(date.getDate() + offset);
+          state.date = date;
+          dateEl.value = iso(date);
+          load();
+        });
+      });
+
+      document.querySelectorAll('.match-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.match-filter').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          state.sport = btn.getAttribute('data-sport');
+          load();
+        });
+      });
+
+      dateEl.value = iso(state.date);
+      dateEl.addEventListener('change', function () {
+        if (!dateEl.value) return;
+        state.date = new Date(dateEl.value + 'T12:00:00');
+        document.querySelectorAll('.match-tab').forEach(function (b) { b.classList.remove('active'); });
+        load();
+      });
+
+      // Sports news: blog posts tagged sports, or a clear note.
+      fetch('_data/blog.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
+        .then(function (data) {
+          var posts = (data.posts || []).filter(function (p) { return p.status !== 'draft' && String(p.category) === 'sports'; });
+          var newsEl = document.getElementById('sportsNews');
+          if (!posts.length) {
+            newsEl.innerHTML = '<div class="market-row">لا توجد أخبار رياضية منشورة بعد.</div>';
+            return;
+          }
+          newsEl.innerHTML = posts.map(function (p) {
+            var url = 'blog/' + (p.static ? String(p.slug) + '.html' : 'post.html?slug=' + encodeURIComponent(p.slug));
+            return '<div class="market-row"><a href="' + esc(url) + '">' + esc(p.title) + '</a><span>' + esc(p.date || '') + '</span></div>';
+          }).join('');
+        })
+        .catch(function () {
+          document.getElementById('sportsNews').innerHTML = '<div class="market-row">لا توجد أخبار رياضية منشورة بعد.</div>';
+        });
+
+      load();
+    });
+  </script>
+</body>
+</html>

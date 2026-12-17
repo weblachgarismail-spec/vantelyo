@@ -218,7 +218,7 @@
       .then(function (data) {
         var events = (data.events || []).slice(0, 12);
         if (!events.length) {
-          return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>';
+          return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>' + '<a class="info-more" href="' + ROOT + 'matches.html">' + esc(L.more) + ' →</a>';
         }
         var rows = events.map(function (m) {
           var line = esc(m.strHomeTeam || '') + ' × ' + esc(m.strAwayTeam || '');
@@ -232,10 +232,10 @@
           return '<li><strong>' + line + '</strong>' + (extra.length ? ' · ' + extra.join(' · ') : '') + '</li>';
         }).join('');
         return '<h3 class="info-title">' + esc(L.matches) + ' · ' + esc(L.today) + '</h3><ul class="info-list">' + rows + '</ul>' +
-          '<p class="info-note">Powered by TheSportsDB</p>';
+          '<a class="info-more" href="' + ROOT + 'matches.html">' + esc(L.more) + ' →</a><p class="info-note">Powered by TheSportsDB</p>';
       })
       .catch(function () {
-        return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>';
+        return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>' + '<a class="info-more" href="' + ROOT + 'matches.html">' + esc(L.more) + ' →</a>';
       });
   }
 
