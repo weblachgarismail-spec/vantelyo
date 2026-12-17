@@ -455,6 +455,16 @@
       (header || document.body).appendChild(panel);
     }
 
+    var brandEl = nav.querySelector('.nav-brand');
+    var stripEl = nav.querySelector('.info-strip');
+    if (brandEl && stripEl && !nav.querySelector('.nav-start')) {
+      var start = document.createElement('div');
+      start.className = 'nav-start';
+      nav.insertBefore(start, brandEl);
+      start.appendChild(brandEl);
+      start.appendChild(stripEl);
+    }
+
     renderLabels();
   }
 
