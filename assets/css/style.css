@@ -1671,3 +1671,13 @@ footer {
   html[dir="ltr"] .nav-search { order: -1; }
   .nav-start { flex: 0 1 auto; }
 }
+
+/* --- Compact search; logo on the right, everything else on the left (RTL) --- */
+@media (min-width: 981px) {
+  .nav-search { flex: 0 0 100px; max-width: 100px; min-width: 100px; }
+  .nav-start { flex: 1 1 auto; }
+  html[dir="rtl"] .nav-start .info-strip { margin-inline-start: auto; }
+  html[dir="rtl"] .nav-selects { order: 8; }
+  html[dir="rtl"] .nav-search { order: 9; }
+  html[dir="ltr"] .nav-search { order: -1; }
+}
