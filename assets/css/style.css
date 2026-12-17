@@ -1733,3 +1733,21 @@ body.search-open { overflow: hidden; }
   html[dir="rtl"] .info-strip { order: 9; }
   html[dir="ltr"] .nav-search { order: -1; }
 }
+
+/* --- Header order: brand, info strip, sections, language, search --- */
+.nav-start { order: 1; }
+.info-strip { order: 2; }
+.nav-selects { order: 3; }
+.nav-search { order: 4; }
+@media (min-width: 981px) {
+  html[dir] .nav-start { order: 1; }
+  html[dir] .info-strip { order: 2; }
+  html[dir] .nav-selects { order: 3; }
+  html[dir] .nav-search { order: 4; }
+}
+
+/* --- Final header order override: brand, info, sections, language, search --- */
+html[dir] .nav-start { order: 1 !important; }
+html[dir] .info-strip { order: 2 !important; }
+html[dir] .nav-selects { order: 3 !important; }
+html[dir] .nav-search { order: 4 !important; }
