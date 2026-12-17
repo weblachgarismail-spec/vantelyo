@@ -277,7 +277,22 @@
       "at": "2026-12-17",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+      "title": "How Higgsfield built a fast-growing business around AI video",
+      "at": "2026-12-17",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1062 words, minimum is 1200"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+      "title": "How Higgsfield built a fast-growing business around AI video",
+      "at": "2026-12-17",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-17T00:44:34.850Z"
+  "lastRun": "2026-12-17T14:00:12.160Z"
 }
