@@ -22,7 +22,11 @@
         "https://www.therobotreport.com/the-best-of-times-the-worst-of-times-robotics-investing-in-2026/"
       ],
       "sourceTitle": "The best of times, the worst of times: robotics investing in 2026",
-      "generatedBy": "news-agent"
+      "generatedBy": "news-agent",
+      "translationRequests": [
+        "fr"
+      ],
+      "translationRequestedAt": "2026-12-17"
     },
     {
       "id": "1797389369528",
