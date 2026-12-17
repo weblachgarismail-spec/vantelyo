@@ -195,11 +195,23 @@
 
       var CUSTOM_IMAGES = {};
 
+      // Real anatomy plates (Wikimedia Commons, free licences)
+      var MUSCLE_IMAGES = {
+        chest: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Grays_Anatomy_image392.png/500px-Grays_Anatomy_image392.png',
+        arms: 'https://upload.wikimedia.org/wikipedia/commons/7/7d/Gray525.png',
+        core: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Rectus_abdominis.png/500px-Rectus_abdominis.png',
+        shoulders: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Deltoid_muscle_frontal.png/500px-Deltoid_muscle_frontal.png'
+      };
+
       function illustration(id, muscle, size) {
         var px = size || 44;
         var custom = CUSTOM_IMAGES[id];
         if (custom) {
           return '<img class="gym-illustration" src="' + esc(custom) + '" alt="" loading="lazy" style="width:' + px + 'px;height:' + px + 'px;object-fit:cover;border-radius:8px;">';
+        }
+        var real = MUSCLE_IMAGES[muscle];
+        if (real) {
+          return '<img class="gym-illustration" src="' + esc(real) + '" alt="" loading="lazy" style="width:' + px + 'px;height:' + px + 'px;object-fit:contain;background:#fff;border-radius:8px;">';
         }
         var highlight = '';
         if (muscle === 'chest') highlight = '<circle cx="27" cy="23" r="4"/><circle cx="37" cy="23" r="4"/>';
@@ -357,6 +369,7 @@
               return '<button type="button" class="chip' + (libraryFilter === m ? ' active' : '') + '" data-muscle="' + m + '">' + esc(muscleName(m)) + '</button>';
             }).join('') +
           '</div>' +
+          '<p style="font-size:.7rem;color:var(--text-muted);margin:0 0 .5rem;">Illustrations: Wikimedia Commons (Gray Anatomy, public domain; CC BY-SA)</p>' +
           (items.length ? items.map(function (ex) {
             return '<div class="gym-ex"><span class="gym-ex-main">' + illustration(ex.id, ex.muscle) +
               '<span>' + esc(exName(ex.id)) + ' <span class="gym-muscle">' + esc(muscleName(ex.muscle)) + '</span></span></span>' +
