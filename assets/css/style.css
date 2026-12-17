@@ -1759,3 +1759,8 @@ html[dir] .nav-search { order: 4 !important; }
   .info-strip--inline { flex: 1 1 auto; min-width: 0; }
   .info-btn { font-size: 0.78rem; padding: 0.3rem 0.45rem; }
 }
+
+/* --- Wider article template (+40%) --- */
+.article-wrap { max-width: 1316px; }
+.article-layout { max-width: 1360px; }
+.article-column { max-width: 1064px; }
