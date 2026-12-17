@@ -131,7 +131,9 @@
             var value = 1 / rates[p[0]];
             return '<div class="info-row"><span>1 ' + p[0] + ' · ' + esc(p[1]) + '</span><strong>' + value.toFixed(2) + ' MAD</strong></div>';
           }).join('');
-          resolve('<h3 class="info-title">' + esc(L.currency) + '</h3><div class="info-grid">' + rows + '</div><p class="info-note">' + esc(L.source) + '</p>');
+          resolve('<h3 class="info-title">' + esc(L.currency) + '</h3><div class="info-grid">' + rows + '</div>' +
+            '<a class="info-more" href="currency.html">' + esc(L.more) + ' →</a>' +
+            '<p class="info-note">' + esc(L.source) + '</p>');
         })
         .catch(function () {
           resolve('<h3 class="info-title">' + esc(L.currency) + '</h3><p class="info-note">' + esc(L.unavailable) + '</p>');
@@ -153,7 +155,9 @@
             var gramMad = madPerUsd ? gramUsd * madPerUsd : null;
             var rows = '<div class="info-row"><span>' + esc(L.ounce) + '</span><strong>$' + ounce.toFixed(2) + '</strong></div>' +
               '<div class="info-row"><span>' + esc(L.perGram) + '</span><strong>$' + gramUsd.toFixed(2) + (gramMad ? ' · ' + gramMad.toFixed(0) + ' MAD' : '') + '</strong></div>';
-            resolve('<h3 class="info-title">' + esc(L.gold) + '</h3><div class="info-grid">' + rows + '</div><p class="info-note">' + esc(L.source) + '</p>');
+            resolve('<h3 class="info-title">' + esc(L.gold) + '</h3><div class="info-grid">' + rows + '</div>' +
+              '<a class="info-more" href="gold.html">' + esc(L.more) + ' →</a>' +
+              '<p class="info-note">' + esc(L.source) + '</p>');
           });
         })
         .catch(function () {
@@ -207,10 +211,11 @@
     });
   }
 
-  function openPanel(name) {
+  function openPanel(name, force) {
     var panel = document.getElementById('infoPanel');
     if (!panel) return;
     var active = panel.getAttribute('data-open') === name;
+    if (active && force) return;
     if (active) {
       panel.hidden = true;
       panel.removeAttribute('data-open');
@@ -231,6 +236,34 @@
       body.innerHTML = html;
       if (name === 'prayer') startCountdown();
     });
+  }
+
+  var hoverTimer = null;
+  var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+  function openSoon(name) {
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () { openPanel(name, true); }, 120);
+  }
+  function closeSoon() {
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () {
+      var panel = document.getElementById('infoPanel');
+      if (panel && !panel.hidden) {
+        panel.hidden = true;
+        panel.removeAttribute('data-open');
+        stopCountdown();
+      }
+    }, 260);
+  }
+  document.querySelectorAll('[data-info-btn]').forEach(function (btn) {
+    if (!canHover) return;
+    btn.addEventListener('mouseenter', function () { openSoon(btn.getAttribute('data-info-btn')); });
+    btn.addEventListener('mouseleave', closeSoon);
+  });
+  var infoPanelEl = document.getElementById('infoPanel');
+  if (infoPanelEl && canHover) {
+    infoPanelEl.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
+    infoPanelEl.addEventListener('mouseleave', closeSoon);
   }
 
   document.addEventListener('click', function (e) {

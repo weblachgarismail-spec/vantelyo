@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-content-lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أسعار العملات مقابل الدرهم المغربي — فانتليو</title>
+  <meta name="description" content="أسعار صرف العملات مقابل الدرهم المغربي اليوم: الدولار، اليورو، الجنيه الإسترليني، الدرهم الإماراتي وغيرها، مع محول عملات.">
+  <link rel="canonical" href="https://vantelyo.online/currency.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
+  <script src="assets/js/i18n.js?v=13" defer></script>
+  <script src="assets/js/main.js?v=14" defer></script>
+</head>
+<body class="prayer-page">
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand"><a href="index.html">Vantelyo</a></div>
+        <a class="btn btn-outline" href="index.html" style="padding:0.5rem 1rem;font-size:0.9rem;">← الرئيسية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prayer-main">
+    <h1 class="market-title">أسعار العملات مقابل الدرهم المغربي</h1>
+    <div class="market-tabs" id="currencyTabs"></div>
+
+    <section class="prayer-countdown market-hero">
+      <div class="pc-label" id="heroLabel">1 USD</div>
+      <div class="market-big" id="heroValue">— MAD</div>
+      <div class="pc-date" id="heroUpdated"></div>
+    </section>
+
+    <section class="market-card">
+      <h2>محول العملات</h2>
+      <div class="converter">
+        <input type="number" id="convAmount" value="100" min="0" step="any" inputmode="decimal" aria-label="المبلغ">
+        <select id="convCurrency" aria-label="العملة"></select>
+        <span class="converter-eq">=</span>
+        <strong id="convResult">—</strong>
+      </div>
+    </section>
+
+    <section class="market-card">
+      <h2>جدول الأسعار</h2>
+      <div id="currencyTable" class="market-table">جاري التحميل…</div>
+      <p class="prayer-note">المصدر: open.er-api.com · الأسعار محدثة من البنك المركزي عبر مزود الأسعار، وقد تختلف عن أسعار الصرافة.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 Vantelyo. All rights reserved.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+      var MAIN = ['USD', 'EUR', 'GBP', 'SAR', 'AED', 'CNY', 'CAD', 'JPY'];
+      var TABLE = ['USD', 'EUR', 'GBP', 'SAR', 'AED', 'CNY', 'CAD', 'JPY', 'CHF', 'TRY', 'EGP', 'DZD', 'TND', 'QAR', 'KWD', 'JOD', 'INR', 'RUB', 'SEK', 'NOK', 'DKK', 'AUD', 'BRL', 'MXN'];
+      var FLAGS = { USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', SAR: '🇸🇦', AED: '🇦🇪', CNY: '🇨🇳', CAD: '🇨🇦', JPY: '🇯🇵', CHF: '🇨🇭', TRY: '🇹🇷', EGP: '🇪🇬', DZD: '🇩🇿', TND: '🇹🇳', QAR: '🇶🇦', KWD: '🇰🇼', JOD: '🇯🇴', INR: '🇮🇳', RUB: '🇷🇺', SEK: '🇸🇪', NOK: '🇳🇴', DKK: '🇩🇰', AUD: '🇦🇺', BRL: '🇧🇷', MXN: '🇲🇽' };
+      var rates = {};
+      var current = 'USD';
+
+      function mad(value) { return value.toFixed(value >= 100 ? 0 : value >= 1 ? 2 : 4) + ' د.م'; }
+
+      function unitInMad(code) { return rates[code] ? 1 / rates[code] : NaN; }
+
+      var tabsEl = document.getElementById('currencyTabs');
+      var heroLabel = document.getElementById('heroLabel');
+      var heroValue = document.getElementById('heroValue');
+      var heroUpdated = document.getElementById('heroUpdated');
+      var tableEl = document.getElementById('currencyTable');
+      var convCurrency = document.getElementById('convCurrency');
+      var convAmount = document.getElementById('convAmount');
+      var convResult = document.getElementById('convResult');
+
+      function renderTabs() {
+        tabsEl.innerHTML = MAIN.map(function (code) {
+          return '<button type="button" class="market-tab' + (code === current ? ' active' : '') + '" data-code="' + code + '">' +
+            (FLAGS[code] || '') + ' ' + code + '</button>';
+        }).join('');
+      }
+
+      function renderHero() {
+        var value = unitInMad(current);
+        heroLabel.textContent = '1 ' + current;
+        heroValue.textContent = isNaN(value) ? '—' : mad(value);
+      }
+
+      function renderTable() {
+        tableEl.innerHTML = TABLE.filter(function (code) { return rates[code]; }).map(function (code) {
+          return '<div class="market-row"><span>' + (FLAGS[code] || '') + ' ' + code + '</span><strong>' + mad(unitInMad(code)) + '</strong></div>';
+        }).join('');
+      }
+
+      function renderConverter() {
+        var amount = Number(convAmount.value || 0);
+        var code = convCurrency.value;
+        var value = unitInMad(code);
+        convResult.textContent = isNaN(value) ? '—' : mad(amount * value);
+      }
+
+      tabsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.market-tab');
+        if (!btn) return;
+        current = btn.getAttribute('data-code');
+        renderTabs();
+        renderHero();
+      });
+      convCurrency.addEventListener('change', renderConverter);
+      convAmount.addEventListener('input', renderConverter);
+
+      fetch('https://open.er-api.com/v6/latest/MAD')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          rates = data.rates || {};
+          convCurrency.innerHTML = MAIN.map(function (code) { return '<option value="' + code + '">' + code + '</option>'; }).join('');
+          heroUpdated.textContent = data.time_last_update_utc ? 'آخر تحديث: ' + data.time_last_update_utc : '';
+          renderTabs();
+          renderHero();
+          renderTable();
+          renderConverter();
+        })
+        .catch(function () {
+          tableEl.textContent = 'تعذر تحميل الأسعار حاليا. حاول لاحقا.';
+          heroValue.textContent = '—';
+        });
+    });
+  </script>
+</body>
+</html>

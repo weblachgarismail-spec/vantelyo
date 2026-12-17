@@ -1598,3 +1598,42 @@ footer {
   .prayer-pop { max-width: 100%; }
   .pc-clock { gap: 0.3rem; }
 }
+
+/* --- Header fit: keep every info link visible --- */
+@media (min-width: 601px) {
+  .nav { gap: 0.6rem; }
+  .nav-search { flex: 0 1 220px; max-width: 220px; }
+}
+.info-strip--inline .info-strip-inner { flex-wrap: wrap; }
+.info-btn { padding: 0.3rem 0.5rem; }
+
+/* --- Markets pages (currency / gold) --- */
+.market-title { color: var(--dark-green); font-size: 1.5rem; margin: 0 0 1rem; }
+.market-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.market-tab {
+  border: 1px solid var(--border); background: var(--white); color: var(--text);
+  border-radius: 999px; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+}
+.market-tab.active { background: var(--dark-green); color: #fff; border-color: var(--dark-green); }
+.market-hero { margin-bottom: 1.25rem; }
+.market-big { font-size: 2rem; font-weight: 800; margin: 0.35rem 0; font-variant-numeric: tabular-nums; }
+.market-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+  padding: 1.1rem 1.2rem; margin-bottom: 1.25rem;
+}
+.market-card h2 { color: var(--dark-green); font-size: 1.05rem; margin: 0 0 0.8rem; }
+.market-table { display: grid; gap: 0.2rem; }
+.market-row {
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--border); font-size: 0.92rem;
+}
+.market-row strong { font-variant-numeric: tabular-nums; }
+.market-row small { color: var(--text-muted); font-weight: 400; margin-inline-start: 0.4rem; }
+.converter { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.converter input, .converter select {
+  padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px;
+  font: inherit; background: var(--cream); color: var(--text); min-width: 90px;
+}
+.converter input { width: 130px; }
+.converter-eq { color: var(--text-muted); font-weight: 700; }
+.converter strong { color: var(--dark-green); font-size: 1.1rem; }
