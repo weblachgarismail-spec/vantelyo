@@ -120,7 +120,28 @@
       "mode": "auto",
       "at": "2026-12-17",
       "status": "draft"
+    },
+    {
+      "group": [
+        "choosing-ai-marketing-tools-that-boost-revenue-without-overspending",
+        "اختيار-أدوات-التسويق-بالذكاء-الاصطناعي-التي-تعزز-الإيرادات-دون-الإنفاق"
+      ],
+      "target": "ar",
+      "targetSlug": "اختيار-أدوات-التسويق-بالذكاء-الاصطناعي-التي-تعزز-الإيرادات-دون-الإنفاق",
+      "mode": "manual",
+      "at": "2026-12-17",
+      "status": "draft"
+    },
+    {
+      "group": [
+        "instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp"
+      ],
+      "target": "ar",
+      "targetSlug": "إنستينكت-تطلق-تطبيقا-مخصصا-مع-خروج-الروبوتات-الذكية-من-واتساب",
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "draft"
     }
   ],
-  "lastRun": "2026-12-17T00:23:48.217Z"
+  "lastRun": "2026-12-17T11:37:11.737Z"
 }
