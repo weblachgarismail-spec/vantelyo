@@ -397,3 +397,19 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('vantelyo-views', JSON.stringify(views));
   } catch (e) {}
 })();
+
+/* Load the shared header widgets (dates, prayer times, info strip, nav selects) on every public page. */
+(function () {
+  'use strict';
+  if (/admin\.html$/.test(window.location.pathname) || document.getElementById('editorShell')) return;
+  var mainScript = document.querySelector('script[src*="main.js"]');
+  if (!mainScript) return;
+  var base = mainScript.getAttribute('src').replace(/main\.js(\?.*)?$/, '');
+  ['dates.js?v=1', 'prayer.js?v=1', 'header-widgets.js?v=7'].forEach(function (name) {
+    if (document.querySelector('script[src*="' + name.split('?')[0] + '"]')) return;
+    var script = document.createElement('script');
+    script.src = base + name;
+    script.defer = true;
+    document.head.appendChild(script);
+  });
+})();

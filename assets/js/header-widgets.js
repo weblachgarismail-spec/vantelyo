@@ -8,6 +8,12 @@
 (function () {
   'use strict';
 
+  var ROOT = (function () {
+    var brand = document.querySelector('.nav-brand a');
+    if (!brand) return '/';
+    try { return new URL(brand.getAttribute('href'), location.href).pathname.replace(/[^/]*$/, ''); } catch (e) { return '/'; }
+  })();
+
   var TZ = 'Africa/Casablanca';
   var LAT = 33.5731;
   var LNG = -7.5898;
@@ -62,7 +68,7 @@
   var blogPromise = null;
   function loadBlog() {
     if (!blogPromise) {
-      blogPromise = fetch('_data/blog.json?v=' + Date.now(), { cache: 'no-store' })
+      blogPromise = fetch(ROOT + '_data/blog.json?v=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
         .then(function (d) { return (d.posts || []).filter(function (p) { return p.status !== 'draft'; }); })
         .catch(function () { return []; });
@@ -118,7 +124,7 @@
         '<span class="pp-sep">:</span>' +
         '<span class="pp-box"><strong>' + clock.s + '</strong><small>' + esc(L.seconds) + '</small></span>' +
       '</div>' +
-      '<a class="prayer-pop-more" href="prayer-times.html">' + esc(L.more) + ' <span aria-hidden="true">‹</span></a>' +
+      '<a class="prayer-pop-more" href="' + ROOT + 'prayer-times.html">' + esc(L.more) + ' <span aria-hidden="true">‹</span></a>' +
     '</div>';
   }
 
@@ -168,7 +174,7 @@
             ? new Date(data.time_last_update_utc).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
             : '';
           resolve('<h3 class="info-title">' + esc(L.currency) + '</h3><div class="info-grid">' + rows + '</div>' +
-            '<a class="info-more" href="currency.html">' + esc(L.more) + ' →</a>' +
+            '<a class="info-more" href="' + ROOT + 'currency.html">' + esc(L.more) + ' →</a>' +
             '<p class="info-note">' + (updated ? esc(L.updated) + ': ' + esc(updated) + ' · ' : '') + esc(L.source) + '</p>');
         })
         .catch(function () {
@@ -193,7 +199,7 @@
             var rows = '<div class="info-row"><span>' + esc(L.ounce) + '</span><strong>$' + ounce.toFixed(2) + deltaHtml(deltas.XAU) + '</strong></div>' +
               '<div class="info-row"><span>' + esc(L.perGram) + '</span><strong>$' + gramUsd.toFixed(2) + (gramMad ? ' · ' + gramMad.toFixed(0) + ' MAD' : '') + '</strong></div>';
             resolve('<h3 class="info-title">' + esc(L.gold) + '</h3><div class="info-grid">' + rows + '</div>' +
-              '<a class="info-more" href="gold.html">' + esc(L.more) + ' →</a>' +
+              '<a class="info-more" href="' + ROOT + 'gold.html">' + esc(L.more) + ' →</a>' +
               '<p class="info-note">' + esc(L.source) + '</p>');
           });
         })
@@ -235,7 +241,7 @@
         return '<li><a href="' + esc(url) + '">' + esc(p.title) + '</a></li>';
       }).join('');
       return '<h3 class="info-title">' + esc(L.mostread) + '</h3><ol class="info-list">' + list + '</ol>' +
-        '<a class="info-more" href="blog/index.html">' + esc(L.more) + ' →</a>';
+        '<a class="info-more" href="' + ROOT + 'blog/index.html">' + esc(L.more) + ' →</a>';
     });
   }
 
@@ -254,7 +260,7 @@
         return '<li><a href="blog/index.html?month=' + key + '">' + esc(label) + '</a> <span class="info-count">' + months[key] + '</span></li>';
       }).join('');
       return '<h3 class="info-title">' + esc(L.archive) + '</h3><ul class="info-list">' + list + '</ul>' +
-        '<a class="info-more" href="blog/index.html">' + esc(L.more) + ' →</a>';
+        '<a class="info-more" href="' + ROOT + 'blog/index.html">' + esc(L.more) + ' →</a>';
     });
   }
 
@@ -312,16 +318,16 @@
       }
     }, 260);
   }
-  document.querySelectorAll('[data-info-btn]').forEach(function (btn) {
+  document.addEventListener('mouseover', function (e) {
     if (!canHover) return;
-    btn.addEventListener('mouseenter', function () { openSoon(btn.getAttribute('data-info-btn')); });
-    btn.addEventListener('mouseleave', closeSoon);
+    if (e.target.closest('#infoPanel')) { clearTimeout(hoverTimer); return; }
+    var btn = e.target.closest('[data-info-btn]');
+    if (btn) openSoon(btn.getAttribute('data-info-btn'));
   });
-  var infoPanelEl = document.getElementById('infoPanel');
-  if (infoPanelEl && canHover) {
-    infoPanelEl.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
-    infoPanelEl.addEventListener('mouseleave', closeSoon);
-  }
+  document.addEventListener('mouseout', function (e) {
+    if (!canHover) return;
+    if (e.target.closest('[data-info-btn]') || e.target.closest('#infoPanel')) closeSoon();
+  });
 
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-info-btn]');
@@ -337,6 +343,7 @@
 
   document.addEventListener('languagechange', function () {
     renderLabels();
+    updateAutoSelects();
     var panel = document.getElementById('infoPanel');
     if (panel && !panel.hidden) {
       var open = panel.getAttribute('data-open');
@@ -348,6 +355,110 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderLabels);
   else renderLabels();
+
+  var NAV_LABELS = {
+    en: { sections: 'Sections', language: 'Language', home: 'Home', apps: 'Apps', blog: 'Blog', about: 'About', contact: 'Contact', privacy: 'Privacy', publisher: 'Publisher', support: 'Support', search: 'Search articles…' },
+    fr: { sections: 'Sections', language: 'Langue', home: 'Accueil', apps: 'Applications', blog: 'Blog', about: 'À propos', contact: 'Contact', privacy: 'Confidentialité', publisher: 'Éditeur', support: 'Support', search: 'Rechercher un article…' },
+    ar: { sections: 'الأقسام', language: 'اللغة', home: 'الرئيسية', apps: 'التطبيقات', blog: 'المدونة', about: 'من نحن', contact: 'اتصل بنا', privacy: 'الخصوصية', publisher: 'الناشر', support: 'الدعم', search: 'ابحث في المقالات…' }
+  };
+
+  function updateAutoSelects() {
+    var map = NAV_LABELS[lang()] || NAV_LABELS.en;
+    var sections = document.querySelector('#navSections[data-auto]');
+    if (sections) {
+      if (sections.options[0]) sections.options[0].textContent = map.sections;
+      Array.prototype.forEach.call(sections.options, function (opt) {
+        var key = opt.getAttribute('data-nav-label');
+        if (key && map[key]) opt.textContent = map[key];
+      });
+    }
+    var langSelect = document.querySelector('#navLang[data-auto]');
+    if (langSelect) langSelect.value = lang();
+    var search = document.querySelector('.nav-search input');
+    if (search) search.placeholder = map.search;
+  }
+
+  function enhanceHeader() {
+    if (/admin\.html$/.test(location.pathname) || document.getElementById('editorShell')) return;
+    var nav = document.querySelector('.header .nav');
+    if (!nav) return;
+
+    ['.nav-links', '.lang-switch', '.mobile-menu-btn'].forEach(function (selector) {
+      var el = nav.querySelector(selector);
+      if (el) el.style.display = 'none';
+    });
+
+    var map = NAV_LABELS[lang()] || NAV_LABELS.en;
+
+    if (!document.getElementById('navSections')) {
+      var sections = document.createElement('select');
+      sections.id = 'navSections';
+      sections.className = 'nav-select-input';
+      sections.setAttribute('data-auto', '1');
+      sections.setAttribute('aria-label', map.sections);
+      var items = [
+        ['home', ROOT + 'index.html'], ['apps', ROOT + 'apps/index.html'], ['blog', ROOT + 'blog/index.html'],
+        ['about', ROOT + 'about.html'], ['contact', ROOT + 'contact.html'], ['privacy', ROOT + 'privacy.html'],
+        ['publisher', ROOT + 'publisher.html'], ['support', ROOT + 'support.html']
+      ];
+      sections.innerHTML = '<option value="">' + esc(map.sections) + '</option>' + items.map(function (item) {
+        return '<option value="' + item[1] + '" data-nav-label="' + item[0] + '">' + esc(map[item[0]]) + '</option>';
+      }).join('');
+      sections.addEventListener('change', function () { if (this.value) location.href = this.value; });
+
+      var langSelect = document.createElement('select');
+      langSelect.id = 'navLang';
+      langSelect.className = 'nav-select-input';
+      langSelect.setAttribute('data-auto', '1');
+      langSelect.setAttribute('aria-label', map.language);
+      langSelect.innerHTML = '<option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>';
+      langSelect.value = lang();
+      langSelect.addEventListener('change', function () { if (typeof setLang === 'function') setLang(this.value); });
+
+      var wrap = document.createElement('div');
+      wrap.className = 'nav-selects';
+      wrap.appendChild(sections);
+      wrap.appendChild(langSelect);
+      nav.appendChild(wrap);
+    }
+
+    if (!nav.querySelector('.nav-search')) {
+      var form = document.createElement('form');
+      form.className = 'nav-search';
+      form.innerHTML = '<input type="search" placeholder="' + esc(map.search) + '" aria-label="' + esc(map.search) + '">' +
+        '<button type="submit" aria-label="Search">🔍</button>';
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var query = form.querySelector('input').value.trim();
+        location.href = ROOT + 'blog/index.html' + (query ? '?q=' + encodeURIComponent(query) : '');
+      });
+      nav.insertBefore(form, nav.querySelector('.nav-selects') || null);
+    }
+
+    if (!document.querySelector('.info-strip')) {
+      var strip = document.createElement('div');
+      strip.className = 'info-strip info-strip--inline';
+      strip.innerHTML = '<div class="info-strip-inner">' + ['mostread', 'archive', 'prayer', 'currency', 'gold', 'matches'].map(function (key) {
+        return '<button type="button" class="info-btn" data-info-btn="' + key + '"></button>';
+      }).join('') + '</div>';
+      var brand = nav.querySelector('.nav-brand');
+      if (brand && brand.nextSibling) nav.insertBefore(strip, brand.nextSibling);
+      else nav.insertBefore(strip, nav.firstChild);
+    }
+
+    if (!document.getElementById('infoPanel')) {
+      var panel = document.createElement('div');
+      panel.id = 'infoPanel';
+      panel.className = 'info-panel';
+      panel.hidden = true;
+      var header = nav.closest('.header') || document.querySelector('.header');
+      (header || document.body).appendChild(panel);
+    }
+
+    renderLabels();
+  }
+
+  enhanceHeader();
 
   window.VantelyoHeader = { prayerTimes: prayerTimes };
 })();
