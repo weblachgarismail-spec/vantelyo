@@ -14,21 +14,24 @@
 
   var LABELS = {
     en: {
-      mostread: 'Most read', archive: 'Archive', prayer: 'Prayer times', currency: 'Currency rates', gold: 'Gold price',
+      mostread: 'Most read', archive: 'Archive', prayer: 'Prayer times', currency: 'Currency rates', gold: 'Gold price', matches: 'Match times',
+      noMatches: 'No matches added yet.',
       unavailable: 'Unavailable right now.', loading: 'Loading…', indicative: 'Indicative times for Casablanca, Morocco.',
       fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
       perGram: 'per gram', ounce: 'ounce', articles: 'articles', source: 'Sources: open.er-api.com, gold-api.com', today: 'Today', updated: 'Last update',
       remaining: 'Time left before', hours: 'hours', minutesShort: 'min', seconds: 'sec', more: 'More'
     },
     fr: {
-      mostread: 'Les plus lus', archive: 'Archives', prayer: 'Heures de prière', currency: 'Taux de change', gold: "Prix de l'or",
+      mostread: 'Les plus lus', archive: 'Archives', prayer: 'Heures de prière', currency: 'Taux de change', gold: "Prix de l'or", matches: 'Programme des matchs',
+      noMatches: 'Aucun match ajouté pour le moment.',
       unavailable: 'Indisponible pour le moment.', loading: 'Chargement…', indicative: 'Horaires indicatifs pour Casablanca, Maroc.',
       fajr: 'Fajr', sunrise: 'Lever', dhuhr: 'Dohr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Icha',
       perGram: 'le gramme', ounce: 'once', articles: 'articles', source: 'Sources : open.er-api.com, gold-api.com', today: "Aujourd'hui", updated: 'Dernière mise à jour',
       remaining: 'Temps restant avant', hours: 'heures', minutesShort: 'min', seconds: 'sec', more: 'Plus'
     },
     ar: {
-      mostread: 'الأكثر قراءة', archive: 'الأرشيف', prayer: 'مواقيت الصلاة', currency: 'أسعار العملات', gold: 'أسعار الذهب',
+      mostread: 'الأكثر قراءة', archive: 'الأرشيف', prayer: 'مواقيت الصلاة', currency: 'أسعار العملات', gold: 'أسعار الذهب', matches: 'مواعيد المباريات',
+      noMatches: 'لا توجد مباريات مضافة حاليا.',
       unavailable: 'غير متاح حاليا.', loading: 'جاري التحميل…', indicative: 'مواقيت تقريبية لمدينة الدار البيضاء، المغرب.',
       fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
       perGram: 'للغرام', ounce: 'أونصة', articles: 'مقالات', source: 'المصادر: open.er-api.com، gold-api.com', today: 'اليوم', updated: 'آخر تحديث',
@@ -200,6 +203,25 @@
     });
   }
 
+  function matchesHtml() {
+    var L = labels();
+    return fetch('_data/matches.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : { matches: [] }; })
+      .then(function (data) {
+        var list = Array.isArray(data.matches) ? data.matches : [];
+        if (!list.length) {
+          return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>';
+        }
+        return '<h3 class="info-title">' + esc(L.matches) + '</h3><ul class="info-list">' + list.map(function (m) {
+          return '<li><strong>' + esc(m.home) + ' × ' + esc(m.away) + '</strong> · ' + esc(m.competition || '') +
+            ' · ' + esc(m.date || '') + (m.time ? ' ' + esc(m.time) : '') + '</li>';
+        }).join('') + '</ul>';
+      })
+      .catch(function () {
+        return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>';
+      });
+  }
+
   function mostReadHtml() {
     var L = labels();
     var views = {};
@@ -263,6 +285,7 @@
     var result = name === 'prayer' ? prayerHtml()
       : name === 'currency' ? currencyHtml()
       : name === 'gold' ? goldHtml()
+      : name === 'matches' ? matchesHtml()
       : name === 'mostread' ? mostReadHtml()
       : name === 'archive' ? archiveHtml()
       : '';
