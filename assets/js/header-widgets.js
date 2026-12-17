@@ -340,10 +340,20 @@
     if (e.target.closest('[data-info-btn]') || e.target.closest('#infoPanel')) closeSoon();
   });
 
+  var INFO_URLS = {
+    mostread: ROOT + 'blog/index.html',
+    archive: ROOT + 'blog/index.html',
+    prayer: ROOT + 'prayer-times.html',
+    currency: ROOT + 'currency.html',
+    gold: ROOT + 'gold.html',
+    matches: ROOT + 'matches.html'
+  };
+
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-info-btn]');
     if (btn) {
-      openPanel(btn.getAttribute('data-info-btn'));
+      var target = INFO_URLS[btn.getAttribute('data-info-btn')];
+      if (target) location.href = target;
       return;
     }
     if (!e.target.closest('#infoPanel')) {
