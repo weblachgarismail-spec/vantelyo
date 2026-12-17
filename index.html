@@ -44,7 +44,7 @@
   <meta name="twitter:title" content="Vantelyo — Technology. Apps. Smarter Living.">
   <meta name="twitter:description" content="Practical technology. Smarter everyday life.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <link rel="manifest" href="manifest.json">
   <script src="assets/js/i18n.js?v=12" defer></script>
   <script src="assets/js/main.js?v=13" defer></script>
@@ -75,14 +75,31 @@
   }
   </script>
   <link rel="alternate" type="application/rss+xml" title="Vantelyo RSS" href="feed.xml">
+  <script>
+    try { if (localStorage.getItem('vantelyo-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+  <div class="util-bar">
+    <div class="container util-inner">
+      <span class="util-date" id="utilDate"></span>
+      <div class="util-links">
+        <a href="feed.xml">RSS</a>
+        <a href="newsletter.html">Newsletter</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </div>
   <header class="header">
     <div class="container">
       <nav class="nav">
         <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
         <div class="nav-brand"><a href="index.html">Vantelyo</a></div>
+        <form class="nav-search" id="homeSearchForm" role="search">
+          <input type="search" id="homeSearch" placeholder="Search articles…" aria-label="Search articles">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
         <div class="lang-switch">
           <button class="lang-btn" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="fr">FR</button>
@@ -161,36 +178,10 @@
         <div class="section-header">
           <h2 data-i18n="blogTitle">Latest Articles</h2>
           <p data-i18n="blogSub">Practical guides on food waste, kitchen organization, productivity and digital life.</p>
-          <p data-i18n="blogCount">38 articles — 15 in English, 15 in French and 8 in Arabic.</p>
         </div>
-        <div class="blog-grid">
-          <article class="blog-card" lang="en">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop" alt="Fresh groceries and food waste reduction" width="600" height="400" loading="lazy">
-            <div class="blog-content">
-              <div class="blog-meta"><span class="article-category">Smart Kitchen</span><span>3 min read</span></div>
-              <h3><a href="blog/how-to-reduce-food-waste-at-home.html">How to Reduce Food Waste at Home</a></h3>
-              <p>Simple habits to track expiry dates, organize your fridge, and save money every week.</p>
-              <a href="blog/how-to-reduce-food-waste-at-home.html" class="read-more" data-i18n="readMore">Read more →</a>
-            </div>
-          </article>
-          <article class="blog-card" lang="en">
-            <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?w=600&auto=format&fit=crop" alt="Organized refrigerator shelves" width="600" height="400" loading="lazy">
-            <div class="blog-content">
-              <div class="blog-meta"><span class="article-category">Smart Kitchen</span><span>3 min read</span></div>
-              <h3><a href="blog/how-to-organize-your-refrigerator.html">How to Organize Your Fridge to Waste Less</a></h3>
-              <p>Zone-based storage, first-in-first-out rotation, and keeping produce fresh longer.</p>
-              <a href="blog/how-to-organize-your-refrigerator.html" class="read-more" data-i18n="readMore">Read more →</a>
-            </div>
-          </article>
-          <article class="blog-card" lang="en">
-            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&auto=format&fit=crop" alt="Smartphone showing a food tracking app" width="600" height="400" loading="lazy">
-            <div class="blog-content">
-              <div class="blog-meta"><span class="article-category">Smart Kitchen</span><span>2 min read</span></div>
-              <h3><a href="blog/best-food-expiry-date-tracker-apps.html">Best Food Expiry Date Tracker Apps</a></h3>
-              <p>A comparison of top apps to prevent food waste, featuring FreshGuard.</p>
-              <a href="blog/best-food-expiry-date-tracker-apps.html" class="read-more" data-i18n="readMore">Read more →</a>
-            </div>
-          </article>
+        <div class="mag-home">
+          <div id="homeLead"></div>
+          <div class="mag-home-side" id="homeLatest"></div>
         </div>
         <div class="ad-slot ad-slot--empty" data-ad-slot="0000000000">
           <span class="ad-label" data-i18n="adLabel">Advertisement</span>
@@ -240,5 +231,125 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      'use strict';
+
+      var allPosts = [];
+      var CATEGORY_LABELS = {
+        en: { ai: 'AI', robotics: 'Robotics', 'make-money': 'Make Money', 'smart-kitchen': 'Smart Kitchen', 'privacy-security': 'Privacy & Security', 'digital-life': 'Digital Life', news: 'News' },
+        fr: { ai: 'IA', robotics: 'Robotique', 'make-money': "Gagner de l'argent", 'smart-kitchen': 'Cuisine intelligente', 'privacy-security': 'Confidentialité et sécurité', 'digital-life': 'Vie numérique', news: 'Actualités' },
+        ar: { ai: 'الذكاء الاصطناعي', robotics: 'الروبوتات', 'make-money': 'كسب المال', 'smart-kitchen': 'مطبخ ذكي', 'privacy-security': 'الخصوصية والأمان', 'digital-life': 'الحياة الرقمية', news: 'أخبار' }
+      };
+      var UI = {
+        en: { search: 'Search articles…' },
+        fr: { search: 'Rechercher un article…' },
+        ar: { search: 'ابحث في المقالات…' }
+      };
+
+      function currentLang() {
+        try { if (typeof getLang === 'function') return getLang(); } catch (e) {}
+        return 'en';
+      }
+
+      function ui() {
+        return UI[currentLang()] || UI.en;
+      }
+
+      function catLabel(category, post) {
+        var labels = CATEGORY_LABELS[currentLang()] || CATEGORY_LABELS.en;
+        return labels[category] || (post && post.categoryLabel) || category;
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function formatShortDate(value, lang) {
+        var d = new Date(value);
+        if (!value || isNaN(d.getTime())) return '';
+        var locale = lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US';
+        return d.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+      }
+
+      function urlFor(post) {
+        return 'blog/' + (post.static ? String(post.slug) + '.html' : 'post.html?slug=' + encodeURIComponent(post.slug));
+      }
+
+      function setUtilDate() {
+        var el = document.getElementById('utilDate');
+        if (!el) return;
+        var lang = currentLang();
+        el.textContent = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar' : 'en-US', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+      }
+
+      function render(posts) {
+        var pool = posts
+          .filter(function (p) { return (p.lang || 'en') === currentLang() && p.status !== 'draft'; })
+          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        var leadEl = document.getElementById('homeLead');
+        var latestEl = document.getElementById('homeLatest');
+        if (!leadEl || !latestEl) return;
+        if (!pool.length) { leadEl.innerHTML = ''; latestEl.innerHTML = ''; return; }
+        var lead = pool[0];
+        leadEl.innerHTML =
+          '<a class="mag-lead" href="' + urlFor(lead) + '">' +
+            (lead.image ? '<img src="' + escapeHtml(lead.image) + '" alt="' + escapeHtml(lead.title) + '" loading="lazy">' : '') +
+            '<div class="mag-lead-body">' +
+              '<span class="article-category">' + escapeHtml(catLabel(lead.category, lead)) + '</span>' +
+              '<h2>' + escapeHtml(lead.title) + '</h2>' +
+              '<p>' + escapeHtml(lead.excerpt || '') + '</p>' +
+            '</div>' +
+          '</a>';
+        latestEl.innerHTML = pool.slice(1, 6).map(function (p) {
+          return '<div class="latest-item"><a href="' + urlFor(p) + '">' + escapeHtml(p.title) + '</a>' +
+            '<span class="latest-time">' + escapeHtml(formatShortDate(p.date, p.lang)) + '</span></div>';
+        }).join('');
+      }
+
+      var themeBtn = document.getElementById('themeToggle');
+      function syncThemeBtn() {
+        if (themeBtn) themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (dark) document.documentElement.removeAttribute('data-theme');
+          else document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('vantelyo-theme', dark ? 'light' : 'dark'); } catch (e) {}
+          syncThemeBtn();
+        });
+      }
+      syncThemeBtn();
+      setUtilDate();
+
+      var searchForm = document.getElementById('homeSearchForm');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = document.getElementById('homeSearch').value.trim();
+          window.location.href = 'blog/index.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+        });
+        var searchInput = document.getElementById('homeSearch');
+        if (searchInput) searchInput.placeholder = ui().search;
+      }
+
+      document.addEventListener('languagechange', function () {
+        setUtilDate();
+        var searchInput = document.getElementById('homeSearch');
+        if (searchInput) searchInput.placeholder = ui().search;
+        render(allPosts);
+      });
+
+      fetch('_data/blog.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) { allPosts = Array.isArray(data.posts) ? data.posts : []; render(allPosts); })
+        .catch(function (e) { console.error('Home blog teaser failed:', e); });
+    })();
+  </script>
 </body>
 </html>
