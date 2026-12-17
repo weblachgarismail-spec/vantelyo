@@ -105,14 +105,14 @@
         <div class="nav-selects">
           <select id="navSections" class="nav-select-input" aria-label="Sections">
             <option value="">Sections</option>
-            <option value="index.html">Home</option>
-            <option value="apps/index.html">Apps</option>
-            <option value="blog/index.html">Blog</option>
-            <option value="about.html">About</option>
-            <option value="contact.html">Contact</option>
-            <option value="privacy.html">Privacy</option>
-            <option value="publisher.html">Publisher</option>
-            <option value="support.html">Support</option>
+            <option value="index.html" data-nav-label="home">Home</option>
+            <option value="apps/index.html" data-nav-label="apps">Apps</option>
+            <option value="blog/index.html" data-nav-label="blog">Blog</option>
+            <option value="about.html" data-nav-label="about">About</option>
+            <option value="contact.html" data-nav-label="contact">Contact</option>
+            <option value="privacy.html" data-nav-label="privacy">Privacy</option>
+            <option value="publisher.html" data-nav-label="publisher">Publisher</option>
+            <option value="support.html" data-nav-label="support">Support</option>
           </select>
           <select id="navLang" class="nav-select-input" aria-label="Language">
             <option value="ar">العربية</option>
@@ -488,13 +488,25 @@
         render(allPosts);
       });
 
+      var NAV_LABELS = {
+        en: { sections: 'Sections', language: 'Language', home: 'Home', apps: 'Apps', blog: 'Blog', about: 'About', contact: 'Contact', privacy: 'Privacy', publisher: 'Publisher', support: 'Support' },
+        fr: { sections: 'Sections', language: 'Langue', home: 'Accueil', apps: 'Applications', blog: 'Blog', about: 'À propos', contact: 'Contact', privacy: 'Confidentialité', publisher: 'Éditeur', support: 'Support' },
+        ar: { sections: 'الأقسام', language: 'اللغة', home: 'الرئيسية', apps: 'التطبيقات', blog: 'المدونة', about: 'من نحن', contact: 'اتصل بنا', privacy: 'الخصوصية', publisher: 'الناشر', support: 'الدعم' }
+      };
       function syncNavLabels() {
         var l = currentLang();
+        var map = NAV_LABELS[l] || NAV_LABELS.en;
         var sections = document.getElementById('navSections');
-        if (sections && sections.options[0]) sections.options[0].textContent = l === 'ar' ? 'الأقسام' : 'Sections';
-        if (sections) sections.setAttribute('aria-label', l === 'ar' ? 'الأقسام' : 'Sections');
+        if (sections) {
+          if (sections.options[0]) sections.options[0].textContent = map.sections;
+          Array.prototype.forEach.call(sections.options, function (opt) {
+            var key = opt.getAttribute('data-nav-label');
+            if (key && map[key]) opt.textContent = map[key];
+          });
+          sections.setAttribute('aria-label', map.sections);
+        }
         var langSel = document.getElementById('navLang');
-        if (langSel) langSel.setAttribute('aria-label', l === 'ar' ? 'اللغة' : l === 'fr' ? 'Langue' : 'Language');
+        if (langSel) langSel.setAttribute('aria-label', map.language);
       }
       syncNavLabels();
       document.addEventListener('DOMContentLoaded', syncNavLabels);
