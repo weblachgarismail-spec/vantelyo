@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-the-megaspeed-blacklist-delay-affects-smart-home-privacy",
+      "title": "How the Megaspeed blacklist delay affects smart home privacy",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-the-megaspeed-blacklist-delay-affects-smart-home-privacy",
+      "at": "2026-12-17",
+      "x": "The Megaspeed blacklist delay shows how AI hardware can affect smart kitchen privacy. Learn practical steps to protect your home.",
+      "linkedin": "A Senate hearing on the postponed blacklist of the Megaspeed AI chip reveals privacy risks for smart kitchen devices. This article explains the regulatory backdrop and offers actionable steps for consumers.",
+      "redditTitle": "How the Megaspeed blacklist delay impacts smart home privacy",
+      "redditBody": "The Commerce Department’s hesitation to blacklist the Megaspeed AI accelerator has implications for everyday smart kitchen devices. The article breaks down the regulatory process, privacy risks, and practical steps you can take to safeguard your connected home."
+    },
+    {
       "slug": "how-ai-video-platforms-are-reshaping-everyday-digital-workflows",
       "title": "How AI video platforms are reshaping everyday digital workflows",
       "url": "https://vantelyo.online/blog/post.html?slug=how-ai-video-platforms-are-reshaping-everyday-digital-workflows",
@@ -91,5 +101,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-17T14:00:12.164Z"
+  "updatedAt": "2026-12-17T22:39:53.760Z"
 }
