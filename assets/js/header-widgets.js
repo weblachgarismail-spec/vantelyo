@@ -17,19 +17,22 @@
       mostread: 'Most read', archive: 'Archive', prayer: 'Prayer times', currency: 'Currency rates', gold: 'Gold price',
       unavailable: 'Unavailable right now.', loading: 'Loading…', indicative: 'Indicative times for Casablanca, Morocco.',
       fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
-      perGram: 'per gram', ounce: 'ounce', articles: 'articles', source: 'Sources: open.er-api.com, gold-api.com', today: 'Today'
+      perGram: 'per gram', ounce: 'ounce', articles: 'articles', source: 'Sources: open.er-api.com, gold-api.com', today: 'Today',
+      remaining: 'Time left before', hours: 'hours', minutesShort: 'min', seconds: 'sec', more: 'More'
     },
     fr: {
       mostread: 'Les plus lus', archive: 'Archives', prayer: 'Heures de prière', currency: 'Taux de change', gold: "Prix de l'or",
       unavailable: 'Indisponible pour le moment.', loading: 'Chargement…', indicative: 'Horaires indicatifs pour Casablanca, Maroc.',
       fajr: 'Fajr', sunrise: 'Lever', dhuhr: 'Dohr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Icha',
-      perGram: 'le gramme', ounce: 'once', articles: 'articles', source: 'Sources : open.er-api.com, gold-api.com', today: "Aujourd'hui"
+      perGram: 'le gramme', ounce: 'once', articles: 'articles', source: 'Sources : open.er-api.com, gold-api.com', today: "Aujourd'hui",
+      remaining: 'Temps restant avant', hours: 'heures', minutesShort: 'min', seconds: 'sec', more: 'Plus'
     },
     ar: {
       mostread: 'الأكثر قراءة', archive: 'الأرشيف', prayer: 'مواقيت الصلاة', currency: 'أسعار العملات', gold: 'أسعار الذهب',
       unavailable: 'غير متاح حاليا.', loading: 'جاري التحميل…', indicative: 'مواقيت تقريبية لمدينة الدار البيضاء، المغرب.',
       fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
-      perGram: 'للغرام', ounce: 'أونصة', articles: 'مقالات', source: 'المصادر: open.er-api.com، gold-api.com', today: 'اليوم'
+      perGram: 'للغرام', ounce: 'أونصة', articles: 'مقالات', source: 'المصادر: open.er-api.com، gold-api.com', today: 'اليوم',
+      remaining: 'باقي على', hours: 'ساعة', minutesShort: 'دقيقة', seconds: 'ثانية', more: 'المزيد'
     }
   };
 
@@ -64,66 +67,56 @@
     return blogPromise;
   }
 
-  // ---------------------------------------------------------------- prayer times
-  function tzOffsetHours(date) {
-    var parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: TZ, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
-    }).formatToParts(date).reduce(function (acc, p) { if (p.type !== 'literal') acc[p.type] = p.value; return acc; }, {});
-    var asUTC = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour) % 24, Number(parts.minute));
-    return (asUTC - date.getTime()) / 3600000;
-  }
-
-  function prayerTimes(now) {
-    var d = new Date(now.getTime());
-    var start = Date.UTC(d.getFullYear(), 0, 0);
-    var current = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-    var dayOfYear = Math.floor((current - start) / 86400000);
-    var decl = -23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10));
-    var B = (2 * Math.PI / 365) * (dayOfYear - 81);
-    var eqTime = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
-    var noonUTC = 12 - LNG / 15 - eqTime / 60;
-    var latR = LAT * Math.PI / 180;
-    var decR = decl * Math.PI / 180;
-
-    function hourAngle(altitude) {
-      var cosH = (Math.sin(altitude * Math.PI / 180) - Math.sin(latR) * Math.sin(decR)) / (Math.cos(latR) * Math.cos(decR));
-      if (cosH > 1 || cosH < -1) return NaN;
-      return Math.acos(cosH) * 180 / Math.PI / 15;
-    }
-
-    var sunriseH = hourAngle(-0.833);
-    var fajrH = hourAngle(-18);
-    var ishaH = hourAngle(-17);
-    var asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(latR - decR)))) * 180 / Math.PI;
-    var asrH = hourAngle(asrAlt);
-    var offset = tzOffsetHours(now);
-
-    function fmt(hoursUTC) {
-      if (isNaN(hoursUTC)) return '--:--';
-      var total = Math.round(((hoursUTC + offset) % 24 + 24) % 24 * 60);
-      var h = Math.floor(total / 60) % 24;
-      var m = total % 60;
-      return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-    }
-
-    return [
-      { key: 'fajr', time: fmt(noonUTC - fajrH) },
-      { key: 'sunrise', time: fmt(noonUTC - sunriseH) },
-      { key: 'dhuhr', time: fmt(noonUTC + 0.05) },
-      { key: 'asr', time: fmt(noonUTC + asrH) },
-      { key: 'maghrib', time: fmt(noonUTC + sunriseH) },
-      { key: 'isha', time: fmt(noonUTC + ishaH) }
-    ];
-  }
-
   // ---------------------------------------------------------------- panels
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function clockParts(totalSeconds) {
+    var sec = Math.max(0, Math.floor(totalSeconds));
+    return { h: pad(Math.floor(sec / 3600)), m: pad(Math.floor((sec % 3600) / 60)), s: pad(sec % 60) };
+  }
+
+  var countdownTimer = null;
+  function stopCountdown() {
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+  }
+
+  function startCountdown() {
+    stopCountdown();
+    var el = document.querySelector('[data-countdown]');
+    if (!el) return;
+    var remaining = Number(el.getAttribute('data-countdown')) || 0;
+    countdownTimer = setInterval(function () {
+      remaining = Math.max(0, remaining - 1);
+      var c = clockParts(remaining);
+      var boxes = el.querySelectorAll('.pp-box strong');
+      if (boxes.length === 3) { boxes[0].textContent = c.h; boxes[1].textContent = c.m; boxes[2].textContent = c.s; }
+      if (remaining <= 0 || !document.body.contains(el)) stopCountdown();
+    }, 1000);
+  }
+
   function prayerHtml() {
     var L = labels();
-    var rows = prayerTimes(new Date()).map(function (p) {
-      return '<div class="info-row"><span>' + esc(L[p.key] || p.key) + '</span><strong>' + esc(p.time) + '</strong></div>';
-    }).join('');
-    return '<h3 class="info-title">' + esc(L.prayer) + ' · ' + esc(L.today) + '</h3><div class="info-grid">' + rows + '</div>' +
-      '<p class="info-note">' + esc(L.indicative) + '</p>';
+    var P = window.VantelyoPrayer;
+    if (!P) return '<p class="info-note">' + esc(L.unavailable) + '</p>';
+    var c = P.savedCity();
+    var nx = P.next(new Date(), c.lat, c.lng);
+    var hijri = window.VantelyoDates ? window.VantelyoDates.hijri(new Date(), lang()) : '';
+    var cityName = c[lang()] || c.ar;
+    var country = lang() === 'ar' ? 'المغرب' : lang() === 'fr' ? 'Maroc' : 'Morocco';
+    var clock = clockParts(nx.diff * 60);
+    return '<div class="prayer-pop">' +
+      '<div class="prayer-pop-date">' + esc(hijri) + '</div>' +
+      '<div class="prayer-pop-city">' + esc(cityName) + ' - ' + esc(country) + '</div>' +
+      '<div class="prayer-pop-label">' + esc(L.remaining) + ' ' + esc(L[nx.key] || nx.key) + '</div>' +
+      '<div class="prayer-pop-clock" data-countdown="' + Math.round(nx.diff * 60) + '">' +
+        '<span class="pp-box"><strong>' + clock.h + '</strong><small>' + esc(L.hours) + '</small></span>' +
+        '<span class="pp-sep">:</span>' +
+        '<span class="pp-box"><strong>' + clock.m + '</strong><small>' + esc(L.minutesShort) + '</small></span>' +
+        '<span class="pp-sep">:</span>' +
+        '<span class="pp-box"><strong>' + clock.s + '</strong><small>' + esc(L.seconds) + '</small></span>' +
+      '</div>' +
+      '<a class="prayer-pop-more" href="prayer-times.html">' + esc(L.more) + ' <span aria-hidden="true">‹</span></a>' +
+    '</div>';
   }
 
   function currencyHtml() {
@@ -181,7 +174,8 @@
         var url = 'blog/' + (p.static ? String(p.slug) + '.html' : 'post.html?slug=' + encodeURIComponent(p.slug));
         return '<li><a href="' + esc(url) + '">' + esc(p.title) + '</a></li>';
       }).join('');
-      return '<h3 class="info-title">' + esc(L.mostread) + '</h3><ol class="info-list">' + list + '</ol>';
+      return '<h3 class="info-title">' + esc(L.mostread) + '</h3><ol class="info-list">' + list + '</ol>' +
+        '<a class="info-more" href="blog/index.html">' + esc(L.more) + ' →</a>';
     });
   }
 
@@ -199,7 +193,8 @@
         var label = new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' }).format(new Date(key + '-01T12:00:00Z'));
         return '<li><a href="blog/index.html?month=' + key + '">' + esc(label) + '</a> <span class="info-count">' + months[key] + '</span></li>';
       }).join('');
-      return '<h3 class="info-title">' + esc(L.archive) + '</h3><ul class="info-list">' + list + '</ul>';
+      return '<h3 class="info-title">' + esc(L.archive) + '</h3><ul class="info-list">' + list + '</ul>' +
+        '<a class="info-more" href="blog/index.html">' + esc(L.more) + ' →</a>';
     });
   }
 
@@ -219,6 +214,7 @@
     if (active) {
       panel.hidden = true;
       panel.removeAttribute('data-open');
+      stopCountdown();
       return;
     }
     panel.hidden = false;
@@ -231,7 +227,10 @@
       : name === 'mostread' ? mostReadHtml()
       : name === 'archive' ? archiveHtml()
       : '';
-    Promise.resolve(result).then(function (html) { body.innerHTML = html; });
+    Promise.resolve(result).then(function (html) {
+      body.innerHTML = html;
+      if (name === 'prayer') startCountdown();
+    });
   }
 
   document.addEventListener('click', function (e) {
@@ -242,7 +241,7 @@
     }
     if (!e.target.closest('#infoPanel')) {
       var panel = document.getElementById('infoPanel');
-      if (panel && !panel.hidden) { panel.hidden = true; panel.removeAttribute('data-open'); }
+      if (panel && !panel.hidden) { panel.hidden = true; panel.removeAttribute('data-open'); stopCountdown(); }
     }
   });
 

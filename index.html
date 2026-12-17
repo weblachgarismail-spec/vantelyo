@@ -44,11 +44,12 @@
   <meta name="twitter:title" content="Vantelyo — Technology. Apps. Smarter Living.">
   <meta name="twitter:description" content="Practical technology. Smarter everyday life.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
   <link rel="manifest" href="manifest.json">
   <script src="assets/js/i18n.js?v=13" defer></script>
   <script src="assets/js/dates.js?v=1" defer></script>
-  <script src="assets/js/header-widgets.js?v=1" defer></script>
+  <script src="assets/js/prayer.js?v=1" defer></script>
+  <script src="assets/js/header-widgets.js?v=2" defer></script>
   <script src="assets/js/main.js?v=14" defer></script>
   <script src="assets/js/consent.js?v=11" defer></script>
   <script type="application/ld+json">
@@ -347,6 +348,34 @@
         '</section>';
       }
 
+      var sliderTimer = null;
+      function setupSlider() {
+        if (sliderTimer) { clearInterval(sliderTimer); sliderTimer = null; }
+        var slider = document.getElementById('magSlider');
+        if (!slider) return;
+        var slides = Array.prototype.slice.call(slider.querySelectorAll('.mag-slide'));
+        var dots = Array.prototype.slice.call(slider.querySelectorAll('.mag-dot'));
+        if (slides.length < 2) return;
+        var index = 0;
+        function show(n) {
+          index = (n + slides.length) % slides.length;
+          slides.forEach(function (sl, i) { sl.classList.toggle('is-active', i === index); });
+          dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); });
+        }
+        function restart() {
+          if (sliderTimer) clearInterval(sliderTimer);
+          sliderTimer = setInterval(function () { show(index + 1); }, 6000);
+        }
+        dots.forEach(function (d) {
+          d.addEventListener('click', function () { show(Number(d.getAttribute('data-slide-to'))); restart(); });
+        });
+        slider.querySelector('[data-slide="prev"]').addEventListener('click', function () { show(index - 1); restart(); });
+        slider.querySelector('[data-slide="next"]').addEventListener('click', function () { show(index + 1); restart(); });
+        slider.addEventListener('mouseenter', function () { if (sliderTimer) { clearInterval(sliderTimer); sliderTimer = null; } });
+        slider.addEventListener('mouseleave', restart);
+        restart();
+      }
+
       function render(posts) {
         var pool = posts
           .filter(function (p) { return (p.lang || 'en') === currentLang() && p.status !== 'draft'; })
@@ -363,19 +392,34 @@
           if (!pool.length) {
             heroEl.innerHTML = '<p class="blog-status">' + escapeHtml(labels.empty) + '</p>';
           } else {
-            var lead = pool[0];
-            heroEl.innerHTML =
-              '<a class="mag-lead" href="' + urlFor(lead) + '">' +
-                (lead.image ? '<img src="' + escapeHtml(lead.image) + '" alt="' + escapeHtml(lead.title) + '" loading="lazy">' : '') +
+            var slides = pool.slice(0, 5);
+            var side = pool.slice(5, 8);
+            var slidesHtml = slides.map(function (p, i) {
+              return '<a class="mag-lead mag-slide' + (i === 0 ? ' is-active' : '') + '" href="' + urlFor(p) + '">' +
+                (p.image ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '" loading="lazy">' : '') +
                 '<div class="mag-lead-body">' +
-                  '<span class="article-category">' + escapeHtml(catLabel(lead.category, lead)) + '</span>' +
-                  '<h2>' + escapeHtml(lead.title) + '</h2>' +
-                  '<p>' + escapeHtml(lead.excerpt || '') + '</p>' +
+                  '<span class="article-category">' + escapeHtml(catLabel(p.category, p)) + '</span>' +
+                  '<h2>' + escapeHtml(p.title) + '</h2>' +
+                  '<p>' + escapeHtml(p.excerpt || '') + '</p>' +
                 '</div>' +
-              '</a>' +
-              '<div class="mag-side">' + pool.slice(1, 4).map(smallCard).join('') + '</div>';
+              '</a>';
+            }).join('');
+            var dotsHtml = slides.map(function (p, i) {
+              return '<button type="button" class="mag-dot' + (i === 0 ? ' is-active' : '') + '" data-slide-to="' + i + '" aria-label="' + (i + 1) + '"></button>';
+            }).join('');
+            heroEl.innerHTML =
+              '<div class="mag-slider" id="magSlider">' +
+                '<div class="mag-slides">' + slidesHtml + '</div>' +
+                '<div class="mag-slider-nav">' +
+                  '<button type="button" data-slide="prev" aria-label="Previous">‹</button>' +
+                  '<div class="mag-dots">' + dotsHtml + '</div>' +
+                  '<button type="button" data-slide="next" aria-label="Next">›</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mag-side">' + side.map(smallCard).join('') + '</div>';
           }
         }
+        setupSlider();
 
         var chipsEl = document.getElementById('homeChips');
         if (chipsEl) {
@@ -444,6 +488,17 @@
         render(allPosts);
       });
 
+      function syncNavLabels() {
+        var l = currentLang();
+        var sections = document.getElementById('navSections');
+        if (sections && sections.options[0]) sections.options[0].textContent = l === 'ar' ? 'الأقسام' : 'Sections';
+        if (sections) sections.setAttribute('aria-label', l === 'ar' ? 'الأقسام' : 'Sections');
+        var langSel = document.getElementById('navLang');
+        if (langSel) langSel.setAttribute('aria-label', l === 'ar' ? 'اللغة' : l === 'fr' ? 'Langue' : 'Language');
+      }
+      syncNavLabels();
+      document.addEventListener('DOMContentLoaded', syncNavLabels);
+      document.addEventListener('languagechange', syncNavLabels);
       var navSections = document.getElementById('navSections');
       if (navSections) {
         navSections.addEventListener('change', function () { if (this.value) window.location.href = this.value; });

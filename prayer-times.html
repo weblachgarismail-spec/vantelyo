@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-content-lang="ar">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFHT47EQT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    gtag('js', new Date());
+    gtag('config', 'G-LFHT47EQT4');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مواقيت الصلاة — فانتليو</title>
+  <meta name="description" content="مواقيت الصلاة اليوم في المغرب حسب المدينة، مع العد التنازلي للصلاة القادمة، أذكار بعد الصلاة، أركان الصلاة والسنن وعدد ركعاتها.">
+  <link rel="canonical" href="https://vantelyo.online/prayer-times.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <script src="assets/js/i18n.js?v=13" defer></script>
+  <script src="assets/js/dates.js?v=1" defer></script>
+  <script src="assets/js/prayer.js?v=1" defer></script>
+  <script src="assets/js/main.js?v=14" defer></script>
+</head>
+<body class="prayer-page">
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand"><a href="index.html">Vantelyo</a></div>
+        <a class="btn btn-outline" href="index.html" style="padding:0.5rem 1rem;font-size:0.9rem;">← الرئيسية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prayer-main">
+    <div class="prayer-tabs" role="tablist">
+      <button type="button" class="prayer-tab active" data-tab="times">مواقيت الصلاة</button>
+      <button type="button" class="prayer-tab" data-tab="adhkar">أذكار بعد الصلاة</button>
+      <button type="button" class="prayer-tab" data-tab="pillars">أركان الصلاة</button>
+      <button type="button" class="prayer-tab" data-tab="sunnah">السنن وعدد ركعتها</button>
+    </div>
+
+    <div class="prayer-toolbar">
+      <select id="prayerCity" class="prayer-tool" aria-label="اختر المدينة"></select>
+      <button type="button" id="notifyToggle" class="prayer-tool">🔕 تفعيل الإشعارات</button>
+    </div>
+
+    <section class="prayer-tabpanel active" id="tab-times">
+      <div class="prayer-countdown">
+        <div class="pc-label" id="nextLabel">باقي على صلاة المغرب</div>
+        <div class="pc-clock">
+          <div class="pc-box"><strong id="bigH">00</strong><span>ساعة</span></div>
+          <span class="pc-sep">:</span>
+          <div class="pc-box"><strong id="bigM">00</strong><span>دقيقة</span></div>
+          <span class="pc-sep">:</span>
+          <div class="pc-box"><strong id="bigS">00</strong><span>ثانية</span></div>
+        </div>
+        <div class="pc-date">📅 <span data-hijri-date></span> · <span data-gregorian-date></span></div>
+      </div>
+
+      <div class="prayer-cards" id="prayerCards"></div>
+      <p class="prayer-note">المواقيت محسوبة فلكيا لمدينة مختارة بتوقيت المغرب، وقد تختلف دقائق عن التوقيت الرسمي المعتمد على الرؤية.</p>
+    </section>
+
+    <section class="prayer-tabpanel" id="tab-adhkar">
+      <h2>أذكار بعد الصلاة</h2>
+      <ul class="prayer-text">
+        <li>«أستغفر الله» ثلاث مرات، ثم «اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام».</li>
+        <li>سبحان الله (33) · الحمد لله (33) · الله أكبر (33).</li>
+        <li>قراءة آية الكرسي بعد كل صلاة.</li>
+        <li>«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير» عشر مرات بعد المغرب والفجر.</li>
+        <li>«اللهم أعني على ذكرك وشكرك وحسن عبادتك».</li>
+      </ul>
+    </section>
+
+    <section class="prayer-tabpanel" id="tab-pillars">
+      <h2>أركان الصلاة</h2>
+      <ol class="prayer-text">
+        <li>النية.</li>
+        <li>تكبيرة الإحرام.</li>
+        <li>القيام مع القدرة.</li>
+        <li>قراءة الفاتحة.</li>
+        <li>الركوع.</li>
+        <li>الرفع من الركوع والاعتدال.</li>
+        <li>السجود.</li>
+        <li>الجلوس بين السجدتين.</li>
+        <li>التشهد الأخير.</li>
+        <li>التسليم.</li>
+      </ol>
+    </section>
+
+    <section class="prayer-tabpanel" id="tab-sunnah">
+      <h2>السنن وعدد ركعاتها</h2>
+      <ul class="prayer-text">
+        <li><strong>الفجر:</strong> ركعتان فرضا + ركعتا السنة قبلهما.</li>
+        <li><strong>الظهر:</strong> أربع فرضا + ركعتان قبلها وركعتان بعدها.</li>
+        <li><strong>العصر:</strong> أربع فرضا.</li>
+        <li><strong>المغرب:</strong> ثلاث فرضا + ركعتان بعدها.</li>
+        <li><strong>العشاء:</strong> أربع فرضا + ركعتان بعدها.</li>
+        <li><strong>الوتر:</strong> ركعة إلى إحدى عشرة ركعة.</li>
+      </ul>
+      <p class="prayer-note">مجموع الفرائض في اليوم: 17 ركعة.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Vantelyo. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+      var P = window.VantelyoPrayer;
+      if (!P) return;
+      var citySel = document.getElementById('prayerCity');
+      var cardsEl = document.getElementById('prayerCards');
+      var nextLabel = document.getElementById('nextLabel');
+      var bigH = document.getElementById('bigH');
+      var bigM = document.getElementById('bigM');
+      var bigS = document.getElementById('bigS');
+      var timer = null;
+
+      var NAMES = {
+        fajr: 'صلاة الفجر', sunrise: 'الشروق', dhuhr: 'صلاة الظهر', asr: 'صلاة العصر', maghrib: 'صلاة المغرب', isha: 'صلاة العشاء'
+      };
+      var ICONS = { fajr: '🌙', sunrise: '🌅', dhuhr: '☀️', asr: '🌤️', maghrib: '🌇', isha: '🌙' };
+
+      P.cities.forEach(function (c) {
+        var option = document.createElement('option');
+        option.value = c.id;
+        option.textContent = c.ar;
+        citySel.appendChild(option);
+      });
+      citySel.value = P.savedCity().id;
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function clock(seconds) {
+        var s = Math.max(0, Math.floor(seconds));
+        return { h: pad(Math.floor(s / 3600)), m: pad(Math.floor((s % 3600) / 60)), s: pad(s % 60) };
+      }
+
+      function render() {
+        var city = P.city(citySel.value);
+        var list = P.times(new Date(), city.lat, city.lng);
+        var next = P.next(new Date(), city.lat, city.lng);
+        cardsEl.innerHTML = list.map(function (p) {
+          var isNext = p.key === next.key ? ' is-next' : '';
+          return '<div class="prayer-card-item' + isNext + '">' +
+            '<span class="pci-icon" aria-hidden="true">' + (ICONS[p.key] || '🕌') + '</span>' +
+            '<span class="pci-name">' + (NAMES[p.key] || p.key) + '</span>' +
+            '<strong class="pci-time">' + p.time + '</strong>' +
+          '</div>';
+        }).join('');
+        nextLabel.textContent = 'باقي على ' + (NAMES[next.key] || next.key);
+        var seconds = Math.round(next.diff * 60);
+        paint(seconds);
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () {
+          seconds = Math.max(0, seconds - 1);
+          paint(seconds);
+          if (seconds === 0) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try { new Notification('حان وقت ' + (NAMES[next.key] || next.key), { body: 'المواقيت بتوقيت المغرب' }); } catch (e) {}
+            }
+            clearInterval(timer);
+            render();
+          }
+        }, 1000);
+      }
+
+      function paint(seconds) {
+        var c = clock(seconds);
+        bigH.textContent = c.h;
+        bigM.textContent = c.m;
+        bigS.textContent = c.s;
+      }
+
+      citySel.addEventListener('change', function () { P.saveCity(citySel.value); render(); });
+
+      document.querySelectorAll('.prayer-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.prayer-tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          document.querySelectorAll('.prayer-tabpanel').forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === 'tab-' + btn.getAttribute('data-tab'));
+          });
+        });
+      });
+
+      var notifyBtn = document.getElementById('notifyToggle');
+      function syncNotify() {
+        var granted = 'Notification' in window && Notification.permission === 'granted';
+        notifyBtn.textContent = granted ? '🔔 الإشعارات مفعلة' : '🔕 تفعيل الإشعارات';
+      }
+      notifyBtn.addEventListener('click', function () {
+        if (!('Notification' in window)) { notifyBtn.textContent = 'الإشعارات غير مدعومة'; return; }
+        Notification.requestPermission().then(syncNotify);
+      });
+      syncNotify();
+      render();
+    });
+  </script>
+</body>
+</html>
