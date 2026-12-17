@@ -66,6 +66,12 @@
     .gym-muscle-row .bar > div { height: 100%; background: var(--sage); }
     [data-theme="dark"] .gym-badge.earned { background: #1f2d22; }
     [data-theme="dark"] .gym-timer { background: #3c7036; }
+
+    .gym-tour { position: fixed; inset: 0; z-index: 200000; }
+    .gym-tour[hidden] { display: none; }
+    .gym-tour-spot { position: absolute; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55); pointer-events: none; transition: all 0.25s ease; }
+    .gym-tour-box { position: absolute; background: var(--white); color: var(--text); border-radius: 12px; padding: 1rem; width: min(360px, 90vw); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+    .gym-tour-step { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
   </style>
 </head>
 <body class="prayer-page">
@@ -79,7 +85,7 @@
   </header>
 
   <main class="gym-main">
-    <h1 class="market-title" id="gymTitle">مدربك الرياضي</h1>
+    <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;"><h1 class="market-title" id="gymTitle" style="margin:0;">مدربك الرياضي</h1><button type="button" class="gym-btn" id="tourHelp" aria-label="Guided tour">؟</button></div>
 
     <section id="profileCard"></section>
     <div class="gym-stats" id="statsRow"></div>
@@ -106,6 +112,19 @@
       <button type="button" id="restAdd" aria-label="+15s">+15</button>
       <button type="button" id="restStop" aria-label="stop">✕</button>
     </div>
+    <div id="gymTour" class="gym-tour" hidden>
+      <div class="gym-tour-spot" id="tourSpot"></div>
+      <div class="gym-tour-box" id="tourBox">
+        <div class="gym-tour-step" id="tourStep"></div>
+        <p id="tourText" style="margin:.3rem 0 .7rem;"></p>
+        <div class="gym-tour-level" id="tourLevel" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem;"></div>
+        <div class="gym-tour-actions" style="display:flex;gap:.4rem;flex-wrap:wrap;">
+          <button type="button" class="gym-btn" data-tour="prev">←</button>
+          <button type="button" class="gym-btn gym-btn--primary" data-tour="next">→</button>
+          <button type="button" class="gym-btn" data-tour="skip" style="margin-inline-start:auto;">✕</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer>
@@ -131,7 +150,7 @@
           session: 'Current session', emptySession: 'No exercise yet. Pick one in the library.', addSet: 'Add set', finish: 'Finish session', cancel: 'Cancel',
           reps: 'reps', kg: 'kg', rest: 'Rest', library: 'Exercises', search: 'Search an exercise…', all: 'All', add: 'Add',
           history: 'Workout history', emptyHistory: 'No saved session yet.', delete: 'Delete', sets: 'sets', confirmDelete: 'Delete this session?',
-          exportData: 'Export my data', importData: 'Import', imported: 'Data imported.', noProfile: 'Create a profile to keep your workouts.', progress: 'Progress', routines: 'My routines', weeklyVolume: 'Weekly volume (kg)', bodyWeight: 'Body weight (kg)', musclesTrained: 'Muscles trained', badges: 'Badges', noData: 'Not enough data yet.', saveRoutine: 'Save as routine', startRoutine: 'Start', routineName: 'Routine name', noRoutines: 'No saved routine yet.',
+          exportData: 'Export my data', importData: 'Import', imported: 'Data imported.', noProfile: 'Create a profile to keep your workouts.', progress: 'Progress', routines: 'My routines', weeklyVolume: 'Weekly volume (kg)', bodyWeight: 'Body weight (kg)', musclesTrained: 'Muscles trained', badges: 'Badges', noData: 'Not enough data yet.', saveRoutine: 'Save as routine', startRoutine: 'Start', routineName: 'Routine name', noRoutines: 'No saved routine yet.', tourWelcome: 'Welcome! Quick guided tour. Choose your level:', tourBeginner: 'Beginner', tourIntermediate: 'Intermediate', tourAdvanced: 'Expert', tourProfile: 'Your profile: name, goal, weight. Everything stays on this device.', tourLibrary: 'Pick exercises here, filter by muscle or search.', tourSession: 'Your session: enter reps and weight, tap the check to complete a set (a rest timer starts). Finish to save.', tourHistory: 'Every finished session is saved here.', tourProgress: 'Charts, badges and your saved routines.', tourEnd: 'That is it! Replay the tour anytime with the ? button.', tourNext: 'Next', tourPrev: 'Back', tourSkip: 'Skip all', tourHelp: 'Guided tour',
           saved: 'Saved.', muscles: { chest: 'Chest', back: 'Back', legs: 'Legs', shoulders: 'Shoulders', arms: 'Arms', core: 'Core', cardio: 'Cardio' },
           ex: {
             squat: 'Bodyweight squat', lunge: 'Lunge', glute: 'Glute bridge', calf: 'Calf raise', wall: 'Wall sit',
@@ -149,7 +168,7 @@
           session: 'Séance en cours', emptySession: "Aucun exercice pour l'instant. Choisis-en un dans la bibliothèque.", addSet: 'Ajouter une série', finish: 'Terminer la séance', cancel: 'Annuler',
           reps: 'réps', kg: 'kg', rest: 'Repos', library: 'Exercices', search: 'Chercher un exercice…', all: 'Tous', add: 'Ajouter',
           history: 'Historique des séances', emptyHistory: 'Aucune séance enregistrée.', delete: 'Supprimer', sets: 'séries', confirmDelete: 'Supprimer cette séance ?',
-          exportData: 'Exporter mes données', importData: 'Importer', imported: 'Données importées.', noProfile: 'Crée un profil pour garder tes séances.', progress: 'Progression', routines: 'Mes programmes', weeklyVolume: 'Volume par semaine (kg)', bodyWeight: 'Poids du corps (kg)', musclesTrained: 'Muscles travaillés', badges: 'Badges', noData: 'Pas encore assez de données.', saveRoutine: 'Enregistrer comme programme', startRoutine: 'Démarrer', routineName: 'Nom du programme', noRoutines: 'Aucun programme enregistré.',
+          exportData: 'Exporter mes données', importData: 'Importer', imported: 'Données importées.', noProfile: 'Crée un profil pour garder tes séances.', progress: 'Progression', routines: 'Mes programmes', weeklyVolume: 'Volume par semaine (kg)', bodyWeight: 'Poids du corps (kg)', musclesTrained: 'Muscles travaillés', badges: 'Badges', noData: 'Pas encore assez de données.', saveRoutine: 'Enregistrer comme programme', startRoutine: 'Démarrer', routineName: 'Nom du programme', noRoutines: 'Aucun programme enregistré.', tourWelcome: 'Bienvenue ! Visite guidée rapide. Choisis ton niveau :', tourBeginner: 'Débutant', tourIntermediate: 'Intermédiaire', tourAdvanced: 'Expert', tourProfile: 'Ton profil : prénom, objectif, poids. Tout reste sur cet appareil.', tourLibrary: 'Choisis tes exercices ici, filtre par muscle ou cherche.', tourSession: 'Ta séance : saisis répétitions et poids, clique ✓ pour valider une série (le repos démarre). Termine pour enregistrer.', tourHistory: 'Chaque séance terminée est sauvegardée ici.', tourProgress: 'Graphiques, badges et tes programmes enregistrés.', tourEnd: "C'est tout ! Relance la visite avec le bouton ?.", tourNext: 'Suivant', tourPrev: 'Retour', tourSkip: 'Ignorer tout', tourHelp: 'Visite guidée',
           saved: 'Enregistré.', muscles: { chest: 'Pectoraux', back: 'Dos', legs: 'Jambes', shoulders: 'Épaules', arms: 'Bras', core: 'Gainage', cardio: 'Cardio' },
           ex: {
             squat: 'Squat au poids du corps', lunge: 'Fente', glute: 'Pont fessier', calf: 'Mollets', wall: 'Chaise contre le mur',
@@ -167,7 +186,7 @@
           session: 'الحصة الحالية', emptySession: 'لا يوجد تمرين بعد. اختر تمرينا من المكتبة.', addSet: 'أضف مجموعة', finish: 'إنهاء الحصة', cancel: 'إلغاء',
           reps: 'تكرار', kg: 'كغ', rest: 'راحة', library: 'التمارين', search: 'ابحث عن تمرين…', all: 'الكل', add: 'أضف',
           history: 'سجل الحصص', emptyHistory: 'لا توجد حصة محفوظة بعد.', delete: 'حذف', sets: 'مجموعات', confirmDelete: 'حذف هذه الحصة؟',
-          exportData: 'تصدير بياناتي', importData: 'استيراد', imported: 'تم استيراد البيانات.', noProfile: 'أنشئ ملفا لحفظ تمارينك.', progress: 'التقدم', routines: 'برامجي', weeklyVolume: 'الحجم الأسبوعي (كغ)', bodyWeight: 'وزن الجسم (كغ)', musclesTrained: 'العضلات المتدربة', badges: 'الشارات', noData: 'لا توجد بيانات كافية بعد.', saveRoutine: 'حفظ كبرنامج', startRoutine: 'ابدأ', routineName: 'اسم البرنامج', noRoutines: 'لا يوجد برنامج محفوظ.',
+          exportData: 'تصدير بياناتي', importData: 'استيراد', imported: 'تم استيراد البيانات.', noProfile: 'أنشئ ملفا لحفظ تمارينك.', progress: 'التقدم', routines: 'برامجي', weeklyVolume: 'الحجم الأسبوعي (كغ)', bodyWeight: 'وزن الجسم (كغ)', musclesTrained: 'العضلات المتدربة', badges: 'الشارات', noData: 'لا توجد بيانات كافية بعد.', saveRoutine: 'حفظ كبرنامج', startRoutine: 'ابدأ', routineName: 'اسم البرنامج', noRoutines: 'لا يوجد برنامج محفوظ.', tourWelcome: 'مرحبا! جولة سريعة. اختر مستواك:', tourBeginner: 'مبتدئ', tourIntermediate: 'متوسط', tourAdvanced: 'خبير', tourProfile: 'ملفك: الاسم، الهدف، الوزن. كل شيء يبقى على جهازك.', tourLibrary: 'اختر التمارين من هنا، صفّ حسب العضلة أو ابحث.', tourSession: 'حصتك: أدخل التكرارات والوزن، اضغط ✓ لإنهاء مجموعة (يبدأ وقت الراحة). أنهِ الحصة للحفظ.', tourHistory: 'كل حصة منتهية تُحفظ هنا.', tourProgress: 'رسوم بيانية وشارات وبرامجك المحفوظة.', tourEnd: 'هذا كل شيء! أعد الجولة من زر ?.', tourNext: 'التالي', tourPrev: 'السابق', tourSkip: 'تخطي الكل', tourHelp: 'جولة موجهة',
           saved: 'تم الحفظ.', muscles: { chest: 'الصدر', back: 'الظهر', legs: 'الأرجل', shoulders: 'الأكتاف', arms: 'الذراعان', core: 'الجذع', cardio: 'كارديو' },
           ex: {
             squat: 'قرفصاء بوزن الجسم', lunge: 'طعنة (لانج)', glute: 'جسر المؤخرة', calf: 'رفع السمانة', wall: 'الجلوس على الحائط',
@@ -529,6 +548,79 @@
           }).join('') : '<p class="gym-empty">' + esc(t('noRoutines')) + '</p>');
       }
 
+      // ---------------- guided tour
+      var TOUR_KEY = 'vantelyo-gym-tour';
+      var tour = { active: false, index: 0, steps: [], level: 'beginner' };
+
+      function buildTourSteps(level) {
+        var all = [
+          { key: 'tourWelcome' },
+          { target: '#profileCard', key: 'tourProfile' },
+          { target: '#libraryCard', key: 'tourLibrary' },
+          { target: '#sessionCard', key: 'tourSession' },
+          { target: '[data-tab="history"]', key: 'tourHistory' },
+          { target: '[data-tab="progress"]', key: 'tourProgress' },
+          { key: 'tourEnd' }
+        ];
+        if (level === 'intermediate') return [all[0], all[2], all[3], all[5], all[6]];
+        if (level === 'advanced') return [all[0], all[3], all[6]];
+        return all;
+      }
+
+      function startTour(level) {
+        if (level) tour.level = level;
+        tour.steps = buildTourSteps(tour.level);
+        tour.index = 0;
+        tour.active = true;
+        document.getElementById('gymTour').hidden = false;
+        showTourStep();
+      }
+
+      function endTour() {
+        tour.active = false;
+        document.getElementById('gymTour').hidden = true;
+        write(TOUR_KEY, { done: true, level: tour.level, at: new Date().toISOString() });
+      }
+
+      function showTourStep() {
+        var step = tour.steps[tour.index];
+        var box = document.getElementById('tourBox');
+        var spot = document.getElementById('tourSpot');
+        document.getElementById('tourStep').textContent = (tour.index + 1) + ' / ' + tour.steps.length;
+        document.getElementById('tourText').textContent = t(step.key);
+        document.querySelector('[data-tour="prev"]').disabled = tour.index === 0;
+        var levelEl = document.getElementById('tourLevel');
+        if (step.key === 'tourWelcome') {
+          levelEl.innerHTML = ['beginner', 'intermediate', 'advanced'].map(function (lvl) {
+            return '<button type="button" class="gym-btn' + (tour.level === lvl ? ' gym-btn--primary' : '') + '" data-tour-level="' + lvl + '">' +
+              esc(t('tour' + lvl.charAt(0).toUpperCase() + lvl.slice(1))) + '</button>';
+          }).join('');
+        } else {
+          levelEl.innerHTML = '';
+        }
+
+        var target = step.target ? document.querySelector(step.target) : null;
+        if (target) {
+          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          var rect = target.getBoundingClientRect();
+          spot.style.display = 'block';
+          spot.style.top = Math.max(4, rect.top - 6) + 'px';
+          spot.style.left = Math.max(4, rect.left - 6) + 'px';
+          spot.style.width = Math.min(window.innerWidth - 8, rect.width + 12) + 'px';
+          spot.style.height = Math.min(window.innerHeight - 8, rect.height + 12) + 'px';
+          var top = rect.bottom + 12;
+          if (top + 190 > window.innerHeight) top = Math.max(12, rect.top - 190);
+          box.style.transform = 'none';
+          box.style.top = top + 'px';
+          box.style.left = Math.max(12, Math.min(window.innerWidth - 372, rect.left)) + 'px';
+        } else {
+          spot.style.display = 'none';
+          box.style.top = '50%';
+          box.style.left = '50%';
+          box.style.transform = 'translate(-50%, -50%)';
+        }
+      }
+
       // ---------------- orchestration
       function renderAll() {
         renderProfile();
@@ -556,6 +648,28 @@
           URL.revokeObjectURL(a.href);
           return;
         }
+        var tourBtn = target.closest('[data-tour]');
+        if (tourBtn) {
+          var tourAction = tourBtn.getAttribute('data-tour');
+          if (tourAction === 'next') {
+            if (tour.index + 1 < tour.steps.length) { tour.index += 1; showTourStep(); }
+            else endTour();
+          } else if (tourAction === 'prev' && tour.index > 0) {
+            tour.index -= 1;
+            showTourStep();
+          } else if (tourAction === 'skip') {
+            endTour();
+          }
+          return;
+        }
+        var tourLevel = target.closest('[data-tour-level]');
+        if (tourLevel) {
+          tour.level = tourLevel.getAttribute('data-tour-level');
+          tour.steps = buildTourSteps(tour.level);
+          showTourStep();
+          return;
+        }
+        if (target.closest('#tourHelp')) { startTour(); return; }
         var startRoutine = target.closest('[data-start-routine]');
         if (startRoutine) {
           var routine = routines().find(function (r) { return r.id === startRoutine.getAttribute('data-start-routine'); });
@@ -690,6 +804,11 @@
         .then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (data) { CUSTOM_IMAGES = data && typeof data === 'object' ? data : {}; renderAll(); })
         .catch(function () { renderAll(); });
+
+      var tourState = read(TOUR_KEY, null);
+      if (!tourState || !tourState.done) {
+        setTimeout(function () { startTour(tourState && tourState.level ? tourState.level : 'beginner'); }, 700);
+      }
     });
   </script>
 </body>
