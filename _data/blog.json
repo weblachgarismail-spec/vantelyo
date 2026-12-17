@@ -1513,7 +1513,7 @@
       "readTime": "7 min",
       "date": "2026-12-17",
       "updated": "2026-12-17",
-      "status": "draft",
+      "status": "published",
       "static": true,
       "alternates": [
         {
@@ -1526,7 +1526,8 @@
       "translatedFrom": "how-ai-agents-are-reshaping-automotive-design-processes",
       "sources": [
         "https://openai.com/index/mazda-openai-automotive-design-astra"
-      ]
+      ],
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "1797508301508",
