@@ -5,7 +5,7 @@
     <link>https://vantelyo.online/blog/</link>
     <description>Technology, apps and smarter living.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:06:07 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:10:24 GMT</lastBuildDate>
     <atom:link href="https://vantelyo.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>اختيار أدوات التسويق بالذكاء الاصطناعي التي تعزز الإيرادات دون إنفاق مفرط</title>
@@ -29,6 +29,14 @@
       <guid isPermaLink="true">https://vantelyo.online/blog/%D8%A5%D9%86%D8%B3%D8%AA%D9%8A%D9%86%D9%83%D8%AA-%D8%AA%D8%B7%D9%84%D9%82-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7-%D9%85%D8%AE%D8%B5%D8%B5%D8%A7-%D9%85%D8%B9-%D8%AE%D8%B1%D9%88%D8%AC-%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%88%D8%AA%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.html</guid>
       <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
       <description>تنقل إنستينكت الذكاء الاصطناعي الحواري من واتساب إلى تطبيق مستقل، مقدمةً ميزات أكثر غنى، خصوصية أفضل، ومسار ترحيل واضح لمستخدمي المطابخ الذكية.</description>
+      <category>الذكاء الاصطناعي</category>
+    </item>
+    <item>
+      <title>كيف يمكن لخطة تتبع الرقائق من نيفيديا أن تشكّل مطبخك الذكي</title>
+      <link>https://vantelyo.online/blog/%D9%83%D9%8A%D9%81-%D9%8A%D9%85%D9%83%D9%86-%D9%84%D8%AE%D8%B7%D8%A9-%D8%AA%D8%AA%D8%A8%D8%B9-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82-%D9%85%D9%86-%D9%86%D9%8A%D9%81%D9%8A%D8%AF%D9%8A%D8%A7-%D8%A3%D9%86-%D8%AA%D8%B4%D9%83%D9%84-%D9%85%D8%B7%D8%A8%D8%AE%D9%83-%D8%A7%D9%84%D8%B0%D9%83%D9%8A.html</link>
+      <guid isPermaLink="true">https://vantelyo.online/blog/%D9%83%D9%8A%D9%81-%D9%8A%D9%85%D9%83%D9%86-%D9%84%D8%AE%D8%B7%D8%A9-%D8%AA%D8%AA%D8%A8%D8%B9-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82-%D9%85%D9%86-%D9%86%D9%8A%D9%81%D9%8A%D8%AF%D9%8A%D8%A7-%D8%A3%D9%86-%D8%AA%D8%B4%D9%83%D9%84-%D9%85%D8%B7%D8%A8%D8%AE%D9%83-%D8%A7%D9%84%D8%B0%D9%83%D9%8A.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>تهدف الضمانات الجديدة من نيفيديا إلى إيقاف تحويل الرقائق، واعدة بميزات ذكاء اصطناعي أكثر أمانًا وسرعة للأجهزة اليومية.</description>
       <category>الذكاء الاصطناعي</category>
     </item>
     <item>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 29 Oct 2026 08:00:00 GMT</pubDate>
       <description>Liste de contrôle complète de la confidentialité des applications mobiles et pourquoi FreshGuard est différent.</description>
       <category>Confidentialité et sécurité</category>
-    </item>
-    <item>
-      <title>فهم أذونات التطبيقات</title>
-      <link>https://vantelyo.online/blog/%D9%81%D9%87%D9%85-%D8%A3%D8%B0%D9%88%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA.html</link>
-      <guid isPermaLink="true">https://vantelyo.online/blog/%D9%81%D9%87%D9%85-%D8%A3%D8%B0%D9%88%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA.html</guid>
-      <pubDate>Thu, 29 Oct 2026 08:00:00 GMT</pubDate>
-      <description>الأذونات هي حقوق الوصول التي يطلبها التطبيق. تعرّف على كيفية مراجعتها ورفض غير الضرورية.</description>
-      <category>الخصوصية والأمان</category>
     </item>
   </channel>
 </rss>
