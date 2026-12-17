@@ -211,17 +211,28 @@
 
   function matchesHtml() {
     var L = labels();
-    return fetch('_data/matches.json?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : { matches: [] }; })
+    var today = new Date().toISOString().slice(0, 10);
+    var localeStr = locale();
+    return fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=' + today + '&s=Soccer')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
-        var list = Array.isArray(data.matches) ? data.matches : [];
-        if (!list.length) {
+        var events = (data.events || []).slice(0, 12);
+        if (!events.length) {
           return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>';
         }
-        return '<h3 class="info-title">' + esc(L.matches) + '</h3><ul class="info-list">' + list.map(function (m) {
-          return '<li><strong>' + esc(m.home) + ' × ' + esc(m.away) + '</strong> · ' + esc(m.competition || '') +
-            ' · ' + esc(m.date || '') + (m.time ? ' ' + esc(m.time) : '') + '</li>';
-        }).join('') + '</ul>';
+        var rows = events.map(function (m) {
+          var line = esc(m.strHomeTeam || '') + ' × ' + esc(m.strAwayTeam || '');
+          var extra = [];
+          if (m.intHomeScore != null && m.intAwayScore != null) extra.push(esc(m.intHomeScore + ' - ' + m.intAwayScore));
+          if (m.strLeague) extra.push(esc(m.strLeague));
+          if (m.strTime) {
+            var date = new Date(today + 'T' + String(m.strTime).slice(0, 8) + 'Z');
+            if (!isNaN(date.getTime())) extra.push(esc(date.toLocaleTimeString(localeStr, { timeZone: TZ, hour: '2-digit', minute: '2-digit' })));
+          }
+          return '<li><strong>' + line + '</strong>' + (extra.length ? ' · ' + extra.join(' · ') : '') + '</li>';
+        }).join('');
+        return '<h3 class="info-title">' + esc(L.matches) + ' · ' + esc(L.today) + '</h3><ul class="info-list">' + rows + '</ul>' +
+          '<p class="info-note">Powered by TheSportsDB</p>';
       })
       .catch(function () {
         return '<h3 class="info-title">' + esc(L.matches) + '</h3><p class="info-note">' + esc(L.noMatches) + '</p>';
