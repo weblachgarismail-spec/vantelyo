@@ -37,6 +37,9 @@
     .gym-ex { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
     .gym-ex:last-child { border-bottom: 0; }
     .gym-muscle { font-size: 0.7rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.45rem; }
+    .gym-illustration { color: var(--dark-green); vertical-align: middle; flex: 0 0 auto; }
+    [data-theme="dark"] .gym-illustration { color: #a9d3a3; }
+    .gym-ex-main { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
     .gym-set { display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0; flex-wrap: wrap; }
     .gym-set input { width: 70px; padding: 0.35rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 0.85rem; background: var(--cream); color: var(--text); }
     .gym-set .done { color: #2e8b57; font-weight: 700; }
@@ -189,6 +192,30 @@
         var map = TXT[lang()] || TXT.en;
         return (map.muscles && map.muscles[m]) || m;
       }
+
+      var CUSTOM_IMAGES = {};
+
+      function illustration(id, muscle, size) {
+        var px = size || 44;
+        var custom = CUSTOM_IMAGES[id];
+        if (custom) {
+          return '<img class="gym-illustration" src="' + esc(custom) + '" alt="" loading="lazy" style="width:' + px + 'px;height:' + px + 'px;object-fit:cover;border-radius:8px;">';
+        }
+        var highlight = '';
+        if (muscle === 'chest') highlight = '<circle cx="27" cy="23" r="4"/><circle cx="37" cy="23" r="4"/>';
+        else if (muscle === 'back') highlight = '<path d="M32 16 v18" fill="none" stroke="currentColor" stroke-width="6" opacity=".35"/>';
+        else if (muscle === 'legs') highlight = '<path d="M32 34 L24 54 M32 34 L40 54" fill="none" stroke="currentColor" stroke-width="6" opacity=".35"/>';
+        else if (muscle === 'shoulders') highlight = '<circle cx="19" cy="28" r="4"/><circle cx="45" cy="28" r="4"/>';
+        else if (muscle === 'arms') highlight = '<path d="M20 28 L14 40 M44 28 L50 40" fill="none" stroke="currentColor" stroke-width="6" opacity=".35"/>';
+        else if (muscle === 'core') highlight = '<ellipse cx="32" cy="31" rx="6" ry="8"/>';
+        else highlight = '<path d="M32 26 c-6 -8 -14 -2 -8 5 l8 8 l8 -8 c6 -7 -2 -13 -8 -5 z"/>';
+        return '<svg class="gym-illustration" viewBox="0 0 64 64" width="' + px + '" height="' + px + '" aria-hidden="true">' +
+          '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="32" cy="10" r="5"/><path d="M32 15 v18"/><path d="M32 20 L20 28 M32 20 L44 28"/><path d="M32 33 L24 54 M32 33 L40 54"/>' +
+          '</g>' +
+          '<g fill="currentColor" opacity="0.45">' + highlight + '</g>' +
+        '</svg>';
+      }
       function esc(v) {
         return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
@@ -291,7 +318,8 @@
         var entries = session.entries;
         el.innerHTML = '<h2>' + esc(t('session')) + '</h2>' +
           (entries.length ? entries.map(function (entry, exIndex) {
-            return '<div class="gym-session-ex"><h3>' + esc(exName(entry.exId)) + '</h3>' +
+            var exercise = EXERCISES.find(function (x) { return x.id === entry.exId; }) || { muscle: 'core' };
+            return '<div class="gym-session-ex"><h3>' + illustration(entry.exId, exercise.muscle, 26) + ' ' + esc(exName(entry.exId)) + '</h3>' +
               entry.sets.map(function (set, setIndex) {
                 return '<div class="gym-set">' +
                   '<span class="gym-set-num">' + (setIndex + 1) + '</span>' +
@@ -330,7 +358,8 @@
             }).join('') +
           '</div>' +
           (items.length ? items.map(function (ex) {
-            return '<div class="gym-ex"><span>' + esc(exName(ex.id)) + ' <span class="gym-muscle">' + esc(muscleName(ex.muscle)) + '</span></span>' +
+            return '<div class="gym-ex"><span class="gym-ex-main">' + illustration(ex.id, ex.muscle) +
+              '<span>' + esc(exName(ex.id)) + ' <span class="gym-muscle">' + esc(muscleName(ex.muscle)) + '</span></span></span>' +
               '<button type="button" class="gym-btn" data-add-ex="' + ex.id + '">+ ' + esc(t('add')) + '</button></div>';
           }).join('') : '<p class="gym-empty">—</p>');
       }
@@ -501,7 +530,10 @@
 
       document.addEventListener('languagechange', renderAll);
 
-      renderAll();
+      fetch('_data/gym-exercises.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (data) { CUSTOM_IMAGES = data && typeof data === 'object' ? data : {}; renderAll(); })
+        .catch(function () { renderAll(); });
     });
   </script>
 </body>

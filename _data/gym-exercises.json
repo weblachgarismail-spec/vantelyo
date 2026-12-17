@@ -1,0 +1,4 @@
+{
+  "_comment": "Replace any exercise illustration with your own image: {\"squat\": \"https://.../squat.jpg\"}. Keys are exercise ids from gym.html (EXERCISES). Empty = the built-in SVG pictogram is used.",
+  "squat": ""
+}
