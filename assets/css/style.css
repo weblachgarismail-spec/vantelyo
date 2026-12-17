@@ -1764,3 +1764,13 @@ html[dir] .nav-search { order: 4 !important; }
 .article-wrap { max-width: 1316px; }
 .article-layout { max-width: 1360px; }
 .article-column { max-width: 1064px; }
+
+/* --- Guided tour (shared) --- */
+.gym-tour { position: fixed; inset: 0; z-index: 200000; }
+.gym-tour[hidden] { display: none; }
+.gym-tour-spot { position: absolute; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55); pointer-events: none; transition: all 0.25s ease; }
+.gym-tour-box { position: absolute; background: var(--white); color: var(--text); border-radius: 12px; padding: 1rem; width: min(360px, 90vw); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.gym-tour-step { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+@media (max-width: 600px) {
+  .gym-tour-box { width: calc(100vw - 24px); }
+}
