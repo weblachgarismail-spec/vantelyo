@@ -5,7 +5,7 @@
     <link>https://vantelyo.online/blog/</link>
     <description>Technology, apps and smarter living.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 11:51:09 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:57:23 GMT</lastBuildDate>
     <atom:link href="https://vantelyo.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>اختيار أدوات التسويق بالذكاء الاصطناعي التي تعزز الإيرادات دون إنفاق مفرط</title>
@@ -30,6 +30,14 @@
       <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
       <description>تنقل إنستينكت الذكاء الاصطناعي الحواري من واتساب إلى تطبيق مستقل، مقدمةً ميزات أكثر غنى، خصوصية أفضل، ومسار ترحيل واضح لمستخدمي المطابخ الذكية.</description>
       <category>الذكاء الاصطناعي</category>
+    </item>
+    <item>
+      <title>WhatsApp must allow rival AI agents: impact for everyday users</title>
+      <link>https://vantelyo.online/blog/post.html?slug=whatsapp-must-allow-rival-ai-agents-impact-for-everyday-users</link>
+      <guid isPermaLink="true">https://vantelyo.online/blog/post.html?slug=whatsapp-must-allow-rival-ai-agents-impact-for-everyday-users</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+      <description>The UK regulator has ordered WhatsApp to let third‑party AI assistants operate on its platform, opening new options for smart‑home tasks while raising privacy questions.</description>
+      <category>AI</category>
     </item>
     <item>
       <title>Choosing AI marketing tools that boost revenue $$$ without overspending</title>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 29 Oct 2026 08:00:00 GMT</pubDate>
       <description>الأذونات هي حقوق الوصول التي يطلبها التطبيق. تعرّف على كيفية مراجعتها ورفض غير الضرورية.</description>
       <category>الخصوصية والأمان</category>
-    </item>
-    <item>
-      <title>Why Local Storage Matters for Your Data</title>
-      <link>https://vantelyo.online/blog/why-local-storage-matters.html</link>
-      <guid isPermaLink="true">https://vantelyo.online/blog/why-local-storage-matters.html</guid>
-      <pubDate>Wed, 28 Oct 2026 08:00:00 GMT</pubDate>
-      <description>Why keeping your data on your device instead of the cloud matters for privacy, security, and reliability.</description>
-      <category>Privacy &amp; Security</category>
     </item>
   </channel>
 </rss>
