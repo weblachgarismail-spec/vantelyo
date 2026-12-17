@@ -1,0 +1,45 @@
+name: fixtures
+
+on:
+  schedule:
+    # Every 30 minutes. API-Football free plan allows 100 requests/day.
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fixtures
+  cancel-in-progress: false
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Fetch fixtures
+        run: node scripts/fetch-fixtures.mjs
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+
+      - name: Commit fixtures
+        run: |
+          git config user.name "vantelyo-agent"
+          git config user.email "agent@vantelyo.online"
+          git add _data/fixtures.json
+          if git diff --cached --quiet; then
+            echo "No fixture changes"
+          else
+            git commit -m "data: refresh football fixtures"
+            git pull --rebase origin main
+            git push
+          fi

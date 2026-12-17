@@ -61,6 +61,7 @@
       var listEl = document.getElementById('matchList');
       var dateEl = document.getElementById('matchDate');
       var state = { date: new Date(), sport: 'all' };
+      var apiMatches = [];
 
       function esc(value) {
         return String(value == null ? '' : value)
@@ -115,8 +116,39 @@
         }).join('');
       }
 
+      function apiRow(m) {
+        var live = ['1H', '2H', 'HT', 'ET', 'P', 'LIVE'].indexOf(m.status) !== -1;
+        var score = m.goalsHome != null && m.goalsAway != null ? m.goalsHome + ' - ' + m.goalsAway : '×';
+        var time = m.date ? new Date(m.date).toLocaleTimeString('ar-MA', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }) : '';
+        return '<div class="match-row">' +
+          '<span class="match-channel">' + (live ? '🔴 مباشر' : esc(m.statusLong || m.status || '')) + '</span>' +
+          '<span class="match-time">' + esc(time) + '</span>' +
+          '<span class="match-score">' + esc(String(score)) + '</span>' +
+          '<div class="match-teams">' +
+            '<div class="team"><span>' + esc(m.home) + '</span>' + badge(m.home, m.homeLogo) + '</div>' +
+            '<div class="team">' + badge(m.away, m.awayLogo) + '<span>' + esc(m.away) + '</span></div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderApi(matches) {
+        if (state.sport === 'other') {
+          listEl.innerHTML = '<p class="blog-status">لا توجد مباريات في هذا اليوم.</p>';
+          return;
+        }
+        var groups = {};
+        matches.forEach(function (m) { var key = m.league || 'بطولات أخرى'; (groups[key] = groups[key] || []).push(m); });
+        listEl.innerHTML = Object.keys(groups).map(function (league) {
+          return '<section class="match-league"><h3>' + esc(league) + '</h3>' + groups[league].map(apiRow).join('') + '</section>';
+        }).join('');
+      }
+
       function load() {
         listEl.textContent = 'جاري التحميل…';
+        if (iso(state.date) === new Date().toISOString().slice(0, 10) && apiMatches.length) {
+          renderApi(apiMatches);
+          return;
+        }
         fetch(API + '?d=' + iso(state.date))
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (data) {
@@ -177,7 +209,10 @@
           document.getElementById('sportsNews').innerHTML = '<div class="market-row">لا توجد أخبار رياضية منشورة بعد.</div>';
         });
 
-      load();
+      fetch('_data/fixtures.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : { matches: [] }; })
+        .then(function (data) { apiMatches = Array.isArray(data.matches) ? data.matches : []; load(); })
+        .catch(function () { load(); });
     });
   </script>
 </body>
