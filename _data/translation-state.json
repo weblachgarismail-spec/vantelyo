@@ -161,7 +161,30 @@
       "mode": "auto",
       "at": "2026-12-17",
       "status": "draft"
+    },
+    {
+      "group": [
+        "tech-news-freshguard-featured",
+        "actualites-tech-freshguard-mis-en-avant"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "failed",
+      "error": "validation failed: disallowed tag: table | disallowed tag: thead | disallowed tag: tr | disallowed tag: th | disallowed tag: th | disallowed tag: th | disallowed tag: th | disallowed tag: th | disallowed tag: th | disallowed tag: tr | disallowed tag: thead | disallowed tag: tbody | disallowed tag: t"
+    },
+    {
+      "group": [
+        "tech-news-mobile-privacy-2026",
+        "actualites-confidentialite-mobile-2026"
+      ],
+      "target": "ar",
+      "targetSlug": "خصوصية-الهواتف-المحمولة-الدليل-الكامل",
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "draft"
     }
   ],
-  "lastRun": "2026-12-17T11:45:02.282Z"
+  "lastRun": "2026-12-17T11:51:41.453Z"
 }
