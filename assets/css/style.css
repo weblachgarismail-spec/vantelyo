@@ -1575,3 +1575,26 @@ footer {
   .pc-box { min-width: 58px; padding: 0.5rem 0.6rem; }
   .pc-box strong { font-size: 1.4rem; }
 }
+
+/* --- Inline info strip in the header --- */
+.info-strip--inline { background: transparent; border: 0; flex: 1 1 240px; min-width: 0; }
+.info-strip--inline .info-strip-inner { padding: 0; }
+.info-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 980px) {
+  .info-strip--inline { order: 6; flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 0.75rem 1rem; gap: 0.6rem; }
+  .nav-selects { flex: 1 1 100%; justify-content: space-between; }
+  .nav-select-input { max-width: none; flex: 1; }
+  .info-btn { font-size: 0.75rem; padding: 0.3rem 0.45rem; }
+  .prayer-pop { max-width: 100%; }
+  .pc-clock { gap: 0.3rem; }
+}
