@@ -1645,3 +1645,7 @@ footer {
 .fx-delta { font-size: 0.72rem; font-weight: 700; }
 .fx-up { color: #2e8b57; }
 .fx-down { color: #c0392b; }
+
+.sparkline { color: var(--sage-dark); vertical-align: middle; }
+.market-hero .sparkline { color: rgba(255,255,255,0.85); }
+.market-spark { margin: 0.3rem 0; min-height: 0; }

@@ -7,8 +7,9 @@
   <meta name="description" content="سعر الذهب اليوم بالأونصة والغرام حسب العيار (24، 22، 21، 18، 14، 12) بالدرهم المغربي، مع حاسبة لثمن الذهب.">
   <link rel="canonical" href="https://vantelyo.online/gold.html">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
   <script src="assets/js/i18n.js?v=13" defer></script>
+  <script src="assets/js/markets.js?v=1" defer></script>
   <script src="assets/js/main.js?v=14" defer></script>
 </head>
 <body class="prayer-page">
@@ -27,6 +28,7 @@
     <section class="prayer-countdown market-hero">
       <div class="pc-label">الأونصة (XAU)</div>
       <div class="market-big" id="ounceValue">—</div>
+      <div class="market-spark" id="goldSpark"></div>
       <div class="pc-date" id="goldUpdated"></div>
     </section>
 
@@ -91,12 +93,13 @@
       }
 
       function render() {
-        karatTable.innerHTML = KARATS.map(function (k) {
-          var p = pricePerGram(k);
+        karatTable.innerHTML = KARATS.map(function (k) {          var p = pricePerGram(k);
           return '<div class="market-row"><span>عيار ' + k + '</span><strong>' +
             (p.mad != null ? mad(p.mad) : '$' + p.usd.toFixed(2)) +
             '<small>' + (p.mad != null ? ' · $' + p.usd.toFixed(2) : '') + '</small></strong></div>';
         }).join('');
+        var spark = document.getElementById('goldSpark');
+        if (spark) spark.innerHTML = VantelyoMarkets.sparkline(VantelyoMarkets.history('XAU'), 220, 40);
         var selected = Number(karat.value);
         var makingPct = Number(making.value || 0);
         var goldValue = gramUsd * (selected / 24) * Number(grams.value || 0);
@@ -122,6 +125,7 @@
         if (!ounce) throw new Error('no price');
         gramUsd = ounce / 31.1035;
         madPerUsd = fx && fx.rates && fx.rates.USD ? 1 / fx.rates.USD : null;
+        VantelyoMarkets.record('XAU', ounce);
         ounceValue.textContent = '$' + ounce.toFixed(2);
         goldUpdated.textContent = gold.updatedAt ? 'آخر تحديث: ' + new Date(gold.updatedAt).toLocaleString('ar-MA') : '';
         render();

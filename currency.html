@@ -7,8 +7,9 @@
   <meta name="description" content="أسعار صرف العملات مقابل الدرهم المغربي اليوم: الدولار، اليورو، الجنيه الإسترليني، الدرهم الإماراتي وغيرها، مع محول عملات.">
   <link rel="canonical" href="https://vantelyo.online/currency.html">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
   <script src="assets/js/i18n.js?v=13" defer></script>
+  <script src="assets/js/markets.js?v=1" defer></script>
   <script src="assets/js/main.js?v=14" defer></script>
 </head>
 <body class="prayer-page">
@@ -28,6 +29,7 @@
     <section class="prayer-countdown market-hero">
       <div class="pc-label" id="heroLabel">1 USD</div>
       <div class="market-big" id="heroValue">— MAD</div>
+      <div class="market-spark" id="heroSpark"></div>
       <div class="pc-date" id="heroUpdated"></div>
     </section>
 
@@ -45,7 +47,19 @@
       <h2>جدول الأسعار</h2>
       <input type="search" id="currencySearch" class="prayer-tool currency-search" placeholder="ابحث عن عملة…" aria-label="ابحث عن عملة">
       <div id="currencyTable" class="market-table market-table--scroll">جاري التحميل…</div>
-      <p class="prayer-note">المصدر: open.er-api.com · الأسعار محدثة من البنك المركزي عبر مزود الأسعار، وقد تختلف عن أسعار الصرافة.</p>
+      <section class="market-card">
+      <h2>تنبيهات الأسعار</h2>
+      <div class="converter">
+        <select id="alertCode" aria-label="العملة"></select>
+        <input type="number" id="alertThreshold" placeholder="السعر بالدرهم" min="0" step="any" inputmode="decimal" aria-label="السعر">
+        <select id="alertDir" aria-label="الاتجاه"><option value="above">فوق</option><option value="below">تحت</option></select>
+        <button type="button" id="alertAdd" class="prayer-tool">أضف تنبيها</button>
+      </div>
+      <div id="alertList" class="market-table"></div>
+      <p class="prayer-note">يتم التنبيه أثناء فتح الصفحة فقط، عبر إشعار المتصفح.</p>
+    </section>
+
+    <p class="prayer-note">المصدر: open.er-api.com · الأسعار محدثة من البنك المركزي عبر مزود الأسعار، وقد تختلف عن أسعار الصرافة.</p>
     </section>
   </main>
 
@@ -76,6 +90,35 @@
       var convCurrency = document.getElementById('convCurrency');
       var convAmount = document.getElementById('convAmount');
       var convResult = document.getElementById('convResult');
+      var alertCode = document.getElementById('alertCode');
+      var alertThreshold = document.getElementById('alertThreshold');
+      var alertDir = document.getElementById('alertDir');
+      var alertList = document.getElementById('alertList');
+
+      function renderAlerts() {
+        var list = VantelyoMarkets.alerts();
+        alertList.innerHTML = list.length ? list.map(function (a) {
+          return '<div class="market-row"><span>' + a.code + ' ' + (a.dir === 'above' ? '≥' : '≤') + ' ' + a.threshold + ' د.م</span>' +
+            '<strong>' + (a.triggeredAt ? '✅' : '⏳') +
+            ' <button type="button" class="fav-btn" data-remove-alert="' + a.id + '" aria-label="حذف">✕</button></strong></div>';
+        }).join('') : '<div class="market-row">لا توجد تنبيهات.</div>';
+      }
+
+      document.getElementById('alertAdd').addEventListener('click', function () {
+        var threshold = Number(alertThreshold.value);
+        if (!threshold) return;
+        if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+        VantelyoMarkets.addAlert({ code: alertCode.value, threshold: threshold, dir: alertDir.value });
+        alertThreshold.value = '';
+        renderAlerts();
+      });
+
+      alertList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-remove-alert]');
+        if (!btn) return;
+        VantelyoMarkets.removeAlert(Number(btn.getAttribute('data-remove-alert')));
+        renderAlerts();
+      });
 
       function renderTabs() {
         tabsEl.innerHTML = MAIN.map(function (code) {
@@ -88,6 +131,8 @@
         var value = unitInMad(current);
         heroLabel.textContent = '1 ' + current;
         heroValue.textContent = isNaN(value) ? '—' : mad(value);
+        var spark = document.getElementById('heroSpark');
+        if (spark) spark.innerHTML = VantelyoMarkets.sparkline(VantelyoMarkets.history(current), 220, 40);
       }
 
       function renderTable() {
@@ -106,7 +151,8 @@
         tableEl.innerHTML = codes.map(function (code) {
           var fav = favs.indexOf(code) !== -1;
           return '<div class="market-row"><span>' + (FLAGS[code] || '') + ' ' + code + ' <small>' + nameOf(code) + '</small></span>' +
-            '<strong>' + mad(unitInMad(code)) + ' <button type="button" class="fav-btn' + (fav ? ' is-fav' : '') + '" data-fav="' + code + '" aria-label="المفضلة">' +
+            '<strong>' + mad(unitInMad(code)) + ' ' + VantelyoMarkets.sparkline(VantelyoMarkets.history(code), 60, 16) +
+            ' <button type="button" class="fav-btn' + (fav ? ' is-fav' : '') + '" data-fav="' + code + '" aria-label="المفضلة">' +
             (fav ? '★' : '☆') + '</button></strong></div>';
         }).join('') || '<div class="market-row">لا توجد نتائج</div>';
       }
@@ -158,11 +204,18 @@
         .then(function (data) {
           rates = data.rates || {};
           convCurrency.innerHTML = MAIN.map(function (code) { return '<option value="' + code + '">' + code + '</option>'; }).join('');
+          alertCode.innerHTML = MAIN.map(function (code) { return '<option value="' + code + '">' + code + '</option>'; }).join('');
           heroUpdated.textContent = data.time_last_update_utc ? 'آخر تحديث: ' + data.time_last_update_utc : '';
+          Object.keys(rates).forEach(function (code) { VantelyoMarkets.record(code, unitInMad(code)); });
           renderTabs();
           renderHero();
           renderTable();
           renderConverter();
+          renderAlerts();
+          var values = {};
+          Object.keys(rates).forEach(function (code) { values[code] = unitInMad(code); });
+          VantelyoMarkets.checkAlerts(values).forEach(function (hit) { VantelyoMarkets.notify(hit); });
+          renderAlerts();
         })
         .catch(function () {
           tableEl.textContent = 'تعذر تحميل الأسعار حاليا. حاول لاحقا.';

@@ -40,7 +40,7 @@
   <meta name="twitter:title" content="Blog — Vantelyo">
   <meta name="twitter:description" content="Practical guides on food waste, kitchen organization, productivity and digital life.">
   <meta name="theme-color" content="#2D5A27">
-  <link rel="stylesheet" href="../assets/css/style.css?v=19">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20">
   <script src="../assets/js/i18n.js?v=13" defer></script>
   <script src="../assets/js/dates.js?v=1" defer></script>
   <script src="../assets/js/main.js?v=14" defer></script>
@@ -252,9 +252,9 @@
       var monthQuery = '';
 
       var UI = {
-        en: { latest: 'Latest', all: 'All articles', search: 'Search articles…', nlTitle: 'Get the Vantelyo newsletter', nlText: 'One useful email when there is something worth reading.', nlBtn: 'Subscribe', readMore: 'Read more', noResults: 'No articles match your search.', results: 'result(s)', allChip: 'All', seeAll: 'See all', emptySection: 'No articles in this section yet.' },
-        fr: { latest: 'Dernières infos', all: 'Tous les articles', search: 'Rechercher un article…', nlTitle: 'Recevez la newsletter Vantelyo', nlText: 'Un email utile quand il y a quelque chose qui vaut la lecture.', nlBtn: "S'abonner", readMore: 'Lire la suite', noResults: 'Aucun article ne correspond à votre recherche.', results: 'résultat(s)', allChip: 'Tout', seeAll: 'Tout voir', emptySection: 'Aucun article dans cette section pour le moment.' },
-        ar: { latest: 'آخر الأخبار', all: 'كل المقالات', search: 'ابحث في المقالات…', nlTitle: 'اشترك في نشرة فانتليو', nlText: 'رسالة مفيدة عندما يكون هناك ما يستحق القراءة.', nlBtn: 'اشترك', readMore: 'اقرأ المزيد', noResults: 'لا توجد مقالات تطابق بحثك.', results: 'نتيجة', allChip: 'الكل', seeAll: 'عرض الكل', emptySection: 'لا توجد مقالات في هذا القسم بعد.' }
+        en: { latest: 'Latest', all: 'All articles', search: 'Search articles…', nlTitle: 'Get the Vantelyo newsletter', nlText: 'One useful email when there is something worth reading.', nlBtn: 'Subscribe', readMore: 'Read more', noResults: 'No articles match your search.', results: 'result(s)', allChip: 'All', seeAll: 'See all', emptySection: 'No articles in this section yet.', noInCategory: 'No articles in this category in your language. Try:', langNames: { en: 'English', fr: 'French', ar: 'Arabic' } },
+        fr: { latest: 'Dernières infos', all: 'Tous les articles', search: 'Rechercher un article…', nlTitle: 'Recevez la newsletter Vantelyo', nlText: 'Un email utile quand il y a quelque chose qui vaut la lecture.', nlBtn: "S'abonner", readMore: 'Lire la suite', noResults: 'Aucun article ne correspond à votre recherche.', results: 'résultat(s)', allChip: 'Tout', seeAll: 'Tout voir', emptySection: 'Aucun article dans cette section pour le moment.', noInCategory: "Aucun article dans cette catégorie dans votre langue. Essayez :", langNames: { en: 'Anglais', fr: 'Français', ar: 'Arabe' } },
+        ar: { latest: 'آخر الأخبار', all: 'كل المقالات', search: 'ابحث في المقالات…', nlTitle: 'اشترك في نشرة فانتليو', nlText: 'رسالة مفيدة عندما يكون هناك ما يستحق القراءة.', nlBtn: 'اشترك', readMore: 'اقرأ المزيد', noResults: 'لا توجد مقالات تطابق بحثك.', results: 'نتيجة', allChip: 'الكل', seeAll: 'عرض الكل', emptySection: 'لا توجد مقالات في هذا القسم بعد.', noInCategory: 'لا توجد مقالات في هذه الفئة بلغتك. جرّب:', langNames: { en: 'الإنجليزية', fr: 'الفرنسية', ar: 'العربية' } }
       };
       var CATEGORIES = ['ai', 'robotics', 'make-money', 'smart-kitchen', 'privacy-security', 'digital-life'];
       var CATEGORY_LABELS = {
@@ -399,7 +399,25 @@
         var info = document.getElementById('searchInfo');
         if (info) info.textContent = monthQuery ? monthQuery : searchQuery ? visible.length + ' ' + ui().results : '';
         if (!visible.length) {
-          grid.innerHTML = '<p class="blog-status">' + (searchQuery ? ui().noResults : tr('noArticles') + '<br><small>' + tr('tryAnother') + '</small>') + '</p>';
+          var message = searchQuery ? ui().noResults : tr('noArticles');
+          var extra = '';
+          if (!searchQuery && activeFilter !== 'all') {
+            var otherLangs = ['en', 'fr', 'ar'].filter(function (code) {
+              return code !== currentLang() && posts.some(function (p) {
+                return (p.lang || 'en') === code && p.status !== 'draft' && String(p.category).toLowerCase() === activeFilter;
+              });
+            });
+            if (otherLangs.length) {
+              extra = '<br><small>' + ui().noInCategory + ' ' + otherLangs.map(function (code) {
+                return '<a href="?cat=' + activeFilter + '&lang=' + code + '">' + (ui().langNames[code] || code) + '</a>';
+              }).join(' · ') + '</small>';
+            } else {
+              extra = '<br><small>' + tr('tryAnother') + '</small>';
+            }
+          } else if (!searchQuery) {
+            extra = '<br><small>' + tr('tryAnother') + '</small>';
+          }
+          grid.innerHTML = '<p class="blog-status">' + message + extra + '</p>';
           return;
         }
         grid.innerHTML = visible.map(card).join('');
