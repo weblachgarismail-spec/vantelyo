@@ -141,7 +141,27 @@
       "mode": "auto",
       "at": "2026-12-17",
       "status": "draft"
+    },
+    {
+      "group": [
+        "how-nvidia-s-chip-tracking-plan-could-shape-your-smart-kitchen"
+      ],
+      "target": "ar",
+      "targetSlug": "كيف-يمكن-لخطة-تتبع-الرقائق-من-نيفيديا-أن-تشكل-مطبخك-الذكي",
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "draft"
+    },
+    {
+      "group": [
+        "how-ai-agents-are-reshaping-automotive-design-processes"
+      ],
+      "target": "ar",
+      "targetSlug": "كيف-يعيد-وكلاء-الذكاء-الاصطناعي-تشكيل-عمليات-تصميم-السيارات",
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "draft"
     }
   ],
-  "lastRun": "2026-12-17T11:37:11.737Z"
+  "lastRun": "2026-12-17T11:45:02.282Z"
 }
