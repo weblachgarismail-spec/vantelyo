@@ -89,7 +89,38 @@
       "at": "2026-12-16",
       "status": "failed",
       "error": "validation failed: H2 count differs (source 15, translation 12)"
+    },
+    {
+      "group": [
+        "choosing-ai-marketing-tools-that-boost-revenue-without-overspending"
+      ],
+      "target": "ar",
+      "targetSlug": "اختيار-أدوات-التسويق-بالذكاء-الاصطناعي-التي-تعزز-الإيرادات-دون-الإنفاق",
+      "mode": "requested",
+      "at": "2026-12-17",
+      "status": "draft"
+    },
+    {
+      "group": [
+        "belgium-to-lose-cloudflare-s-1-1-1-1-dns-service-in-2027"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "failed",
+      "error": "validation failed: disallowed tag: img | disallowed tag: img"
+    },
+    {
+      "group": [
+        "using-chatgpt-as-a-solo-marketer-Ads-for-a-one-person-business"
+      ],
+      "target": "ar",
+      "targetSlug": "استخدام-ChatGPT-كمسوق-منفرد-لإعلانات-شركة-فردية",
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "draft"
     }
   ],
-  "lastRun": "2026-12-16T22:37:20.547Z"
+  "lastRun": "2026-12-17T00:23:48.217Z"
 }
