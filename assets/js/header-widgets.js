@@ -355,6 +355,7 @@
   document.addEventListener('languagechange', function () {
     renderLabels();
     updateAutoSelects();
+    refreshSearchLabels();
     var panel = document.getElementById('infoPanel');
     if (panel && !panel.hidden) {
       var open = panel.getAttribute('data-open');
@@ -480,6 +481,147 @@
   }
 
   enhanceHeader();
+
+  var SEARCH_LABELS = {
+    en: { placeholder: 'Search…', keywords: 'Most searched', close: 'Close', noResults: 'No article matches.' },
+    fr: { placeholder: 'Rechercher…', keywords: 'Les plus recherchés', close: 'Fermer', noResults: 'Aucun article ne correspond.' },
+    ar: { placeholder: 'ابحث…', keywords: 'أكثر الكلمات انتشاراً', close: 'إغلاق', noResults: 'لا يوجد مقال مطابق.' }
+  };
+  var searchPosts = [];
+
+  function searchMap() {
+    return SEARCH_LABELS[lang()] || SEARCH_LABELS.en;
+  }
+
+  function keywordsFrom(posts) {
+    var counts = {};
+    var stop = { the: 1, and: 1, for: 1, with: 1, that: 1, this: 1, how: 1, what: 1, why: 1, you: 1, your: 1, from: 1, are: 1, les: 1, des: 1, pour: 1, dans: 1, une: 1, avec: 1, est: 1, sur: 1, pas: 1, plus: 1, في: 1, من: 1, على: 1, إلى: 1, عن: 1, هذا: 1, هذه: 1, كيف: 1, ما: 1, لا: 1 };
+    posts.filter(function (p) { return p.lang === lang() && p.status !== 'draft'; }).forEach(function (p) {
+      if (p.categoryLabel) counts[p.categoryLabel] = (counts[p.categoryLabel] || 0) + 2;
+      String(p.title || '').split(/\s+/).forEach(function (word) {
+        var clean = word.replace(/[^\p{L}\p{N}-]/gu, '').toLowerCase();
+        if (clean.length < 4 || stop[clean]) return;
+        counts[clean] = (counts[clean] || 0) + 1;
+      });
+    });
+    return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 14);
+  }
+
+  function renderKeywords(posts) {
+    var el = document.getElementById('searchKeywords');
+    if (!el) return;
+    el.innerHTML = keywordsFrom(posts).map(function (keyword) {
+      return '<button type="button" class="chip" data-keyword="' + esc(keyword) + '">' + esc(keyword) + '</button>';
+    }).join('');
+  }
+
+  function renderSuggestions(posts, query) {
+    var el = document.getElementById('searchSuggestions');
+    if (!el) return;
+    var q = String(query || '').trim().toLowerCase();
+    if (!q) { el.innerHTML = ''; return; }
+    var matches = posts.filter(function (p) {
+      return p.status !== 'draft' && (String(p.title) + ' ' + String(p.excerpt || '')).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 8);
+    if (!matches.length) {
+      el.innerHTML = '<p class="search-empty">' + esc(searchMap().noResults) + '</p>';
+      return;
+    }
+    el.innerHTML = matches.map(function (p) {
+      var url = ROOT + 'blog/' + (p.static ? String(p.slug) + '.html' : 'post.html?slug=' + encodeURIComponent(p.slug));
+      return '<a class="search-suggestion" href="' + esc(url) + '"><span>' + esc(p.title) + '</span><small>' + esc(p.categoryLabel || p.category || '') + '</small></a>';
+    }).join('');
+  }
+
+  function openSearch() {
+    var overlay = document.getElementById('searchOverlay');
+    if (!overlay) return;
+    overlay.hidden = false;
+    document.body.classList.add('search-open');
+    var input = document.getElementById('searchOverlayInput');
+    var headerInput = document.querySelector('.nav-search input');
+    if (input) {
+      input.value = headerInput ? headerInput.value : '';
+      input.focus();
+    }
+    loadBlog().then(function (posts) {
+      searchPosts = posts;
+      renderKeywords(posts);
+      renderSuggestions(posts, input ? input.value : '');
+    });
+  }
+
+  function closeSearch() {
+    var overlay = document.getElementById('searchOverlay');
+    if (overlay) overlay.hidden = true;
+    document.body.classList.remove('search-open');
+  }
+
+  function refreshSearchLabels() {
+    var overlay = document.getElementById('searchOverlay');
+    if (!overlay) return;
+    var map = searchMap();
+    var input = document.getElementById('searchOverlayInput');
+    if (input) { input.placeholder = map.placeholder; input.setAttribute('aria-label', map.placeholder); }
+    var title = overlay.querySelector('.search-keywords-title');
+    if (title) title.textContent = map.keywords;
+    var close = overlay.querySelector('.search-close');
+    if (close) close.setAttribute('aria-label', map.close);
+    if (!overlay.hidden && searchPosts.length) {
+      renderKeywords(searchPosts);
+      renderSuggestions(searchPosts, input ? input.value : '');
+    }
+  }
+
+  function initSearch() {
+    if (document.getElementById('searchOverlay')) return;
+    var map = searchMap();
+    var overlay = document.createElement('div');
+    overlay.id = 'searchOverlay';
+    overlay.className = 'search-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<button type="button" class="search-close" aria-label="' + esc(map.close) + '">✕</button>' +
+      '<div class="search-panel">' +
+        '<form class="search-form" id="searchOverlayForm" role="search">' +
+          '<input type="search" id="searchOverlayInput" placeholder="' + esc(map.placeholder) + '" autocomplete="off" aria-label="' + esc(map.placeholder) + '">' +
+          '<button type="submit" class="search-submit" aria-label="Search">🔍</button>' +
+        '</form>' +
+        '<h3 class="search-keywords-title">' + esc(map.keywords) + '</h3>' +
+        '<div class="chip-row" id="searchKeywords"></div>' +
+        '<div class="search-suggestions" id="searchSuggestions"></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    document.getElementById('searchOverlayForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('searchOverlayInput').value.trim();
+      location.href = ROOT + 'blog/index.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+    document.getElementById('searchOverlayInput').addEventListener('input', function () {
+      renderSuggestions(searchPosts, this.value);
+    });
+    document.getElementById('searchKeywords').addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-keyword]');
+      if (chip) location.href = ROOT + 'blog/index.html?q=' + encodeURIComponent(chip.getAttribute('data-keyword'));
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.nav-search button')) {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.target.closest('.search-close')) { closeSearch(); return; }
+    var overlay = document.getElementById('searchOverlay');
+    if (overlay && !overlay.hidden && e.target === overlay) closeSearch();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSearch();
+  });
+
+  initSearch();
 
   window.VantelyoHeader = { prayerTimes: prayerTimes };
 })();

@@ -1706,3 +1706,20 @@ footer {
   font-size: 0.65rem; display: inline-flex; align-items: center; justify-content: center;
 }
 @media (max-width: 600px) { .match-channel { display: none; } }
+
+/* --- Search overlay --- */
+.search-overlay { position: fixed; inset: 0; background: var(--cream); z-index: 100000; overflow-y: auto; padding: 3rem 1.5rem; }
+.search-overlay[hidden] { display: none; }
+body.search-open { overflow: hidden; }
+.search-close { position: absolute; top: 1rem; left: 1.5rem; background: none; border: 0; font-size: 1.6rem; color: var(--text-muted); cursor: pointer; }
+.search-panel { max-width: 900px; margin: 3rem auto 0; }
+.search-form { display: flex; align-items: center; gap: 0.6rem; border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; }
+.search-form input { flex: 1; border: 0; background: transparent; font-size: 2rem; color: var(--text); outline: none; font-family: inherit; }
+.search-submit { border: 0; background: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); }
+.search-keywords-title { margin: 2rem 0 0.8rem; color: var(--text); font-size: 1.1rem; }
+.search-suggestions { margin-top: 1.5rem; display: grid; gap: 0.3rem; }
+.search-suggestion { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.2rem; border-bottom: 1px dashed var(--border); color: var(--text); }
+.search-suggestion small { color: var(--text-muted); white-space: nowrap; }
+.search-empty { color: var(--text-muted); }
+[data-theme="dark"] .search-overlay { background: #0e1310; }
+@media (min-width: 981px) { .nav-search { flex: 0 0 320px; max-width: 420px; min-width: 200px; } }
