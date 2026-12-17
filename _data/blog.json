@@ -1415,7 +1415,7 @@
       "readTime": "7 min",
       "date": "2026-12-17",
       "updated": "2026-12-17",
-      "status": "draft",
+      "status": "published",
       "static": true,
       "alternates": [
         {
@@ -1428,7 +1428,8 @@
       "translatedFrom": "using-chatgpt-as-a-solo-marketer-Ads-for-a-one-person-business",
       "sources": [
         "https://www.entrepreneur.com/building-a-business/how-to-turn-chatgpt-into-an-entire-marketing-department-for-your-one-person-business-no-staff-no-code"
-      ]
+      ],
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "1797507431789",
