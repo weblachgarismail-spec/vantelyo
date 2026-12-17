@@ -52,6 +52,19 @@
     .gym-empty { color: var(--text-muted); font-size: 0.9rem; padding: 0.5rem 0; }
     .gym-history-item { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
     .gym-history-item:last-child { border-bottom: 0; }
+    .gym-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 120px; padding-top: 0.5rem; }
+    .gym-bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; height: 100%; justify-content: flex-end; }
+    .gym-bar > div { width: 100%; background: var(--sage); border-radius: 6px 6px 0 0; min-height: 3px; }
+    .gym-bar span { font-size: 0.65rem; color: var(--text-muted); }
+    .gym-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .gym-badge { border: 1px solid var(--border); border-radius: 10px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: var(--text-muted); background: var(--cream); }
+    .gym-badge.earned { border-color: var(--sage); color: var(--dark-green); background: #eef4ea; font-weight: 700; }
+    .gym-routine { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
+    .gym-routine:last-child { border-bottom: 0; }
+    .gym-muscle-row { display: grid; grid-template-columns: 90px 1fr 30px; gap: 0.5rem; align-items: center; font-size: 0.8rem; margin-bottom: 0.3rem; }
+    .gym-muscle-row .bar { height: 8px; background: var(--cream-dark); border-radius: 999px; overflow: hidden; }
+    .gym-muscle-row .bar > div { height: 100%; background: var(--sage); }
+    [data-theme="dark"] .gym-badge.earned { background: #1f2d22; }
     [data-theme="dark"] .gym-timer { background: #3c7036; }
   </style>
 </head>
@@ -74,6 +87,7 @@
     <div class="gym-tabs" id="gymTabs">
       <button type="button" class="gym-tab active" data-tab="library">التمارين</button>
       <button type="button" class="gym-tab" data-tab="history">الحصص</button>
+      <button type="button" class="gym-tab" data-tab="progress">التقدم</button>
     </div>
 
     <div class="gym-grid2">
@@ -83,6 +97,7 @@
       <div>
         <div class="gym-tabpanel active" id="tab-library"><section class="gym-card" id="libraryCard"></section></div>
         <div class="gym-tabpanel" id="tab-history"><section class="gym-card" id="historyCard"></section></div>
+        <div class="gym-tabpanel" id="tab-progress"><section class="gym-card" id="progressCard"></section></div>
       </div>
     </div>
 
@@ -116,7 +131,7 @@
           session: 'Current session', emptySession: 'No exercise yet. Pick one in the library.', addSet: 'Add set', finish: 'Finish session', cancel: 'Cancel',
           reps: 'reps', kg: 'kg', rest: 'Rest', library: 'Exercises', search: 'Search an exercise…', all: 'All', add: 'Add',
           history: 'Workout history', emptyHistory: 'No saved session yet.', delete: 'Delete', sets: 'sets', confirmDelete: 'Delete this session?',
-          exportData: 'Export my data', importData: 'Import', imported: 'Data imported.', noProfile: 'Create a profile to keep your workouts.',
+          exportData: 'Export my data', importData: 'Import', imported: 'Data imported.', noProfile: 'Create a profile to keep your workouts.', progress: 'Progress', routines: 'My routines', weeklyVolume: 'Weekly volume (kg)', bodyWeight: 'Body weight (kg)', musclesTrained: 'Muscles trained', badges: 'Badges', noData: 'Not enough data yet.', saveRoutine: 'Save as routine', startRoutine: 'Start', routineName: 'Routine name', noRoutines: 'No saved routine yet.',
           saved: 'Saved.', muscles: { chest: 'Chest', back: 'Back', legs: 'Legs', shoulders: 'Shoulders', arms: 'Arms', core: 'Core', cardio: 'Cardio' },
           ex: {
             squat: 'Bodyweight squat', lunge: 'Lunge', glute: 'Glute bridge', calf: 'Calf raise', wall: 'Wall sit',
@@ -134,7 +149,7 @@
           session: 'Séance en cours', emptySession: "Aucun exercice pour l'instant. Choisis-en un dans la bibliothèque.", addSet: 'Ajouter une série', finish: 'Terminer la séance', cancel: 'Annuler',
           reps: 'réps', kg: 'kg', rest: 'Repos', library: 'Exercices', search: 'Chercher un exercice…', all: 'Tous', add: 'Ajouter',
           history: 'Historique des séances', emptyHistory: 'Aucune séance enregistrée.', delete: 'Supprimer', sets: 'séries', confirmDelete: 'Supprimer cette séance ?',
-          exportData: 'Exporter mes données', importData: 'Importer', imported: 'Données importées.', noProfile: 'Crée un profil pour garder tes séances.',
+          exportData: 'Exporter mes données', importData: 'Importer', imported: 'Données importées.', noProfile: 'Crée un profil pour garder tes séances.', progress: 'Progression', routines: 'Mes programmes', weeklyVolume: 'Volume par semaine (kg)', bodyWeight: 'Poids du corps (kg)', musclesTrained: 'Muscles travaillés', badges: 'Badges', noData: 'Pas encore assez de données.', saveRoutine: 'Enregistrer comme programme', startRoutine: 'Démarrer', routineName: 'Nom du programme', noRoutines: 'Aucun programme enregistré.',
           saved: 'Enregistré.', muscles: { chest: 'Pectoraux', back: 'Dos', legs: 'Jambes', shoulders: 'Épaules', arms: 'Bras', core: 'Gainage', cardio: 'Cardio' },
           ex: {
             squat: 'Squat au poids du corps', lunge: 'Fente', glute: 'Pont fessier', calf: 'Mollets', wall: 'Chaise contre le mur',
@@ -152,7 +167,7 @@
           session: 'الحصة الحالية', emptySession: 'لا يوجد تمرين بعد. اختر تمرينا من المكتبة.', addSet: 'أضف مجموعة', finish: 'إنهاء الحصة', cancel: 'إلغاء',
           reps: 'تكرار', kg: 'كغ', rest: 'راحة', library: 'التمارين', search: 'ابحث عن تمرين…', all: 'الكل', add: 'أضف',
           history: 'سجل الحصص', emptyHistory: 'لا توجد حصة محفوظة بعد.', delete: 'حذف', sets: 'مجموعات', confirmDelete: 'حذف هذه الحصة؟',
-          exportData: 'تصدير بياناتي', importData: 'استيراد', imported: 'تم استيراد البيانات.', noProfile: 'أنشئ ملفا لحفظ تمارينك.',
+          exportData: 'تصدير بياناتي', importData: 'استيراد', imported: 'تم استيراد البيانات.', noProfile: 'أنشئ ملفا لحفظ تمارينك.', progress: 'التقدم', routines: 'برامجي', weeklyVolume: 'الحجم الأسبوعي (كغ)', bodyWeight: 'وزن الجسم (كغ)', musclesTrained: 'العضلات المتدربة', badges: 'الشارات', noData: 'لا توجد بيانات كافية بعد.', saveRoutine: 'حفظ كبرنامج', startRoutine: 'ابدأ', routineName: 'اسم البرنامج', noRoutines: 'لا يوجد برنامج محفوظ.',
           saved: 'تم الحفظ.', muscles: { chest: 'الصدر', back: 'الظهر', legs: 'الأرجل', shoulders: 'الأكتاف', arms: 'الذراعان', core: 'الجذع', cardio: 'كارديو' },
           ex: {
             squat: 'قرفصاء بوزن الجسم', lunge: 'طعنة (لانج)', glute: 'جسر المؤخرة', calf: 'رفع السمانة', wall: 'الجلوس على الحائط',
@@ -285,6 +300,7 @@
           createdAt: profile ? profile.createdAt : new Date().toISOString()
         };
         write(PROFILE_KEY, profile);
+        trackWeight();
         document.getElementById('profileCard').removeAttribute('data-editing');
         renderAll();
       }
@@ -347,6 +363,7 @@
           (entries.length
             ? '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;">' +
                 '<button type="button" class="gym-btn gym-btn--primary" id="finishSession">' + esc(t('finish')) + '</button>' +
+                '<button type="button" class="gym-btn" id="saveRoutine">' + esc(t('saveRoutine')) + '</button>' +
                 '<button type="button" class="gym-btn gym-btn--danger" id="cancelSession">' + esc(t('cancel')) + '</button>' +
               '</div>'
             : '');
@@ -420,6 +437,98 @@
         restInterval = null; restSeconds = 0; syncTimer();
       });
 
+      // ---------------- weights, routines, progress
+      function weights() { return read('vantelyo-gym-weights', []); }
+      function routines() { return read('vantelyo-gym-routines', []); }
+
+      function trackWeight() {
+        if (!profile || !profile.weight) return;
+        var list = weights();
+        var day = today();
+        var last = list[list.length - 1];
+        if (last && last.d === day) last.w = profile.weight;
+        else list.push({ d: day, w: profile.weight });
+        write('vantelyo-gym-weights', list.slice(-120));
+      }
+
+      function bars(values, labels) {
+        var max = Math.max.apply(null, values.concat([1]));
+        return '<div class="gym-bars">' + values.map(function (value, i) {
+          return '<div class="gym-bar"><div style="height:' + Math.round((value / max) * 100) + '%" title="' + labels[i] + '"></div><span>' + labels[i] + '</span></div>';
+        }).join('') + '</div>';
+      }
+
+      function lineChart(values, height) {
+        if (values.length < 2) return '<p class="gym-empty">' + esc(t('noData')) + '</p>';
+        var min = Math.min.apply(null, values);
+        var max = Math.max.apply(null, values);
+        var range = max - min || 1;
+        var w = 280;
+        var h = height || 50;
+        var step = (w - 4) / (values.length - 1);
+        var points = values.map(function (v, i) {
+          return (2 + i * step).toFixed(1) + ',' + (h - 2 - ((v - min) / range) * (h - 4)).toFixed(1);
+        }).join(' ');
+        return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" preserveAspectRatio="none"><polyline points="' + points + '" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
+          '<div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>' + min + ' kg</span><span>' + max + ' kg</span></div>';
+      }
+
+      var BADGES = [
+        { icon: '🥇', test: function (st) { return st.sessions >= 1; }, en: 'First session', fr: 'Première séance', ar: 'أول حصة' },
+        { icon: '🔥', test: function (st) { return st.sessions >= 5; }, en: '5 sessions', fr: '5 séances', ar: '5 حصص' },
+        { icon: '💪', test: function (st) { return st.sessions >= 10; }, en: '10 sessions', fr: '10 séances', ar: '10 حصص' },
+        { icon: '📅', test: function (st) { return st.streak >= 7; }, en: '7-day streak', fr: '7 jours de suite', ar: '7 أيام متتالية' },
+        { icon: '🏋️', test: function (st) { return st.volume >= 10000; }, en: '10 t lifted', fr: '10 t soulevées', ar: '10 أطنان' },
+        { icon: '🚀', test: function (st) { return st.volume >= 100000; }, en: '100 t lifted', fr: '100 t soulevées', ar: '100 طن' }
+      ];
+
+      function renderProgress() {
+        var el = document.getElementById('progressCard');
+        if (!el) return;
+        var st = stats();
+        var weeks = {};
+        history.forEach(function (h) {
+          var d = new Date(h.date);
+          var monday = new Date(d);
+          monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+          var key = monday.toISOString().slice(5, 10);
+          weeks[key] = (weeks[key] || 0) + (h.volume || 0);
+        });
+        var weekKeys = Object.keys(weeks).sort().slice(-8);
+        var muscleCounts = {};
+        history.forEach(function (h) {
+          (h.entries || []).forEach(function (entry) {
+            var ex = EXERCISES.find(function (x) { return x.id === entry.exId; });
+            if (!ex) return;
+            var done = entry.sets.filter(function (set) { return set.done; }).length;
+            muscleCounts[ex.muscle] = (muscleCounts[ex.muscle] || 0) + done;
+          });
+        });
+        var muscleMax = Math.max.apply(null, Object.keys(muscleCounts).map(function (m) { return muscleCounts[m]; }).concat([1]));
+        var weightValues = weights().map(function (entry) { return entry.w; });
+
+        el.innerHTML =
+          '<h2>' + esc(t('progress')) + '</h2>' +
+          '<h3 style="font-size:.9rem;margin:.6rem 0 .2rem;">' + esc(t('weeklyVolume')) + '</h3>' +
+          (weekKeys.length ? bars(weekKeys.map(function (k) { return weeks[k]; }), weekKeys) : '<p class="gym-empty">' + esc(t('noData')) + '</p>') +
+          '<h3 style="font-size:.9rem;margin:1rem 0 .2rem;">' + esc(t('bodyWeight')) + '</h3>' + lineChart(weightValues) +
+          '<h3 style="font-size:.9rem;margin:1rem 0 .4rem;">' + esc(t('musclesTrained')) + '</h3>' +
+          (Object.keys(muscleCounts).length ? Object.keys(muscleCounts).map(function (m) {
+            return '<div class="gym-muscle-row"><span>' + esc(muscleName(m)) + '</span><span class="bar"><div style="width:' + Math.round(muscleCounts[m] / muscleMax * 100) + '%"></div></span><span>' + muscleCounts[m] + '</span></div>';
+          }).join('') : '<p class="gym-empty">' + esc(t('noData')) + '</p>') +
+          '<h3 style="font-size:.9rem;margin:1rem 0 .4rem;">' + esc(t('badges')) + '</h3>' +
+          '<div class="gym-badges">' + BADGES.map(function (badge) {
+            var earned = badge.test(st);
+            return '<span class="gym-badge' + (earned ? ' earned' : '') + '">' + badge.icon + ' ' + esc(badge[lang()] || badge.en) + '</span>';
+          }).join('') + '</div>' +
+          '<h3 style="font-size:.9rem;margin:1rem 0 .4rem;">' + esc(t('routines')) + '</h3>' +
+          (routines().length ? routines().map(function (routine) {
+            return '<div class="gym-routine"><span><strong>' + esc(routine.name) + '</strong> · ' + routine.entries.length + '</span>' +
+              '<span><button type="button" class="gym-btn" data-start-routine="' + esc(routine.id) + '">' + esc(t('startRoutine')) + '</button> ' +
+              '<button type="button" class="gym-btn gym-btn--danger" data-del-routine="' + esc(routine.id) + '">' + esc(t('delete')) + '</button></span></div>';
+          }).join('') : '<p class="gym-empty">' + esc(t('noRoutines')) + '</p>');
+      }
+
       // ---------------- orchestration
       function renderAll() {
         renderProfile();
@@ -427,6 +536,7 @@
         renderSession();
         renderLibrary();
         renderHistory();
+        renderProgress();
       }
 
       function saveSession() { write(SESSION_KEY, session); }
@@ -445,6 +555,39 @@
           a.click();
           URL.revokeObjectURL(a.href);
           return;
+        }
+        var startRoutine = target.closest('[data-start-routine]');
+        if (startRoutine) {
+          var routine = routines().find(function (r) { return r.id === startRoutine.getAttribute('data-start-routine'); });
+          if (!routine) return;
+          if (session.entries.length && !window.confirm(lang() === 'ar' ? 'استبدال الحصة الحالية؟' : lang() === 'fr' ? 'Remplacer la séance en cours ?' : 'Replace the current session?')) return;
+          session = {
+            startedAt: new Date().toISOString(),
+            entries: routine.entries.map(function (entry) {
+              return { exId: entry.exId, sets: entry.sets.map(function (set) { return { reps: set.reps, weight: set.weight, done: false }; }) };
+            })
+          };
+          saveSession(); renderSession(); return;
+        }
+        var delRoutine = target.closest('[data-del-routine]');
+        if (delRoutine) {
+          write('vantelyo-gym-routines', routines().filter(function (r) { return r.id !== delRoutine.getAttribute('data-del-routine'); }));
+          renderProgress(); return;
+        }
+        if (target.id === 'saveRoutine') {
+          if (!session.entries.length) return;
+          var routineName = window.prompt(t('routineName'), '');
+          if (!routineName) return;
+          var routineList = routines();
+          routineList.push({
+            id: String(Date.now()),
+            name: routineName.trim(),
+            entries: session.entries.map(function (entry) {
+              return { exId: entry.exId, sets: entry.sets.map(function (set) { return { reps: set.reps, weight: set.weight }; }) };
+            })
+          });
+          write('vantelyo-gym-routines', routineList);
+          renderProgress(); return;
         }
         var addEx = target.closest('[data-add-ex]');
         if (addEx) {

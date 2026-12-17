@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var mainScript = document.querySelector('script[src*="main.js"]');
   if (!mainScript) return;
   var base = mainScript.getAttribute('src').replace(/main\.js(\?.*)?$/, '');
-  ['dates.js?v=1', 'prayer.js?v=1', 'header-widgets.js?v=14'].forEach(function (name) {
+  ['dates.js?v=1', 'prayer.js?v=1', 'header-widgets.js?v=15'].forEach(function (name) {
     if (document.querySelector('script[src*="' + name.split('?')[0] + '"]')) return;
     var script = document.createElement('script');
     script.src = base + name;

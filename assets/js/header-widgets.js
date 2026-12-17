@@ -634,5 +634,5 @@
 
   initSearch();
 
-  window.VantelyoHeader = { prayerTimes: prayerTimes };
+  window.VantelyoHeader = { openPanel: openPanel };
 })();
