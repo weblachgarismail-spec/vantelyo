@@ -1385,7 +1385,7 @@
       "readTime": "7 min",
       "date": "2026-12-17",
       "updated": "2026-12-17",
-      "status": "draft",
+      "status": "published",
       "static": true,
       "alternates": [
         {
@@ -1399,7 +1399,8 @@
       "sources": [
         "https://buffer.com/resources/ai-marketing-tools/"
       ],
-      "translationRequests": []
+      "translationRequests": [],
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "1797467028268",
