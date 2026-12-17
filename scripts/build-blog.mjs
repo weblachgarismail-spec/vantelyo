@@ -73,7 +73,7 @@ function rep(html, re, replacement, label) {
   return html.replace(re, repl);
 }
 
-function patch(file, post) {
+function patch(file, post, allPosts = []) {
   const eol = eolOf(read(file));
   let html = normalizeEol(read(file), eol);
   const base = path.basename(file);
@@ -112,13 +112,19 @@ function patch(file, post) {
   const altStart = html.lastIndexOf('\n', altStartRaw) + 1;
   const altEnd = html.lastIndexOf('\n', altEndRaw) + 1;
   const alternates = Array.isArray(post.alternates) ? post.alternates : [];
+  // An alternate can be a dynamic article (post.html?slug=) with no static file.
+  const relUrl = (slug) => {
+    const alt = allPosts.find((p) => p.slug === slug);
+    return alt && alt.static === true ? `${slug}.html` : `post.html?slug=${encodeURIComponent(slug)}`;
+  };
+  const absUrl = (slug) => `${SITE}/blog/${relUrl(slug)}`;
   const enPost = alternates.find((a) => a.lang === 'en');
   const xDefaultSlug = enPost ? enPost.slug : post.slug;
   const altLines = alternates.map(
-    (a) => `<link rel="alternate" hreflang="${a.lang}" href="${fileUrl(a.slug)}">`
+    (a) => `<link rel="alternate" hreflang="${a.lang}" href="${absUrl(a.slug)}">`
   );
   altLines.push(`<link rel="alternate" hreflang="${post.lang}" href="${fileUrl(post.slug)}">`);
-  altLines.push(`<link rel="alternate" hreflang="x-default" href="${fileUrl(xDefaultSlug)}">`);
+  altLines.push(`<link rel="alternate" hreflang="x-default" href="${absUrl(xDefaultSlug)}">`);
   const block = altLines.map((l) => `  ${l}`).join('\n') + '\n';
   html = html.slice(0, altStart) + block + html.slice(altEnd);
 
@@ -179,7 +185,7 @@ function patch(file, post) {
   // --- lang-alt anchors ---
   const altLabels = { en: 'Read in English →', fr: 'Lire en français →', ar: 'اقرأ بالعربية →' };
   const altLinks = alternates
-    .map((a) => `<a class="lang-alt" href="${a.slug}.html">${altLabels[a.lang] || a.slug}</a>`)
+    .map((a) => `<a class="lang-alt" href="${relUrl(a.slug)}">${altLabels[a.lang] || a.slug}</a>`)
     .join(' ');
   html = html.replace(
     /<a class="lang-alt"[^>]*>[\s\S]*?<\/a>(\s*<a class="lang-alt"[^>]*>[\s\S]*?<\/a>)*/,
@@ -198,7 +204,7 @@ function patch(file, post) {
 
   // --- altMap (browser lang-button navigation) ---
   const altMap = {};
-  for (const a of alternates) altMap[a.lang] = `${a.slug}.html`;
+  for (const a of alternates) altMap[a.lang] = relUrl(a.slug);
   const altMapRe = /var altMap = \{[^}]*\};/;
   if (altMapRe.test(html)) {
     html = html.replace(altMapRe, `var altMap = ${JSON.stringify(altMap)};`);
@@ -224,7 +230,7 @@ function main() {
       continue;
     }
     const original = read(src);
-    const patched = patch(src, post);
+    const patched = patch(src, post, posts);
 
     if (CHECK) {
       const changed = patched !== original;
