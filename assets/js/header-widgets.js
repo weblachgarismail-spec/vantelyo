@@ -468,14 +468,14 @@
     }
 
     var brandEl = nav.querySelector('.nav-brand');
-    var stripEl = nav.querySelector('.info-strip');
-    if (brandEl && stripEl && !nav.querySelector('.nav-start')) {
+    if (brandEl && !nav.querySelector('.nav-start')) {
       var start = document.createElement('div');
       start.className = 'nav-start';
       nav.insertBefore(start, brandEl);
       start.appendChild(brandEl);
-      start.appendChild(stripEl);
     }
+    var searchEl = nav.querySelector('.nav-search');
+    if (searchEl) searchEl.classList.add('nav-search--icon');
 
     renderLabels();
   }

@@ -1723,3 +1723,13 @@ body.search-open { overflow: hidden; }
 .search-empty { color: var(--text-muted); }
 [data-theme="dark"] .search-overlay { background: #0e1310; }
 @media (min-width: 981px) { .nav-search { flex: 0 0 320px; max-width: 420px; min-width: 200px; } }
+
+/* --- Search as a single icon button; info strip on the left next to the selects --- */
+.nav-search--icon { flex: 0 0 auto; min-width: 0; max-width: none; padding: 0.35rem 0.6rem; }
+.nav-search--icon input { display: none; }
+@media (min-width: 981px) {
+  html[dir="rtl"] .nav-search { order: 7; }
+  html[dir="rtl"] .nav-selects { order: 8; }
+  html[dir="rtl"] .info-strip { order: 9; }
+  html[dir="ltr"] .nav-search { order: -1; }
+}
