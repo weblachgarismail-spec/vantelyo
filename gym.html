@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدربك الرياضي — فانتليو</title>
+  <meta name="description" content="مدرّب رياضي مجاني: أنشئ ملفك، تتبّع تمارينك ومجموعاتك، احفظ حصصك وانظر تقدمك. بياناتك تبقى على جهازك. Free gym coach and workout tracker in English, French and Arabic.">
+  <link rel="canonical" href="https://vantelyo.online/gym.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=30">
+  <script src="assets/js/i18n.js?v=13" defer></script>
+  <script src="assets/js/main.js?v=22" defer></script>
+  <style>
+    .gym-main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
+    .gym-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1rem 0; border-bottom: 1px solid var(--border); }
+    .gym-tab { border: 0; background: none; font: inherit; font-weight: 600; color: var(--text-muted); padding: 0.6rem 0.9rem; cursor: pointer; border-bottom: 2px solid transparent; }
+    .gym-tab.active { color: var(--dark-green); border-bottom-color: var(--dark-green); }
+    .gym-tabpanel { display: none; }
+    .gym-tabpanel.active { display: block; }
+    .gym-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+    .gym-card h2 { color: var(--dark-green); font-size: 1.05rem; margin: 0 0 0.8rem; }
+    .gym-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 800px) { .gym-grid2 { grid-template-columns: 1fr; } }
+    .gym-field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
+    .gym-field input, .gym-field select { padding: 0.55rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: var(--cream); color: var(--text); }
+    .gym-form-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .gym-form-row > .gym-field { flex: 1 1 120px; }
+    .gym-btn { border: 1px solid var(--border); background: var(--white); color: var(--text); border-radius: 8px; padding: 0.5rem 0.9rem; font: inherit; font-size: 0.88rem; cursor: pointer; }
+    .gym-btn:hover { border-color: var(--dark-green); }
+    .gym-btn--primary { background: var(--dark-green); color: #fff; border-color: var(--dark-green); }
+    .gym-btn--primary:hover { background: var(--sage-dark); }
+    .gym-btn--danger { color: #c0392b; border-color: #f5b7b1; }
+    .gym-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+    .gym-stat { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.8rem; text-align: center; }
+    .gym-stat strong { display: block; font-size: 1.3rem; color: var(--dark-green); }
+    .gym-stat span { font-size: 0.75rem; color: var(--text-muted); }
+    .gym-ex { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+    .gym-ex:last-child { border-bottom: 0; }
+    .gym-muscle { font-size: 0.7rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.45rem; }
+    .gym-set { display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0; flex-wrap: wrap; }
+    .gym-set input { width: 70px; padding: 0.35rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 0.85rem; background: var(--cream); color: var(--text); }
+    .gym-set .done { color: #2e8b57; font-weight: 700; }
+    .gym-set-num { width: 1.6rem; color: var(--text-muted); font-size: 0.8rem; }
+    .gym-session-ex { border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.7rem; margin-bottom: 0.6rem; }
+    .gym-session-ex h3 { margin: 0 0 0.3rem; font-size: 0.95rem; color: var(--dark-green); }
+    .gym-timer { position: sticky; bottom: 1rem; float: left; background: var(--dark-green); color: #fff; border-radius: 999px; padding: 0.55rem 1rem; font-weight: 700; display: none; align-items: center; gap: 0.6rem; z-index: 50; box-shadow: var(--shadow); }
+    .gym-timer.show { display: inline-flex; }
+    .gym-timer button { border: 0; background: rgba(255,255,255,0.2); color: #fff; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; }
+    .gym-empty { color: var(--text-muted); font-size: 0.9rem; padding: 0.5rem 0; }
+    .gym-history-item { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+    .gym-history-item:last-child { border-bottom: 0; }
+    [data-theme="dark"] .gym-timer { background: #3c7036; }
+  </style>
+</head>
+<body class="prayer-page">
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand"><a href="index.html">Vantelyo</a></div>
+        <a class="btn btn-outline" href="index.html" style="padding:0.5rem 1rem;font-size:0.9rem;">← الرئيسية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gym-main">
+    <h1 class="market-title" id="gymTitle">مدربك الرياضي</h1>
+
+    <section id="profileCard"></section>
+    <div class="gym-stats" id="statsRow"></div>
+
+    <div class="gym-tabs" id="gymTabs">
+      <button type="button" class="gym-tab active" data-tab="library">التمارين</button>
+      <button type="button" class="gym-tab" data-tab="history">الحصص</button>
+    </div>
+
+    <div class="gym-grid2">
+      <div>
+        <section class="gym-card" id="sessionCard"></section>
+      </div>
+      <div>
+        <div class="gym-tabpanel active" id="tab-library"><section class="gym-card" id="libraryCard"></section></div>
+        <div class="gym-tabpanel" id="tab-history"><section class="gym-card" id="historyCard"></section></div>
+      </div>
+    </div>
+
+    <div class="gym-timer" id="restTimer">
+      <span id="restValue">90</span>
+      <button type="button" id="restAdd" aria-label="+15s">+15</button>
+      <button type="button" id="restStop" aria-label="stop">✕</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 Vantelyo. All rights reserved.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var PROFILE_KEY = 'vantelyo-gym-profile';
+      var HISTORY_KEY = 'vantelyo-gym-history';
+      var SESSION_KEY = 'vantelyo-gym-session';
+      var REST_KEY = 'vantelyo-gym-rest';
+
+      var TXT = {
+        en: {
+          title: 'Your Gym Coach', createProfile: 'Create your local profile', name: 'Your name', goal: 'Goal',
+          lose: 'Lose weight', maintain: 'Stay fit', gain: 'Build muscle', weight: 'Weight (kg)', height: 'Height (cm)',
+          save: 'Save', edit: 'Edit', hello: 'Hello', sessions: 'Sessions', volume: 'Total volume (kg)', streak: 'Streak (days)', week: 'This week',
+          session: 'Current session', emptySession: 'No exercise yet. Pick one in the library.', addSet: 'Add set', finish: 'Finish session', cancel: 'Cancel',
+          reps: 'reps', kg: 'kg', rest: 'Rest', library: 'Exercises', search: 'Search an exercise…', all: 'All', add: 'Add',
+          history: 'Workout history', emptyHistory: 'No saved session yet.', delete: 'Delete', sets: 'sets', confirmDelete: 'Delete this session?',
+          exportData: 'Export my data', importData: 'Import', imported: 'Data imported.', noProfile: 'Create a profile to keep your workouts.',
+          saved: 'Saved.', muscles: { chest: 'Chest', back: 'Back', legs: 'Legs', shoulders: 'Shoulders', arms: 'Arms', core: 'Core', cardio: 'Cardio' },
+          ex: {
+            squat: 'Bodyweight squat', lunge: 'Lunge', glute: 'Glute bridge', calf: 'Calf raise', wall: 'Wall sit',
+            pushup: 'Push-up', incline: 'Incline push-up', dip: 'Triceps dip',
+            pullup: 'Pull-up', row: 'Bent-over row', superman: 'Superman',
+            press: 'Overhead press', lateral: 'Lateral raise', curl: 'Biceps curl',
+            plank: 'Plank', crunch: 'Crunch', twist: 'Russian twist', deadbug: 'Dead bug',
+            jumping: 'Jumping jacks', burpee: 'Burpee', rope: 'Jump rope'
+          }
+        },
+        fr: {
+          title: 'Ton coach sportif', createProfile: 'Crée ton profil local', name: 'Ton prénom', goal: 'Objectif',
+          lose: 'Perdre du poids', maintain: 'Rester en forme', gain: 'Prendre du muscle', weight: 'Poids (kg)', height: 'Taille (cm)',
+          save: 'Enregistrer', edit: 'Modifier', hello: 'Bonjour', sessions: 'Séances', volume: 'Volume total (kg)', streak: 'Série (jours)', week: 'Cette semaine',
+          session: 'Séance en cours', emptySession: "Aucun exercice pour l'instant. Choisis-en un dans la bibliothèque.", addSet: 'Ajouter une série', finish: 'Terminer la séance', cancel: 'Annuler',
+          reps: 'réps', kg: 'kg', rest: 'Repos', library: 'Exercices', search: 'Chercher un exercice…', all: 'Tous', add: 'Ajouter',
+          history: 'Historique des séances', emptyHistory: 'Aucune séance enregistrée.', delete: 'Supprimer', sets: 'séries', confirmDelete: 'Supprimer cette séance ?',
+          exportData: 'Exporter mes données', importData: 'Importer', imported: 'Données importées.', noProfile: 'Crée un profil pour garder tes séances.',
+          saved: 'Enregistré.', muscles: { chest: 'Pectoraux', back: 'Dos', legs: 'Jambes', shoulders: 'Épaules', arms: 'Bras', core: 'Gainage', cardio: 'Cardio' },
+          ex: {
+            squat: 'Squat au poids du corps', lunge: 'Fente', glute: 'Pont fessier', calf: 'Mollets', wall: 'Chaise contre le mur',
+            pushup: 'Pompes', incline: 'Pompes inclinées', dip: 'Dips triceps',
+            pullup: 'Tractions', row: 'Tirage penché', superman: 'Superman',
+            press: 'Développé militaire', lateral: 'Élévations latérales', curl: 'Curl biceps',
+            plank: 'Gainage (planche)', crunch: 'Crunch', twist: 'Russian twist', deadbug: 'Dead bug',
+            jumping: 'Jumping jacks', burpee: 'Burpees', rope: 'Corde à sauter'
+          }
+        },
+        ar: {
+          title: 'مدربك الرياضي', createProfile: 'أنشئ ملفك المحلي', name: 'اسمك', goal: 'هدفك',
+          lose: 'خسارة الوزن', maintain: 'البقاء في لياقة', gain: 'بناء العضلات', weight: 'الوزن (كغ)', height: 'الطول (سم)',
+          save: 'حفظ', edit: 'تعديل', hello: 'مرحبا', sessions: 'الحصص', volume: 'الحجم الإجمالي (كغ)', streak: 'السلسلة (أيام)', week: 'هذا الأسبوع',
+          session: 'الحصة الحالية', emptySession: 'لا يوجد تمرين بعد. اختر تمرينا من المكتبة.', addSet: 'أضف مجموعة', finish: 'إنهاء الحصة', cancel: 'إلغاء',
+          reps: 'تكرار', kg: 'كغ', rest: 'راحة', library: 'التمارين', search: 'ابحث عن تمرين…', all: 'الكل', add: 'أضف',
+          history: 'سجل الحصص', emptyHistory: 'لا توجد حصة محفوظة بعد.', delete: 'حذف', sets: 'مجموعات', confirmDelete: 'حذف هذه الحصة؟',
+          exportData: 'تصدير بياناتي', importData: 'استيراد', imported: 'تم استيراد البيانات.', noProfile: 'أنشئ ملفا لحفظ تمارينك.',
+          saved: 'تم الحفظ.', muscles: { chest: 'الصدر', back: 'الظهر', legs: 'الأرجل', shoulders: 'الأكتاف', arms: 'الذراعان', core: 'الجذع', cardio: 'كارديو' },
+          ex: {
+            squat: 'قرفصاء بوزن الجسم', lunge: 'طعنة (لانج)', glute: 'جسر المؤخرة', calf: 'رفع السمانة', wall: 'الجلوس على الحائط',
+            pushup: 'تمرين الضغط', incline: 'ضغط مائل', dip: 'ترايسبس على الكرسي',
+            pullup: 'العقلة', row: 'سحب منحني', superman: 'سوبرمان',
+            press: 'ضغط الكتف', lateral: 'رفرفة جانبية', curl: 'بايسبس بالدمبل',
+            plank: 'بلانك', crunch: 'كرانش', twist: 'لف الجذع', deadbug: 'ديد باغ',
+            jumping: 'جامبينغ جاك', burpee: 'بيربي', rope: 'نط الحبل'
+          }
+        }
+      };
+
+      var EXERCISES = [
+        { id: 'squat', muscle: 'legs' }, { id: 'lunge', muscle: 'legs' }, { id: 'glute', muscle: 'legs' },
+        { id: 'calf', muscle: 'legs' }, { id: 'wall', muscle: 'legs' },
+        { id: 'pushup', muscle: 'chest' }, { id: 'incline', muscle: 'chest' }, { id: 'dip', muscle: 'arms' },
+        { id: 'pullup', muscle: 'back' }, { id: 'row', muscle: 'back' }, { id: 'superman', muscle: 'back' },
+        { id: 'press', muscle: 'shoulders' }, { id: 'lateral', muscle: 'shoulders' }, { id: 'curl', muscle: 'arms' },
+        { id: 'plank', muscle: 'core' }, { id: 'crunch', muscle: 'core' }, { id: 'twist', muscle: 'core' }, { id: 'deadbug', muscle: 'core' },
+        { id: 'jumping', muscle: 'cardio' }, { id: 'burpee', muscle: 'cardio' }, { id: 'rope', muscle: 'cardio' }
+      ];
+      var MUSCLES = ['chest', 'back', 'legs', 'shoulders', 'arms', 'core', 'cardio'];
+
+      function lang() {
+        try { if (typeof getLang === 'function') return getLang(); } catch (e) {}
+        return 'ar';
+      }
+      function t(key) {
+        var map = TXT[lang()] || TXT.en;
+        return map[key] || TXT.en[key] || key;
+      }
+      function exName(id) {
+        var map = TXT[lang()] || TXT.en;
+        return (map.ex && map.ex[id]) || (TXT.en.ex && TXT.en.ex[id]) || id;
+      }
+      function muscleName(m) {
+        var map = TXT[lang()] || TXT.en;
+        return (map.muscles && map.muscles[m]) || m;
+      }
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function read(key, fallback) {
+        try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+      }
+      function write(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+      function today() { return new Date().toISOString().slice(0, 10); }
+
+      var profile = read(PROFILE_KEY, null);
+      var history = read(HISTORY_KEY, []);
+      var session = read(SESSION_KEY, null) || { startedAt: null, entries: [] };
+      var libraryFilter = 'all';
+      var librarySearch = '';
+
+      // ---------------- profile
+      function renderProfile() {
+        var el = document.getElementById('profileCard');
+        var editing = !profile || el.getAttribute('data-editing') === '1';
+        if (!editing) {
+          el.innerHTML = '<div class="gym-card"><h2>' + esc(t('hello')) + ', ' + esc(profile.name) + '</h2>' +
+            '<p style="margin:0 0 .6rem;color:var(--text-muted);font-size:.9rem;">' +
+            esc(t('goal')) + ': ' + esc(t(profile.goal) || profile.goal) +
+            (profile.weight ? ' · ' + esc(profile.weight) + ' kg' : '') +
+            (profile.height ? ' · ' + esc(profile.height) + ' cm' : '') + '</p>' +
+            '<button type="button" class="gym-btn" data-edit-profile="1">' + esc(t('edit')) + '</button>' +
+            ' <button type="button" class="gym-btn" id="exportBtn">' + esc(t('exportData')) + '</button>' +
+            ' <label class="gym-btn" style="display:inline-block;">' + esc(t('importData')) + '<input type="file" id="importInput" accept="application/json" hidden></label>' +
+            '</div>';
+          return;
+        }
+        el.innerHTML = '<div class="gym-card"><h2>' + esc(t('createProfile')) + '</h2>' +
+          '<div class="gym-form-row">' +
+            '<div class="gym-field">' + esc(t('name')) + '<input id="pName" value="' + esc(profile ? profile.name : '') + '"></div>' +
+            '<div class="gym-field">' + esc(t('goal')) + '<select id="pGoal">' +
+              ['lose', 'maintain', 'gain'].map(function (g) { return '<option value="' + g + '"' + (profile && profile.goal === g ? ' selected' : '') + '>' + esc(t(g)) + '</option>'; }).join('') +
+            '</select></div>' +
+            '<div class="gym-field">' + esc(t('weight')) + '<input id="pWeight" type="number" min="0" step="0.1" value="' + (profile && profile.weight ? profile.weight : '') + '"></div>' +
+            '<div class="gym-field">' + esc(t('height')) + '<input id="pHeight" type="number" min="0" step="1" value="' + (profile && profile.height ? profile.height : '') + '"></div>' +
+          '</div>' +
+          '<button type="button" class="gym-btn gym-btn--primary" id="saveProfile">' + esc(t('save')) + '</button>' +
+          '</div>';
+      }
+
+      function saveProfile() {
+        var name = document.getElementById('pName').value.trim();
+        if (!name) return;
+        profile = {
+          name: name,
+          goal: document.getElementById('pGoal').value,
+          weight: Number(document.getElementById('pWeight').value || 0),
+          height: Number(document.getElementById('pHeight').value || 0),
+          createdAt: profile ? profile.createdAt : new Date().toISOString()
+        };
+        write(PROFILE_KEY, profile);
+        document.getElementById('profileCard').removeAttribute('data-editing');
+        renderAll();
+      }
+
+      // ---------------- stats
+      function stats() {
+        var totalVolume = 0;
+        history.forEach(function (h) { totalVolume += h.volume || 0; });
+        var days = {};
+        history.forEach(function (h) { days[String(h.date).slice(0, 10)] = 1; });
+        var streak = 0;
+        var cursor = new Date();
+        while (days[cursor.toISOString().slice(0, 10)]) {
+          streak += 1;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        var weekStart = new Date();
+        weekStart.setDate(weekStart.getDate() - 7);
+        var week = history.filter(function (h) { return new Date(h.date) >= weekStart; }).length;
+        return { sessions: history.length, volume: Math.round(totalVolume), streak: streak, week: week };
+      }
+
+      function renderStats() {
+        var s = stats();
+        document.getElementById('statsRow').innerHTML =
+          '<div class="gym-stat"><strong>' + s.sessions + '</strong><span>' + esc(t('sessions')) + '</span></div>' +
+          '<div class="gym-stat"><strong>' + s.volume + '</strong><span>' + esc(t('volume')) + '</span></div>' +
+          '<div class="gym-stat"><strong>' + s.streak + '</strong><span>' + esc(t('streak')) + '</span></div>' +
+          '<div class="gym-stat"><strong>' + s.week + '</strong><span>' + esc(t('week')) + '</span></div>';
+      }
+
+      // ---------------- session
+      function sessionVolume() {
+        var volume = 0;
+        session.entries.forEach(function (entry) {
+          entry.sets.forEach(function (set) { if (set.done) volume += (set.reps || 0) * (set.weight || 0); });
+        });
+        return volume;
+      }
+
+      function renderSession() {
+        var el = document.getElementById('sessionCard');
+        var entries = session.entries;
+        el.innerHTML = '<h2>' + esc(t('session')) + '</h2>' +
+          (entries.length ? entries.map(function (entry, exIndex) {
+            return '<div class="gym-session-ex"><h3>' + esc(exName(entry.exId)) + '</h3>' +
+              entry.sets.map(function (set, setIndex) {
+                return '<div class="gym-set">' +
+                  '<span class="gym-set-num">' + (setIndex + 1) + '</span>' +
+                  '<input type="number" min="0" value="' + (set.reps || '') + '" data-reps="' + exIndex + '-' + setIndex + '" aria-label="reps"> <span style="font-size:.8rem;">' + esc(t('reps')) + '</span>' +
+                  '<input type="number" min="0" step="0.5" value="' + (set.weight || '') + '" data-weight="' + exIndex + '-' + setIndex + '" aria-label="kg"> <span style="font-size:.8rem;">' + esc(t('kg')) + '</span>' +
+                  '<button type="button" class="gym-btn" data-done="' + exIndex + '-' + setIndex + '">' + (set.done ? '<span class="done">✓</span>' : '✓') + '</button>' +
+                  '<button type="button" class="gym-btn gym-btn--danger" data-remove-set="' + exIndex + '-' + setIndex + '">✕</button>' +
+                '</div>';
+              }).join('') +
+              '<button type="button" class="gym-btn" data-add-set="' + exIndex + '">+ ' + esc(t('addSet')) + '</button>' +
+            '</div>';
+          }).join('') : '<p class="gym-empty">' + esc(t('emptySession')) + '</p>') +
+          (entries.length
+            ? '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;">' +
+                '<button type="button" class="gym-btn gym-btn--primary" id="finishSession">' + esc(t('finish')) + '</button>' +
+                '<button type="button" class="gym-btn gym-btn--danger" id="cancelSession">' + esc(t('cancel')) + '</button>' +
+              '</div>'
+            : '');
+      }
+
+      // ---------------- library
+      function renderLibrary() {
+        var el = document.getElementById('libraryCard');
+        var items = EXERCISES.filter(function (ex) {
+          if (libraryFilter !== 'all' && ex.muscle !== libraryFilter) return false;
+          if (!librarySearch) return true;
+          var hay = (exName(ex.id) + ' ' + muscleName(ex.muscle)).toLowerCase();
+          return hay.indexOf(librarySearch) !== -1;
+        });
+        el.innerHTML = '<h2>' + esc(t('library')) + '</h2>' +
+          '<input type="search" id="libSearch" placeholder="' + esc(t('search')) + '" value="' + esc(librarySearch) + '" style="width:100%;padding:.5rem .65rem;border:1px solid var(--border);border-radius:8px;font:inherit;margin-bottom:.6rem;background:var(--cream);color:var(--text);">' +
+          '<div class="chip-row" style="margin-bottom:.6rem;">' +
+            '<button type="button" class="chip' + (libraryFilter === 'all' ? ' active' : '') + '" data-muscle="all">' + esc(t('all')) + '</button>' +
+            MUSCLES.map(function (m) {
+              return '<button type="button" class="chip' + (libraryFilter === m ? ' active' : '') + '" data-muscle="' + m + '">' + esc(muscleName(m)) + '</button>';
+            }).join('') +
+          '</div>' +
+          (items.length ? items.map(function (ex) {
+            return '<div class="gym-ex"><span>' + esc(exName(ex.id)) + ' <span class="gym-muscle">' + esc(muscleName(ex.muscle)) + '</span></span>' +
+              '<button type="button" class="gym-btn" data-add-ex="' + ex.id + '">+ ' + esc(t('add')) + '</button></div>';
+          }).join('') : '<p class="gym-empty">—</p>');
+      }
+
+      // ---------------- history
+      function renderHistory() {
+        var el = document.getElementById('historyCard');
+        var sorted = history.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        el.innerHTML = '<h2>' + esc(t('history')) + '</h2>' +
+          (sorted.length ? sorted.slice(0, 40).map(function (h) {
+            return '<div class="gym-history-item">' +
+              '<div><strong>' + esc(h.name || t('session')) + '</strong><br><small style="color:var(--text-muted);">' + esc(String(h.date).slice(0, 10)) + ' · ' + h.sets + ' ' + esc(t('sets')) + ' · ' + Math.round(h.volume) + ' kg</small></div>' +
+              '<button type="button" class="gym-btn gym-btn--danger" data-del-history="' + esc(h.id) + '">' + esc(t('delete')) + '</button>' +
+            '</div>';
+          }).join('') : '<p class="gym-empty">' + esc(t('emptyHistory')) + '</p>');
+      }
+
+      // ---------------- rest timer
+      var restSeconds = read(REST_KEY, 90);
+      var restInterval = null;
+
+      function syncTimer() {
+        var el = document.getElementById('restTimer');
+        document.getElementById('restValue').textContent = restSeconds + 's';
+        el.classList.toggle('show', restSeconds > 0 && restInterval !== null);
+      }
+      function startRest() {
+        restSeconds = read(REST_KEY, 90);
+        if (restInterval) clearInterval(restInterval);
+        restInterval = setInterval(function () {
+          restSeconds -= 1;
+          if (restSeconds <= 0) {
+            clearInterval(restInterval);
+            restInterval = null;
+            restSeconds = 0;
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          }
+          syncTimer();
+        }, 1000);
+        syncTimer();
+      }
+      document.getElementById('restAdd').addEventListener('click', function () { restSeconds += 15; syncTimer(); });
+      document.getElementById('restStop').addEventListener('click', function () {
+        if (restInterval) clearInterval(restInterval);
+        restInterval = null; restSeconds = 0; syncTimer();
+      });
+
+      // ---------------- orchestration
+      function renderAll() {
+        renderProfile();
+        renderStats();
+        renderSession();
+        renderLibrary();
+        renderHistory();
+      }
+
+      function saveSession() { write(SESSION_KEY, session); }
+
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        var edit = target.closest('[data-edit-profile]');
+        if (edit) { document.getElementById('profileCard').setAttribute('data-editing', '1'); renderProfile(); return; }
+        if (target.id === 'saveProfile') { saveProfile(); return; }
+        if (target.id === 'exportBtn') {
+          var payload = { profile: profile, history: history, exportedAt: new Date().toISOString() };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'vantelyo-gym.json';
+          a.click();
+          URL.revokeObjectURL(a.href);
+          return;
+        }
+        var addEx = target.closest('[data-add-ex]');
+        if (addEx) {
+          if (!session.startedAt) session.startedAt = new Date().toISOString();
+          session.entries.push({ exId: addEx.getAttribute('data-add-ex'), sets: [{ reps: 10, weight: 0, done: false }] });
+          saveSession(); renderSession(); return;
+        }
+        var addSet = target.closest('[data-add-set]');
+        if (addSet) {
+          var entry = session.entries[Number(addSet.getAttribute('data-add-set'))];
+          var last = entry.sets[entry.sets.length - 1] || { reps: 10, weight: 0 };
+          entry.sets.push({ reps: last.reps, weight: last.weight, done: false });
+          saveSession(); renderSession(); return;
+        }
+        var removeSet = target.closest('[data-remove-set]');
+        if (removeSet) {
+          var parts = removeSet.getAttribute('data-remove-set').split('-');
+          session.entries[Number(parts[0])].sets.splice(Number(parts[1]), 1);
+          saveSession(); renderSession(); return;
+        }
+        var doneBtn = target.closest('[data-done]');
+        if (doneBtn) {
+          var p = doneBtn.getAttribute('data-done').split('-');
+          var set = session.entries[Number(p[0])].sets[Number(p[1])];
+          set.done = !set.done;
+          saveSession(); renderSession();
+          if (set.done) startRest();
+          return;
+        }
+        if (target.id === 'finishSession') {
+          var sets = 0;
+          session.entries.forEach(function (en) { en.sets.forEach(function (s) { if (s.done) sets += 1; }); });
+          if (!sets) return;
+          history.push({
+            id: String(Date.now()),
+            date: new Date().toISOString(),
+            name: t('session'),
+            sets: sets,
+            volume: sessionVolume(),
+            entries: session.entries
+          });
+          write(HISTORY_KEY, history);
+          session = { startedAt: null, entries: [] };
+          saveSession();
+          renderAll();
+          return;
+        }
+        if (target.id === 'cancelSession') {
+          session = { startedAt: null, entries: [] };
+          saveSession(); renderSession(); return;
+        }
+        var del = target.closest('[data-del-history]');
+        if (del) {
+          if (!window.confirm(t('confirmDelete'))) return;
+          history = history.filter(function (h) { return h.id !== del.getAttribute('data-del-history'); });
+          write(HISTORY_KEY, history);
+          renderStats(); renderHistory(); return;
+        }
+        var muscle = target.closest('[data-muscle]');
+        if (muscle) { libraryFilter = muscle.getAttribute('data-muscle'); renderLibrary(); return; }
+        var tab = target.closest('.gym-tab');
+        if (tab) {
+          document.querySelectorAll('.gym-tab').forEach(function (b) { b.classList.toggle('active', b === tab); });
+          document.querySelectorAll('.gym-tabpanel').forEach(function (panel) { panel.classList.toggle('active', panel.id === 'tab-' + tab.getAttribute('data-tab')); });
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        var target = e.target;
+        if (target.id === 'libSearch') { librarySearch = target.value.trim().toLowerCase(); renderLibrary(); return; }
+        if (target.hasAttribute('data-reps') || target.hasAttribute('data-weight')) {
+          var key = target.getAttribute('data-reps') || target.getAttribute('data-weight');
+          var parts = key.split('-');
+          var set = session.entries[Number(parts[0])].sets[Number(parts[1])];
+          if (target.hasAttribute('data-reps')) set.reps = Number(target.value || 0);
+          else set.weight = Number(target.value || 0);
+          saveSession();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'importInput' && e.target.files && e.target.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(reader.result);
+              if (data.profile) { profile = data.profile; write(PROFILE_KEY, profile); }
+              if (Array.isArray(data.history)) { history = data.history; write(HISTORY_KEY, history); }
+              alert(t('imported'));
+              renderAll();
+            } catch (err) { alert('Invalid file'); }
+          };
+          reader.readAsText(e.target.files[0]);
+        }
+      });
+
+      document.addEventListener('languagechange', renderAll);
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>

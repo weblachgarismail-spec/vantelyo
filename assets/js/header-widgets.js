@@ -20,7 +20,7 @@
 
   var LABELS = {
     en: {
-      mostread: 'Most read', archive: 'Archive', prayer: 'Prayer times', currency: 'Currency rates', gold: 'Gold price', matches: 'Match times',
+      mostread: 'Most read', archive: 'Archive', prayer: 'Prayer times', currency: 'Currency rates', gold: 'Gold price', matches: 'Match times', gym: 'Gym coach',
       noMatches: 'No matches added yet.',
       unavailable: 'Unavailable right now.', loading: 'Loading…', indicative: 'Indicative times for Casablanca, Morocco.',
       fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
@@ -28,7 +28,7 @@
       remaining: 'Time left before', hours: 'hours', minutesShort: 'min', seconds: 'sec', more: 'More'
     },
     fr: {
-      mostread: 'Les plus lus', archive: 'Archives', prayer: 'Heures de prière', currency: 'Taux de change', gold: "Prix de l'or", matches: 'Programme des matchs',
+      mostread: 'Les plus lus', archive: 'Archives', prayer: 'Heures de prière', currency: 'Taux de change', gold: "Prix de l'or", matches: 'Programme des matchs', gym: 'Coach sportif',
       noMatches: 'Aucun match ajouté pour le moment.',
       unavailable: 'Indisponible pour le moment.', loading: 'Chargement…', indicative: 'Horaires indicatifs pour Casablanca, Maroc.',
       fajr: 'Fajr', sunrise: 'Lever', dhuhr: 'Dohr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Icha',
@@ -36,7 +36,7 @@
       remaining: 'Temps restant avant', hours: 'heures', minutesShort: 'min', seconds: 'sec', more: 'Plus'
     },
     ar: {
-      mostread: 'الأكثر قراءة', archive: 'الأرشيف', prayer: 'مواقيت الصلاة', currency: 'أسعار العملات', gold: 'أسعار الذهب', matches: 'مواعيد المباريات',
+      mostread: 'الأكثر قراءة', archive: 'الأرشيف', prayer: 'مواقيت الصلاة', currency: 'أسعار العملات', gold: 'أسعار الذهب', matches: 'مواعيد المباريات', gym: 'مدربك الرياضي',
       noMatches: 'لا توجد مباريات مضافة حاليا.',
       unavailable: 'غير متاح حاليا.', loading: 'جاري التحميل…', indicative: 'مواقيت تقريبية لمدينة الدار البيضاء، المغرب.',
       fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
@@ -346,7 +346,8 @@
     prayer: ROOT + 'prayer-times.html',
     currency: ROOT + 'currency.html',
     gold: ROOT + 'gold.html',
-    matches: ROOT + 'matches.html'
+    matches: ROOT + 'matches.html',
+    gym: ROOT + 'gym.html'
   };
 
   document.addEventListener('click', function (e) {
@@ -460,7 +461,7 @@
     if (!document.querySelector('.info-strip')) {
       var strip = document.createElement('div');
       strip.className = 'info-strip info-strip--inline';
-      strip.innerHTML = '<div class="info-strip-inner">' + ['mostread', 'archive', 'prayer', 'currency', 'gold', 'matches'].map(function (key) {
+      strip.innerHTML = '<div class="info-strip-inner">' + ['mostread', 'archive', 'prayer', 'currency', 'gold', 'matches', 'gym'].map(function (key) {
         return '<button type="button" class="info-btn" data-info-btn="' + key + '"></button>';
       }).join('') + '</div>';
       var brand = nav.querySelector('.nav-brand');
