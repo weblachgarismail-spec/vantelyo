@@ -195,7 +195,18 @@
       "at": "2026-12-17",
       "status": "failed",
       "error": "validation failed: disallowed tag: img"
+    },
+    {
+      "group": [
+        "whatsapp-must-allow-rival-ai-agents-impact-for-everyday-users"
+      ],
+      "target": "ar",
+      "targetSlug": null,
+      "mode": "auto",
+      "at": "2026-12-17",
+      "status": "failed",
+      "error": "validation failed: disallowed tag: img"
     }
   ],
-  "lastRun": "2026-12-17T11:57:56.111Z"
+  "lastRun": "2026-12-17T12:06:24.834Z"
 }
