@@ -1444,7 +1444,7 @@
       "readTime": "7 min",
       "date": "2026-12-17",
       "updated": "2026-12-17",
-      "status": "draft",
+      "status": "published",
       "static": true,
       "alternates": [
         {
@@ -1457,7 +1457,8 @@
       "translatedFrom": "instinct-launches-dedicated-app-as-ai-bots-exit-whatsapp",
       "sources": [
         "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
-      ]
+      ],
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "1797507802307",
