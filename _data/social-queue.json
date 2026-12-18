@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-to-turn-off-ai-generated-search-answers-and-protect-your-privacy",
+      "title": "How to turn off AI-generated search answers and protect your privacy",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-to-turn-off-ai-generated-search-answers-and-protect-your-privacy",
+      "at": "2026-12-18",
+      "x": "The EFF urges Google to add a toggle for AI-generated search answers and offers a free extension to remove them. Take control of your search privacy today.",
+      "linkedin": "Privacy matters: The Electronic Frontier Foundation is pushing Google for an opt‑out switch for AI search answers and has released a free browser extension to strip those snippets. Learn how to protect your data.",
+      "redditTitle": "How to disable AI-generated search answers and protect your privacy",
+      "redditBody": "AI-generated snippets in search results can expose personal data and hide original sources. The EFF is demanding a toggle from Google and has launched a free extension that removes these answers. This guide explains why the feature matters, how the extension works, alternative methods, and provides a practical checklist to keep your searches private."
+    },
+    {
       "slug": "how-the-megaspeed-blacklist-delay-affects-smart-home-privacy",
       "title": "How the Megaspeed blacklist delay affects smart home privacy",
       "url": "https://vantelyo.online/blog/post.html?slug=how-the-megaspeed-blacklist-delay-affects-smart-home-privacy",
@@ -101,5 +111,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-17T22:39:53.760Z"
+  "updatedAt": "2026-12-18T22:38:49.605Z"
 }
