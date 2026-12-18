@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T00:57:10.183Z",
+  "updatedAt": "2026-12-18T06:22:08.948Z",
   "date": "2026-12-18",
   "source": "API-Football",
   "count": 90,
@@ -1115,13 +1115,13 @@
       "date": "2026-12-18T14:00:00+00:00"
     },
     {
-      "league": "National Soccer League",
-      "country": "Rwanda",
-      "logo": "https://media.api-sports.io/football/leagues/405.png",
-      "home": "Bugesera",
-      "away": "Gorilla",
-      "homeLogo": "https://media.api-sports.io/football/teams/5312.png",
-      "awayLogo": "https://media.api-sports.io/football/teams/15560.png",
+      "league": "Premier League",
+      "country": "Botswana",
+      "logo": "https://media.api-sports.io/football/leagues/412.png",
+      "home": "BDF XI",
+      "away": "Matebele",
+      "homeLogo": "https://media.api-sports.io/football/teams/5416.png",
+      "awayLogo": "https://media.api-sports.io/football/teams/22563.png",
       "goalsHome": null,
       "goalsAway": null,
       "status": "NS",
