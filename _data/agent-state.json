@@ -299,7 +299,23 @@
       "at": "2026-12-17",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "at": "2026-12-18",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1020 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/i-review-suspended-google-business-profiles-every-day-here-are-5-problems-i-keep-finding-and-how-to-safeguard-your-visibility",
+      "title": "I Review Suspended Google Business Profiles Every Day. Here Are 5 Problems I Keep Finding — and How to Safeguard Your Visibility.",
+      "at": "2026-12-18",
+      "status": "failed",
+      "attempts": 1,
+      "error": "Model output contains no JSON object"
     }
   ],
-  "lastRun": "2026-12-17T22:39:53.757Z"
+  "lastRun": "2026-12-18T13:40:37.734Z"
 }
