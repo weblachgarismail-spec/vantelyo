@@ -322,7 +322,23 @@
       "at": "2026-12-18",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+      "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+      "at": "2026-12-19",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1190 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab",
+      "title": "Linux app support fixes one of the Googlebooks’ biggest problems",
+      "at": "2026-12-19",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 885 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-18T22:38:49.601Z"
+  "lastRun": "2026-12-19T12:59:03.663Z"
 }
