@@ -344,8 +344,8 @@
       "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
       "at": "2026-12-20",
       "status": "failed",
-      "attempts": 1,
-      "error": "excerpt length 185 outside 90-170 | article must link to the source URL: https://simonwillison.net/2026/Dec/19/datasette-io/"
+      "attempts": 2,
+      "error": "title length 76 outside 30-70 | article has 9 H2 sections, maximum is 8"
     },
     {
       "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
@@ -353,7 +353,14 @@
       "at": "2026-12-20",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+      "title": "The Verge’s 2026 holiday gift guide",
+      "at": "2026-12-20",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-20T13:04:16.855Z"
+  "lastRun": "2026-12-20T22:09:40.150Z"
 }
