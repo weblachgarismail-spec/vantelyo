@@ -360,7 +360,23 @@
       "at": "2026-12-20",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.entrepreneur.com/business-news/ai-scams-are-on-the-rise-heres-how-to-keep-your-business-safe",
+      "title": "AI Scams Are on the Rise. Here’s How to Keep Your Business Safe.",
+      "at": "2026-12-21",
+      "status": "failed",
+      "attempts": 1,
+      "error": "Model output contains no JSON object"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
+      "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
+      "at": "2026-12-21",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1107 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-20T22:09:40.150Z"
+  "lastRun": "2026-12-21T16:39:23.200Z"
 }
