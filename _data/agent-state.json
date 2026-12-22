@@ -397,9 +397,17 @@
       "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
       "at": "2026-12-22",
       "status": "failed",
+      "attempts": 2,
+      "error": "article must link to the source URL: https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "at": "2026-12-22",
+      "status": "failed",
       "attempts": 1,
-      "error": "excerpt length 184 outside 90-170 | article has 1197 words, minimum is 1200"
+      "error": "article has 973 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-22T14:50:15.208Z"
+  "lastRun": "2026-12-22T23:42:27.239Z"
 }
