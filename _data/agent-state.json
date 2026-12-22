@@ -376,7 +376,22 @@
       "status": "failed",
       "attempts": 1,
       "error": "article has 1107 words, minimum is 1200"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "at": "2026-12-22",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1105 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/dont-just-tell-customers-what-your-business-does-show-them-what-it-changes",
+      "title": "Don’t Just Tell Customers What Your Business Does. Show Them What It Changes.",
+      "at": "2026-12-22",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-21T16:39:23.200Z"
+  "lastRun": "2026-12-22T01:13:16.825Z"
 }
