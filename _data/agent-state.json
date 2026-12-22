@@ -382,8 +382,8 @@
       "title": "70 of our most helpful tips and prompts of 2026",
       "at": "2026-12-22",
       "status": "failed",
-      "attempts": 1,
-      "error": "article has 1105 words, minimum is 1200"
+      "attempts": 2,
+      "error": "article has 1141 words, minimum is 1200"
     },
     {
       "url": "https://www.entrepreneur.com/building-a-business/dont-just-tell-customers-what-your-business-does-show-them-what-it-changes",
@@ -391,7 +391,15 @@
       "at": "2026-12-22",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "at": "2026-12-22",
+      "status": "failed",
+      "attempts": 1,
+      "error": "excerpt length 184 outside 90-170 | article has 1197 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-22T01:13:16.825Z"
+  "lastRun": "2026-12-22T14:50:15.208Z"
 }
