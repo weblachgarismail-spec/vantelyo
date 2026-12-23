@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-ai-agents-are-reshaping-work-and-what-it-means-for-everyday-tech",
+      "title": "How AI agents are reshaping work and what it means for everyday tech",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-work-and-what-it-means-for-everyday-tech",
+      "at": "2026-12-23",
+      "x": "Anthropic’s agent‑first approach offers a roadmap for safely automating daily tasks while keeping human oversight.",
+      "linkedin": "Explore how Anthropic’s AI agents manage complex workflows and what practical steps you can take to bring similar automation to your smart home and digital life.",
+      "redditTitle": "How AI agents are reshaping work and everyday tech",
+      "redditBody": "Anthropic has built an internal ecosystem where thousands of AI agents handle routine tasks, leaving humans to focus on strategy and ethics. This article breaks down the architecture, highlights the role of human oversight, and offers concrete steps for integrating AI assistants into smart homes while preserving privacy and control."
+    },
+    {
       "slug": "how-to-show-customers-the-real-impact-of-smart-kitchen-tech",
       "title": "How to show customers the real impact of smart kitchen tech",
       "url": "https://vantelyo.online/blog/post.html?slug=how-to-show-customers-the-real-impact-of-smart-kitchen-tech",
@@ -141,5 +151,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-22T01:13:16.830Z"
+  "updatedAt": "2026-12-23T23:38:53.355Z"
 }
