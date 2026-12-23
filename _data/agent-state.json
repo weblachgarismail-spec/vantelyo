@@ -405,9 +405,17 @@
       "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
       "at": "2026-12-22",
       "status": "failed",
+      "attempts": 2,
+      "error": "article has 1173 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/speed-in-business-is-overrated-heres-what-actually-wins-long-term",
+      "title": "Speed in Business Is Overrated. Here’s What Actually Wins Long Term.",
+      "at": "2026-12-23",
+      "status": "failed",
       "attempts": 1,
-      "error": "article has 973 words, minimum is 1200"
+      "error": "article has 1034 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-22T23:42:27.239Z"
+  "lastRun": "2026-12-23T14:40:55.308Z"
 }
