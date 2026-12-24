@@ -438,7 +438,14 @@
       "status": "failed",
       "attempts": 1,
       "error": "article has 1005 words, minimum is 1200"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+      "title": "Why tech made us feel insane this year",
+      "at": "2026-12-24",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-24T14:40:21.243Z"
+  "lastRun": "2026-12-24T23:21:37.176Z"
 }

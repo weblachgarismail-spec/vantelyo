@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "managing-ai-overload-in-the-modern-smart-home",
+      "title": "Managing AI overload in the modern smart home",
+      "url": "https://vantelyo.online/blog/post.html?slug=managing-ai-overload-in-the-modern-smart-home",
+      "at": "2026-12-24",
+      "x": "Feeling overwhelmed by AI at home? Learn practical steps to reduce stress while keeping the convenience of smart devices.",
+      "linkedin": "Explore how to manage AI fatigue, protect privacy, and streamline your smart kitchen with actionable tips for a calmer digital life.",
+      "redditTitle": "Managing AI overload in the modern smart home",
+      "redditBody": "Artificial intelligence is everywhere—from voice assistants to smart fridges—but the constant notifications and privacy concerns can be stressful. This article breaks down why AI fatigue happens, offers a step‑by‑step audit for digital clutter, and provides practical habits to regain control without losing the benefits of a connected home."
+    },
+    {
       "slug": "how-ai-agents-are-reshaping-work-and-what-it-means-for-everyday-tech",
       "title": "How AI agents are reshaping work and what it means for everyday tech",
       "url": "https://vantelyo.online/blog/post.html?slug=how-ai-agents-are-reshaping-work-and-what-it-means-for-everyday-tech",
@@ -151,5 +161,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-23T23:38:53.355Z"
+  "updatedAt": "2026-12-24T23:21:37.186Z"
 }
