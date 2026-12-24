@@ -422,7 +422,23 @@
       "at": "2026-12-23",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "at": "2026-12-24",
+      "status": "failed",
+      "attempts": 1,
+      "error": "Groq HTTP 429 (openai/gpt-oss-20b): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m93ss3gtesnvwe64by29w4aw` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4933, Requested 6031. Please try again in 22.23s. Need more tokens? Upgrad"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/this-66-year-old-former-bond-salesman-dropped-the-soap-his-fix-became-a-1-million-business",
+      "title": "This 66-Year-Old Former Bond Salesman Dropped the Soap. His Fix Became a $1 Million Business.",
+      "at": "2026-12-24",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1005 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-23T23:38:53.351Z"
+  "lastRun": "2026-12-24T14:40:21.243Z"
 }
