@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-to-choose-and-integrate-a-kitchen-robot-for-everyday-use",
+      "title": "How to choose and integrate a kitchen robot for everyday use",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-to-choose-and-integrate-a-kitchen-robot-for-everyday-use",
+      "at": "2026-12-25",
+      "x": "Thinking about a kitchen robot? Learn how to match capacity, choose the right form factor, and keep your data private in our practical guide.",
+      "linkedin": "A new article walks you through selecting, scaling, and securing a home robot for everyday cooking tasks. Includes step‑by‑step checklists and privacy best practices.",
+      "redditTitle": "Choosing and integrating a kitchen robot for everyday use",
+      "redditBody": "Robots are moving from labs to our countertops. This guide explains how to pick a robot that fits your space, handles the tasks you need, and protects your privacy. Includes practical checklists, safety tips, and FAQs."
+    },
+    {
       "slug": "a-practical-guide-to-building-and-releasing-datasette-plugins",
       "title": "A practical guide to building and releasing Datasette plugins",
       "url": "https://vantelyo.online/blog/post.html?slug=a-practical-guide-to-building-and-releasing-datasette-plugins",
@@ -171,5 +181,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-25T14:30:44.072Z"
+  "updatedAt": "2026-12-25T23:17:57.404Z"
 }

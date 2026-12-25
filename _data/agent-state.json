@@ -452,7 +452,14 @@
       "at": "2026-12-25",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://spectrum.ieee.org/video-friday-christmas-robot-2026",
+      "title": "Video Friday: Happy Robot Holidays 2026!",
+      "at": "2026-12-25",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-25T14:30:44.062Z"
+  "lastRun": "2026-12-25T23:17:57.401Z"
 }
