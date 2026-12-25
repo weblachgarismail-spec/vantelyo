@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "a-practical-guide-to-building-and-releasing-datasette-plugins",
+      "title": "A practical guide to building and releasing Datasette plugins",
+      "url": "https://vantelyo.online/blog/post.html?slug=a-practical-guide-to-building-and-releasing-datasette-plugins",
+      "at": "2026-12-25",
+      "x": "Explore a step‑by‑step guide to building and releasing Datasette plugins for smart‑home data, with a focus on privacy and automation.",
+      "linkedin": "Learn how to create, test, and publish a Datasette plugin for smart‑kitchen and privacy‑focused applications using templates, CI, and secure PyPI publishing.",
+      "redditTitle": "How to build and release a Datasette plugin for smart‑home data",
+      "redditBody": "This guide walks through scaffolding a plugin with Cookiecutter, setting up automated testing, packaging with CI, and securely publishing to PyPI. It’s aimed at anyone who wants a reliable, privacy‑first workflow for extending Datasette in smart‑kitchen or personal data projects."
+    },
+    {
       "slug": "managing-ai-overload-in-the-modern-smart-home",
       "title": "Managing AI overload in the modern smart home",
       "url": "https://vantelyo.online/blog/post.html?slug=managing-ai-overload-in-the-modern-smart-home",
@@ -161,5 +171,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-24T23:21:37.186Z"
+  "updatedAt": "2026-12-25T14:30:44.072Z"
 }

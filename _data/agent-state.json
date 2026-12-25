@@ -445,7 +445,14 @@
       "at": "2026-12-24",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "at": "2026-12-25",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-24T23:21:37.176Z"
+  "lastRun": "2026-12-25T14:30:44.062Z"
 }
