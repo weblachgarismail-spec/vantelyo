@@ -459,7 +459,23 @@
       "at": "2026-12-25",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "at": "2026-12-26",
+      "status": "failed",
+      "attempts": 1,
+      "error": "Groq HTTP 429 (openai/gpt-oss-20b): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m93ss3gtesnvwe64by29w4aw` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4237, Requested 6091. Please try again in 17.459999999s. Need more tokens?"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/how-to-turn-chatgpt-into-a-10-person-growth-team-for-your-one-person-business-manager-included-2",
+      "title": "How to Turn ChatGPT Into a 10-Person Growth Team for Your One-Person Business (Manager Included)",
+      "at": "2026-12-26",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1010 words, minimum is 1200 | content matches forbidden pattern: {{ | content matches forbidden pattern: }}"
     }
   ],
-  "lastRun": "2026-12-25T23:17:57.401Z"
+  "lastRun": "2026-12-26T13:59:24.117Z"
 }
