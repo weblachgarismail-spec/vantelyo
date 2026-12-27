@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "google-adds-guardrails-to-gemini-to-protect-cryptographic-security",
+      "title": "Google adds guardrails to Gemini to protect cryptographic security",
+      "url": "https://vantelyo.online/blog/post.html?slug=google-adds-guardrails-to-gemini-to-protect-cryptographic-security",
+      "at": "2026-12-27",
+      "x": "Google adds safety layers to Gemini, preventing the model from suggesting weak encryption methods.",
+      "linkedin": "Google has introduced guardrails for Gemini to stop it from recommending insecure cryptographic practices, balancing innovation with security.",
+      "redditTitle": "Google adds guardrails to Gemini to protect cryptographic security",
+      "redditBody": "Google is tightening Gemini’s responses on encryption, adding filters and runtime checks to stop the model from suggesting weak cryptographic practices. The new safeguards filter training data, verify outputs against current standards, and enforce strict usage policies. Developers and everyday users can benefit from AI assistance while keeping their data secure by following a simple verification checklist."
+    },
+    {
       "slug": "how-chinese-electric-vehicle-dominance-reshapes-home-digital-privacy",
       "title": "How Chinese electric‑vehicle dominance reshapes home digital privacy",
       "url": "https://vantelyo.online/blog/post.html?slug=how-chinese-electric-vehicle-dominance-reshapes-home-digital-privacy",
@@ -191,5 +201,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-27T14:15:56.551Z"
+  "updatedAt": "2026-12-27T22:47:50.594Z"
 }
