@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-chinese-electric-vehicle-dominance-reshapes-home-digital-privacy",
+      "title": "How Chinese electric‑vehicle dominance reshapes home digital privacy",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-chinese-electric-vehicle-dominance-reshapes-home-digital-privacy",
+      "at": "2026-12-27",
+      "x": "Chinese EV growth is reshaping home digital privacy. Learn practical steps to protect your data and secure smart‑home integrations.",
+      "linkedin": "The rise of Chinese electric vehicles brings new privacy considerations for connected homes. This article explains the risks and offers actionable steps to safeguard your data while enjoying the benefits of EV technology.",
+      "redditTitle": "How Chinese EV dominance impacts home digital privacy",
+      "redditBody": "Chinese electric‑vehicle manufacturers are now a major part of global supply chains, and their software ecosystems affect everything from car telemetry to smart‑home integrations. The article breaks down why this matters for everyday users, outlines concrete privacy‑preserving habits, and answers common questions about data flow and network security. A must‑read for anyone with an EV or a connected home."
+    },
+    {
       "slug": "how-to-choose-and-integrate-a-kitchen-robot-for-everyday-use",
       "title": "How to choose and integrate a kitchen robot for everyday use",
       "url": "https://vantelyo.online/blog/post.html?slug=how-to-choose-and-integrate-a-kitchen-robot-for-everyday-use",
@@ -181,5 +191,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-25T23:17:57.404Z"
+  "updatedAt": "2026-12-27T14:15:56.551Z"
 }
