@@ -497,7 +497,22 @@
       "at": "2026-12-27",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "at": "2026-12-28",
+      "status": "failed",
+      "attempts": 1,
+      "error": "title length 71 outside 30-70 | excerpt length 184 outside 90-170 | disallowed tag: br | disallowed tag: br"
+    },
+    {
+      "url": "https://buffer.com/resources/instagram-image-size/",
+      "title": "Instagram Post Size Guide 2027: Feed, Story, and Reels Dimensions",
+      "at": "2026-12-28",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-27T22:47:50.590Z"
+  "lastRun": "2026-12-28T17:30:29.077Z"
 }

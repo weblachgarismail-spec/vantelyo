@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-to-size-instagram-posts-for-maximum-impact-and-revenue",
+      "title": "How to size Instagram posts for maximum impact and revenue",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-to-size-instagram-posts-for-maximum-impact-and-revenue",
+      "at": "2026-12-28",
+      "x": "Master Instagram's exact pixel specs for feed, Stories, and Reels to keep your visuals sharp and boost engagement.",
+      "linkedin": "Learn the precise Instagram dimensions for feed, Stories, and Reels. This practical guide helps you avoid cropping, maintain brand consistency, and turn visual content into revenue.",
+      "redditTitle": "How precise Instagram sizing can improve your marketing results",
+      "redditBody": "Instagram’s visual platform demands exact pixel dimensions for each placement—feed, Stories, and Reels. This guide breaks down the recommended sizes, safe zones, and workflow tips to keep your images and videos crisp, avoid unwanted cropping, and maximize engagement. Follow the checklist to streamline your publishing process and turn social presence into measurable revenue."
+    },
+    {
       "slug": "google-adds-guardrails-to-gemini-to-protect-cryptographic-security",
       "title": "Google adds guardrails to Gemini to protect cryptographic security",
       "url": "https://vantelyo.online/blog/post.html?slug=google-adds-guardrails-to-gemini-to-protect-cryptographic-security",
@@ -201,5 +211,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-27T22:47:50.594Z"
+  "updatedAt": "2026-12-28T17:30:29.082Z"
 }
