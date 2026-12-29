@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "critical-ui-tars-vulnerability-threatens-smart-kitchen-devices",
+      "title": "Critical UI‑TARS Vulnerability Threatens Smart Kitchen Devices",
+      "url": "https://vantelyo.online/blog/post.html?slug=critical-ui-tars-vulnerability-threatens-smart-kitchen-devices",
+      "at": "2026-12-29",
+      "x": "A critical flaw in the UI‑TARS AI framework is now actively exploited, threatening smart kitchen devices. Learn how to protect your appliances.",
+      "linkedin": "The latest CVE‑2026‑81735 vulnerability in UI‑TARS poses a serious risk to smart kitchen appliances. Discover the impact and mitigation steps in our new article.",
+      "redditTitle": "UI‑TARS Vulnerability Threatens Smart Kitchen Devices",
+      "redditBody": "A zero‑day flaw in the UI‑TARS AI framework allows unauthenticated command execution, putting smart kitchen appliances at risk. Read our detailed guide on the impact, affected devices, and how to secure your smart kitchen."
+    },
+    {
       "slug": "how-the-pixel-tag-fits-into-a-smart-home-routine",
       "title": "How the Pixel Tag fits into a smart‑home routine",
       "url": "https://vantelyo.online/blog/post.html?slug=how-the-pixel-tag-fits-into-a-smart-home-routine",
@@ -221,5 +231,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-29T02:11:09.041Z"
+  "updatedAt": "2026-12-29T15:37:44.377Z"
 }
