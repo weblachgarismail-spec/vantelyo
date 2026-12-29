@@ -503,8 +503,8 @@
       "title": "Anthropic removes Claude app system scanner after privacy backlash",
       "at": "2026-12-28",
       "status": "failed",
-      "attempts": 1,
-      "error": "title length 71 outside 30-70 | excerpt length 184 outside 90-170 | disallowed tag: br | disallowed tag: br"
+      "attempts": 2,
+      "error": "title length 74 outside 30-70 | article has 1195 words, minimum is 1200 | article must link to the source URL: https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
     },
     {
       "url": "https://buffer.com/resources/instagram-image-size/",
@@ -512,7 +512,14 @@
       "at": "2026-12-28",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.theverge.com/tech/1059189/google-pixel-tag-review",
+      "title": "The Pixel Tag is almost the best Android tracker around",
+      "at": "2026-12-29",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-28T17:30:29.077Z"
+  "lastRun": "2026-12-29T02:11:09.035Z"
 }
