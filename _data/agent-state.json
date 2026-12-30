@@ -526,7 +526,23 @@
       "at": "2026-12-29",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://www.entrepreneur.com/living/this-japanese-word-changed-how-i-approached-my-new-years/467383",
+      "title": "This One Japanese Word Changed the Way I Approached My New Year’s Resolutions — Here’s How It Can Help You, Too.",
+      "at": "2026-12-30",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1010 words, minimum is 1200"
+    },
+    {
+      "url": "https://www.entrepreneur.com/building-a-business/picking-an-industry-isnt-a-niche-these-3-cuts-are-what-actually-make-clients-remember-you",
+      "title": "Picking an Industry Isn’t a Niche — These 3 Cuts Are What Actually Make Clients Remember You",
+      "at": "2026-12-30",
+      "status": "failed",
+      "attempts": 1,
+      "error": "title length 79 outside 30-70 | article has 1133 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-29T15:37:44.372Z"
+  "lastRun": "2026-12-30T00:08:09.417Z"
 }
