@@ -385,7 +385,13 @@
         "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
       ],
       "sourceTitle": "How Higgsfield built a fast-growing business around AI video",
-      "generatedBy": "news-agent"
+      "generatedBy": "news-agent",
+      "translationRequests": [
+        "ar"
+      ],
+      "translationRequestedAt": "2026-12-30",
+      "translateRequested": true,
+      "translateRequestedAt": "2026-12-30"
     },
     {
       "id": "1797468274850",
