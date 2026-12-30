@@ -206,7 +206,17 @@
       "at": "2026-12-17",
       "status": "failed",
       "error": "validation failed: disallowed tag: img"
+    },
+    {
+      "group": [
+        "how-ai-video-platforms-are-reshaping-everyday-digital-workflows"
+      ],
+      "target": "ar",
+      "targetSlug": "كيف-تعيد-منصات-الفيديو-بالذكاء-الاصطناعي-تشكيل-سير-العمل-الرقمي-اليومي",
+      "mode": "requested",
+      "at": "2026-12-30",
+      "status": "draft"
     }
   ],
-  "lastRun": "2026-12-30T15:52:28.734Z"
+  "lastRun": "2026-12-30T22:52:14.300Z"
 }
