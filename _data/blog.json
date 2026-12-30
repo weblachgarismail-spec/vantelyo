@@ -376,7 +376,7 @@
       "readTime": "6 min",
       "date": "2026-12-17",
       "updated": "2026-12-30",
-      "status": "draft",
+      "status": "published",
       "static": false,
       "alternates": [],
       "author": "Vantelyo",
@@ -391,7 +391,8 @@
       ],
       "translationRequestedAt": "2026-12-30",
       "translateRequested": true,
-      "translateRequestedAt": "2026-12-30"
+      "translateRequestedAt": "2026-12-30",
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "1797468274850",
