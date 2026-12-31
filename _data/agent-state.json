@@ -555,17 +555,17 @@
       "title": "Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI",
       "at": "2026-12-31",
       "status": "failed",
-      "attempts": 1,
-      "error": "excerpt length 85 outside 90-170 | article has 1149 words, minimum is 1200"
+      "attempts": 2,
+      "error": "article has 1130 words, minimum is 1200"
     },
     {
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "title": "How to get the AI pop-ups in your Google Docs to go away",
       "at": "2026-12-31",
       "status": "failed",
-      "attempts": 1,
-      "error": "Groq returned no content for openai/gpt-oss-20b"
+      "attempts": 2,
+      "error": "article must link to the source URL: https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
     }
   ],
-  "lastRun": "2026-12-31T00:21:13.685Z"
+  "lastRun": "2026-12-31T15:05:31.561Z"
 }
