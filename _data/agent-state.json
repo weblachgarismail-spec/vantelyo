@@ -565,7 +565,14 @@
       "status": "failed",
       "attempts": 2,
       "error": "article must link to the source URL: https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+    },
+    {
+      "url": "https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/",
+      "title": "Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI",
+      "at": "2026-12-31",
+      "status": "draft",
+      "attempts": 1
     }
   ],
-  "lastRun": "2026-12-31T15:05:31.561Z"
+  "lastRun": "2026-12-31T23:59:10.562Z"
 }

@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-deployment-engines-turn-kitchen-robot-demos-into-reliable-helpers",
+      "title": "How deployment engines turn kitchen robot demos into reliable helpers",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-deployment-engines-turn-kitchen-robot-demos-into-reliable-helpers",
+      "at": "2026-12-31",
+      "x": "Anyware Robotics' deployment engine bridges the gap between demo robots and reliable kitchen helpers. Learn how memory layers and continuous updates make AI assistants practical for daily use.",
+      "linkedin": "Robotic kitchen assistants are moving beyond demos thanks to Anyware Robotics' deployment engine. Discover how short‑term memory, hardware durability, and continuous updates create reliable, privacy‑focused helpers for the modern home.",
+      "redditTitle": "Turning robot demos into reliable kitchen assistants",
+      "redditBody": "Demo videos look impressive, but real‑world reliability is a different challenge. Anyware Robotics combines large language models with a short‑term memory layer called Instinct and rugged Pixmo hardware. The result is a deployment engine that pushes success rates from 90 % in labs to 99.9 % in homes. The article explains how this stack works, practical steps for home integration, privacy considerations, and key takeaways for anyone thinking about a kitchen robot."
+    },
+    {
       "slug": "applying-ikigai-to-boost-year-end-earnings-and-personal-fulfillment",
       "title": "Applying ikigai to boost year‑end earnings and personal fulfillment",
       "url": "https://vantelyo.online/blog/post.html?slug=applying-ikigai-to-boost-year-end-earnings-and-personal-fulfillment",
@@ -241,5 +251,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-30T14:53:11.865Z"
+  "updatedAt": "2026-12-31T23:59:10.575Z"
 }
