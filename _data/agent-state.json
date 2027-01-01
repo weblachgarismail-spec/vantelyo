@@ -572,7 +572,23 @@
       "at": "2026-12-31",
       "status": "draft",
       "attempts": 1
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "at": "2027-01-01",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article must link to the source URL: https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html"
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "at": "2027-01-01",
+      "status": "failed",
+      "attempts": 1,
+      "error": "article has 1145 words, minimum is 1200"
     }
   ],
-  "lastRun": "2026-12-31T23:59:10.562Z"
+  "lastRun": "2027-01-01T15:37:06.839Z"
 }
