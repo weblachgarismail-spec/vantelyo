@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "how-to-take-back-control-of-your-social-media-feed",
+      "title": "How to take back control of your social media feed",
+      "url": "https://vantelyo.online/blog/post.html?slug=how-to-take-back-control-of-your-social-media-feed",
+      "at": "2027-01-02",
+      "x": "Take back control of your social feeds with practical settings tweaks, third‑party tools, and regular audits. Stay connected without the noise.",
+      "linkedin": "Discover a step‑by‑step guide to customizing your social media feed, protecting privacy, and improving digital well‑being—all without quitting the platforms.",
+      "redditTitle": "How to take back control of your social media feed",
+      "redditBody": "Social platforms often push content that maximizes engagement, not relevance. This article outlines practical ways to adjust native settings, use third‑party aggregators, and schedule regular feed audits. Learn how to mute unwanted topics, prioritize essential sources, and even explore open‑source alternatives for full algorithm transparency. The guide includes a checklist and FAQ to help you implement lasting changes while keeping your digital life focused and private."
+    },
+    {
       "slug": "how-deployment-engines-turn-kitchen-robot-demos-into-reliable-helpers",
       "title": "How deployment engines turn kitchen robot demos into reliable helpers",
       "url": "https://vantelyo.online/blog/post.html?slug=how-deployment-engines-turn-kitchen-robot-demos-into-reliable-helpers",
@@ -251,5 +261,5 @@
       "redditBody": "Automakers are using AI agents to run virtual crash tests, optimize aerodynamics, and cut prototype costs. This article breaks down the technology, practical adoption steps, and the broader benefits for sustainability and cost savings."
     }
   ],
-  "updatedAt": "2026-12-31T23:59:10.575Z"
+  "updatedAt": "2027-01-02T00:28:32.352Z"
 }
